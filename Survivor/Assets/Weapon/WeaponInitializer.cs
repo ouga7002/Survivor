@@ -1,43 +1,98 @@
+
 using UnityEngine;
 
 public class WeaponInitializer : MonoBehaviour
 {
-    [Header("ナイフと銃のオブジェクト（子オブジェクトをアタッチ）")]
-    [SerializeField] private GameObject knifeObject; // ヒエラルキーの "Knife 1"
-    [SerializeField] private GameObject gunObject;   // ヒエラルキーの "Gun"
+    [Header("武器オブジェクト")]
+    [SerializeField] private GameObject knifeObject;
+    [SerializeField] private GameObject gunObject;
+    [SerializeField] private GameObject katanaObject;
+    [SerializeField] private GameObject shotgunObject;
+
+    private KnifeAttack knifeAttack;
+    private GunAttack gunAttack;
+    private KatanaAttack katanaAttack;
+    private ShotgunAttack shotgunAttack;
+
+    private bool isUpgraded = false;
+
+    void Awake()
+    {
+        knifeAttack = GetComponent<KnifeAttack>();
+        gunAttack = GetComponent<GunAttack>();
+        katanaAttack = GetComponent<KatanaAttack>();
+        shotgunAttack = GetComponent<ShotgunAttack>();
+    }
 
     void Start()
     {
-        // ゲーム開始時にも一旦現在の設定を適用
         ApplyWeapon();
     }
 
-    // ★武器選択が確定した瞬間に外部から呼び出すメソッド
     public void ApplyWeapon()
     {
-        KnifeAttack knifeAttack = GetComponent<KnifeAttack>();
-        GunAttack gunAttack = GetComponent<GunAttack>();
+        bool useGun = WeaponSelectManager.SelectedWeapon == "Gun";
 
-        string chosenWeapon = WeaponSelectManager.SelectedWeapon;
-        Debug.Log($"【武器適用】選択された武器: {chosenWeapon}");
-
-        if (chosenWeapon == "Gun")
+        if (isUpgraded)
         {
-            // 銃を有効化、ナイフを停止
-            if (gunObject != null) gunObject.SetActive(true);
-            if (gunAttack != null) gunAttack.enabled = true;
-
-            if (knifeObject != null) knifeObject.SetActive(false);
-            if (knifeAttack != null) knifeAttack.enabled = false;
+            SetWeapon(
+                !useGun,
+                !useGun,
+                useGun,
+                useGun
+            );
         }
         else
         {
-            // ナイフを有効化、銃を停止
-            if (knifeObject != null) knifeObject.SetActive(true);
-            if (knifeAttack != null) knifeAttack.enabled = true;
-
-            if (gunObject != null) gunObject.SetActive(false);
-            if (gunAttack != null) gunAttack.enabled = false;
+            SetWeapon(
+                !useGun,
+                useGun,
+                false,
+                false
+            );
         }
+    }
+
+    public void ApplyUpgrade()
+    {
+        isUpgraded = true;
+        ApplyWeapon();
+    }
+
+    public void ResetUpgrade()
+    {
+        isUpgraded = false;
+        ApplyWeapon();
+    }
+
+    private void SetWeapon(
+        bool knife,
+        bool gun,
+        bool katana,
+        bool shotgun)
+    {
+        if (knifeObject != null)
+            knifeObject.SetActive(knife);
+
+        if (gunObject != null)
+            gunObject.SetActive(gun);
+
+        if (katanaObject != null)
+            katanaObject.SetActive(katana);
+
+        if (shotgunObject != null)
+            shotgunObject.SetActive(shotgun);
+
+        if (knifeAttack != null)
+            knifeAttack.enabled = knife;
+
+        if (gunAttack != null)
+            gunAttack.enabled = gun;
+
+        if (katanaAttack != null)
+            katanaAttack.enabled = katana;
+
+        if (shotgunAttack != null)
+            shotgunAttack.enabled = shotgun;
     }
 }
