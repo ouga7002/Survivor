@@ -225,5 +225,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::B1_Bullet5
   moveSpeed: 8
-  splitTime: 1.5
+  splitTime: 3
   splitBulletPrefab: {fileID: 8634721849561599291, guid: 0fcffccf81cd18c4eb264031d753c3e9, type: 3}
