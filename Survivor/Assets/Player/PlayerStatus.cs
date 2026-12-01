@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -31,6 +32,7 @@ public class PlayerStatus : MonoBehaviour
 
     void Awake()
     {
+        ScoreData.TotalScore = 0;
         CurrentAtk = baseAtk;
         MaxHp = baseHp;
         CurrentHp = baseHp;
@@ -50,7 +52,10 @@ public class PlayerStatus : MonoBehaviour
         }
     }
 
+    // =====================================
     // GPを獲得
+    // =====================================
+
     public void AddGatyaPoint(int amount)
     {
         if (amount <= 0) return;
@@ -62,7 +67,34 @@ public class PlayerStatus : MonoBehaviour
         );
     }
 
+    // =====================================
+    // GPを消費
+    // =====================================
+
+    public bool TrySpendGatyaPoint(int amount)
+    {
+        if (amount <= 0) return false;
+
+        // GPが足りない場合
+        if (CurrentGP < amount)
+        {
+            Debug.Log("ガチャポイントが足りません！");
+            return false;
+        }
+
+        CurrentGP -= amount;
+
+        Debug.Log(
+            $"ガチャポイントを{amount}消費！ 残りGP：{CurrentGP}"
+        );
+
+        return true;
+    }
+
+    // =====================================
     // HPを回復
+    // =====================================
+
     public void Heal(float amount)
     {
         if (amount <= 0 || CurrentHp <= 0) return;
@@ -79,7 +111,10 @@ public class PlayerStatus : MonoBehaviour
         );
     }
 
+    // =====================================
     // 攻撃力を一定時間上昇
+    // =====================================
+
     public void ApplyAttackUp(float percent, float duration)
     {
         if (percent <= 0 || duration <= 0) return;
@@ -95,19 +130,28 @@ public class PlayerStatus : MonoBehaviour
         );
     }
 
+    // =====================================
     // スコアを獲得
+    // =====================================
+
     public void AddScore(int amount)
     {
         if (amount <= 0) return;
 
         CurrentScore += amount;
+        ScoreData.TotalScore += amount;
 
         Debug.Log($"スコアを{amount}獲得！ 現在のスコア：{CurrentScore}");
     }
 
+    // =====================================
     // ダメージを受ける
+    // =====================================
+
     public void TakeDamage(float damage)
     {
+        if (damage <= 0 || CurrentHp <= 0) return;
+
         CurrentHp -= damage;
 
         if (CurrentHp < 0)
@@ -123,22 +167,26 @@ public class PlayerStatus : MonoBehaviour
         }
     }
 
+    // =====================================
     // デバッグ確認用
+    // =====================================
+
     [ContextMenu("Debug Print Status")]
     public void PrintStatus()
     {
         Debug.Log(
-            $"[PlayerStatus] HP: {CurrentHp}/{MaxHp} | ATK: {CurrentAtk} | SPEED: {MoveSpeed} | GP: {CurrentGP}"
+            $"[PlayerStatus] HP: {CurrentHp}/{MaxHp} | ATK: {CurrentAtk} | SPEED: {MoveSpeed} | GP: {CurrentGP} | SCORE: {CurrentScore}"
         );
     }
+
+    // =====================================
+    // 死亡処理
+    // =====================================
 
     void Die()
     {
         Debug.Log("プレイヤーが死亡しました");
 
-        // "ResultScene" の部分は実際のリザルト画面のシーン名に書き換えてください
         SceneManager.LoadScene("ResultScene");
-
-        //Destroy(gameObject);
     }
 }

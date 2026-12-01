@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: a26454c83453d3346b155894f1af791c
+guid: 367e2f8fdd616024aa4143341a12c68c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5861258195700474362
-    second: "ChatGPT \u753B\u50CF 2026\u5E7411\u670820\u65E5 15_40_38_0"
+      213: -6647077734477614968
+    second: Gemini_Generated_Image_5n403v5n403v5n40_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "ChatGPT \u753B\u50CF 2026\u5E7411\u670820\u65E5 15_40_38_0"
+      name: Gemini_Generated_Image_5n403v5n403v5n40_0
       rect:
         serializedVersion: 2
-        x: 41
-        y: 39
-        width: 818
-        height: 817
+        x: 8
+        y: 0
+        width: 1016
+        height: 1016
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 60e1d6ca9b0a8aea0800000000000000
-      internalID: -5861258195700474362
+      spriteID: 880bd0aa406d0c3a0800000000000000
+      internalID: -6647077734477614968
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      "ChatGPT \u753B\u50CF 2026\u5E7411\u670820\u65E5 15_40_38_0": -5861258195700474362
+      Gemini_Generated_Image_5n403v5n403v5n40_0: -6647077734477614968
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
