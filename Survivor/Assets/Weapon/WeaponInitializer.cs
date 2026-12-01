@@ -35,21 +35,29 @@ public class WeaponInitializer : MonoBehaviour
 
         if (isUpgraded)
         {
-            SetWeapon(
-                !useGun,
-                !useGun,
-                useGun,
-                useGun
-            );
+            if (useGun)
+            {
+                // 銃から散弾銃へ
+                SetWeapon(false, false, false, true);
+            }
+            else
+            {
+                // ナイフから刀へ
+                SetWeapon(false, false, true, false);
+            }
         }
         else
         {
-            SetWeapon(
-                !useGun,
-                useGun,
-                false,
-                false
-            );
+            if (useGun)
+            {
+                // 初期銃
+                SetWeapon(false, true, false, false);
+            }
+            else
+            {
+                // 初期ナイフ
+                SetWeapon(true, false, false, false);
+            }
         }
     }
 
@@ -57,6 +65,8 @@ public class WeaponInitializer : MonoBehaviour
     {
         isUpgraded = true;
         ApplyWeapon();
+
+        Debug.Log("武器強化を適用しました");
     }
 
     public void ResetUpgrade()
@@ -94,5 +104,9 @@ public class WeaponInitializer : MonoBehaviour
 
         if (shotgunAttack != null)
             shotgunAttack.enabled = shotgun;
+
+        Debug.Log(
+            $"武器切り替え：Knife={knife}, Gun={gun}, Katana={katana}, Shotgun={shotgun}"
+        );
     }
 }

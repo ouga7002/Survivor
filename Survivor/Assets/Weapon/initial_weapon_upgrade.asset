@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd2286843524f6843a0c4d84dd9e4208, type: 3}
   m_Name: initial_weapon_upgrade
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillId: 
-  skillName: 
+  skillId: initial_weapon_upgrade
+  skillName: "\u6B66\u5668\u5F37\u5316"
   skillIcon: {fileID: 0}
-  drawWeight: 1
+  drawWeight: 20
