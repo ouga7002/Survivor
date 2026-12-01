@@ -23,11 +23,14 @@ public class EliteHuntMission : BaseEventMission
         }
     }
 
+    // ★ 引数 (float deltaTime) を受け取るように修正
+    // ★ 引数なしにする
     protected override void OnMissionUpdate()
     {
         // 精鋭が倒されたらクリア
         if (spawnedElite == null)
         {
+            // ★ 引数なしで呼び出す
             CompleteMission();
         }
     }

@@ -33,11 +33,13 @@ public class TreasureHuntMission : BaseEventMission
         }
     }
 
+    // ★ 引数なしの OnMissionUpdate() に修正
     protected override void OnMissionUpdate()
     {
-        // 逃げ回るレアモンスターを倒したらクリア
+        // 逃げ回るレアモンスターを倒したらクリア（オブジェクトが消滅したら）
         if (spawnedTreasureEnemy == null)
         {
+            // ★ 引数なしの CompleteMission() を呼び出す
             CompleteMission();
         }
     }

@@ -1,9 +1,11 @@
-using UnityEngine;
-using UnityEngine.SceneManagement; // ← シーン切り替えに必要なので追加
 using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class CountdownTimer : MonoBehaviour
 {
+    public static CountdownTimer Instance { get; private set; } // ★他のスクリプトから呼び出しやすくする
+
     [Header("UI設定")]
     [SerializeField] private TextMeshProUGUI timerText;
 
@@ -12,10 +14,29 @@ public class CountdownTimer : MonoBehaviour
 
     [Header("シーン設定")]
     [Tooltip("移行先のResultシーンの名前")]
-    [SerializeField] private string resultSceneName = "ResultScene"; // ← シーン名をインスペクターで指定可能に
+    [SerializeField] private string resultSceneName = "ResultScene";
 
     private float currentTime;
     private bool isRunning = true;
+
+    // ★ 外部から「現在の残り時間」を取得できるプロパティ
+    public float RemainingTime => currentTime;
+
+    // ★ 外部から「今タイマーが止まっているか（ボス戦中や終了時）」を判定できるプロパティ
+    public bool IsTimeStopped => !isRunning || BossSpawner.IsBossActive;
+
+    private void Awake()
+    {
+        // シングルトン化（どこからでも CountdownTimer.Instance でアクセスできるようにする）
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
 
     private void Start()
     {
@@ -35,7 +56,6 @@ public class CountdownTimer : MonoBehaviour
         {
             currentTime -= Time.deltaTime;
 
-            // 0未満にならないように制限
             if (currentTime <= 0)
             {
                 currentTime = 0;
@@ -53,8 +73,7 @@ public class CountdownTimer : MonoBehaviour
 
         if (timerText != null)
         {
-            timerText.text =
-                string.Format("{0:00}:{1:00}", minutes, seconds);
+            timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
         }
     }
 
@@ -62,8 +81,6 @@ public class CountdownTimer : MonoBehaviour
     {
         isRunning = false;
         Debug.Log("タイムアップ！リザルトシーンへ移動します。");
-
-        // Resultシーンへ遷移
         SceneManager.LoadScene(resultSceneName);
     }
 }
