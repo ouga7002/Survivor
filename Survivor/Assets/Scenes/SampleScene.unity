@@ -1820,11 +1820,14 @@ MonoBehaviour:
   resultSkillImage: {fileID: 1610419586}
   gpText: {fileID: 0}
   gachaCost: 100
+<<<<<<< Updated upstream
   resultDisplayDuration: 3
   hudPromptImage: {fileID: 0}
   pulseSpeed: 2
   pulseScale: 1.05
   grayBrightness: 0.35
+=======
+>>>>>>> Stashed changes
   playerObject: {fileID: 219960696}
   skillDatabase:
   - {fileID: 11400000, guid: d9641cbaa1c043e468658766b7b66ce2, type: 2}
@@ -3596,6 +3599,94 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b07a3b4d63d718b4eb683a0bb8eb0df3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSelectManager
+<<<<<<< Updated upstream
+=======
+--- !u!1001 &1673404726
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -4724935807054432624, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
+      propertyPath: enemyPool
+      value: 
+      objectReference: {fileID: 1909678180}
+    - target: {fileID: -4724935807054432624, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
+      propertyPath: enemySpawner
+      value: 
+      objectReference: {fileID: 375875198}
+    - target: {fileID: -4724935807054432624, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
+      propertyPath: bosses.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -4724935807054432624, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
+      propertyPath: bosses.Array.data[0].spawnTime
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: -4724935807054432624, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
+      propertyPath: bosses.Array.data[1].spawnTime
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: -4724935807054432624, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
+      propertyPath: bosses.Array.data[0].bossPrefab
+      value: 
+      objectReference: {fileID: 1536135667274760269, guid: 767a7877007d37041a632aadb757e3ba, type: 3}
+    - target: {fileID: -4724935807054432624, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
+      propertyPath: bosses.Array.data[1].bossPrefab
+      value: 
+      objectReference: {fileID: 7643033774077511420, guid: d1938e1856f59cb4f90ec6dfea7cdd3b, type: 3}
+    - target: {fileID: 755765898988281265, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
+      propertyPath: m_Name
+      value: BossSpawner
+      objectReference: {fileID: 0}
+    - target: {fileID: 1131465762420378124, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.73647
+      objectReference: {fileID: 0}
+    - target: {fileID: 1131465762420378124, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.46495
+      objectReference: {fileID: 0}
+    - target: {fileID: 1131465762420378124, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1131465762420378124, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1131465762420378124, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1131465762420378124, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1131465762420378124, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1131465762420378124, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1131465762420378124, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1131465762420378124, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
+>>>>>>> Stashed changes
 --- !u!1001 &1710908060
 PrefabInstance:
   m_ObjectHideFlags: 0

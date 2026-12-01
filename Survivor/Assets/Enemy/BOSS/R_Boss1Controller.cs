@@ -38,6 +38,12 @@ public class R_Boss1Controller : MonoBehaviour, IEnemyAttack
     public float prisonRadius = 3.0f;
     public float prisonOpeningAngle = 70f;
 
+    [Header("ラスボス登場演出")]
+    public GameObject magicCirclePrefab;
+    public float appearanceDelay = 1f;
+
+    private SpriteRenderer bossSpriteRenderer;
+
     [Header("攻撃予告設定")]
     public float flashInterval = 0.12f;
 
@@ -71,13 +77,16 @@ public class R_Boss1Controller : MonoBehaviour, IEnemyAttack
         if (playerObject != null)
             player = playerObject.transform;
 
-        SpriteRenderer spriteRenderer =
-            GetComponent<SpriteRenderer>();
+        bossSpriteRenderer = GetComponent<SpriteRenderer>();
+
+        // 登場演出前はラスボスを非表示
+        if (bossSpriteRenderer != null)
+            bossSpriteRenderer.enabled = false;
 
         if (warningSpriteRenderer != null)
         {
-            if (spriteRenderer != null)
-                warningSpriteRenderer.sprite = spriteRenderer.sprite;
+            if (bossSpriteRenderer != null)
+                warningSpriteRenderer.sprite = bossSpriteRenderer.sprite;
 
             warningSpriteRenderer.enabled = false;
             warningSpriteRenderer.color =
@@ -87,7 +96,36 @@ public class R_Boss1Controller : MonoBehaviour, IEnemyAttack
         if (eyeGlowSpriteRenderer != null)
             eyeGlowSpriteRenderer.enabled = false;
 
-        attackCoroutine = StartCoroutine(AttackLoop());
+        attackCoroutine = StartCoroutine(BossAppearance());
+    }
+
+    // ラスボス登場演出
+    IEnumerator BossAppearance()
+    {
+        Debug.Log("ラスボス登場演出開始");
+
+        GameObject circle = null;
+
+        if (magicCirclePrefab != null)
+        {
+            circle = Instantiate(
+                magicCirclePrefab,
+                transform.position,
+                Quaternion.identity
+            );
+        }
+
+        yield return new WaitForSecondsRealtime(appearanceDelay);
+
+        Debug.Log("ラスボス表示処理");
+
+        if (bossSpriteRenderer != null)
+            bossSpriteRenderer.enabled = true;
+
+        if (circle != null)
+            Destroy(circle);
+
+        yield return StartCoroutine(AttackLoop());
     }
 
     IEnumerator AttackLoop()
@@ -425,6 +463,8 @@ public class R_Boss1Controller : MonoBehaviour, IEnemyAttack
     // 攻撃停止
     public void StopAttack()
     {
+        Debug.Log("StopAttackが呼ばれました");
+
         isDead = true;
         isAttacking = false;
 
