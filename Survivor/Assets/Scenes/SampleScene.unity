@@ -1820,7 +1820,7 @@ MonoBehaviour:
   resultSkillImage: {fileID: 1610419586}
   gpText: {fileID: 0}
   gachaCost: 100
-  resultDisplayDuration: 3
+  resultDisplayDuration: 2
   hudPromptImage: {fileID: 0}
   pulseSpeed: 2
   pulseScale: 1.05
