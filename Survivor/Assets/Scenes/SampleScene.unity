@@ -1030,7 +1030,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EventMissionManager
   firstTriggerDelay: 60
-  intervalBetweenEvents: 5
+  intervalBetweenEvents: 65
   isRandomOrder: 1
   availableMissions:
   - {fileID: 1370985040}
@@ -1934,6 +1934,8 @@ MonoBehaviour:
   skillResultUI: {fileID: 1610419585}
   resultText: {fileID: 0}
   resultSkillImage: {fileID: 1610419586}
+  gpText: {fileID: 0}
+  gachaCost: 100
   playerObject: {fileID: 219960696}
   skillDatabase:
   - {fileID: 11400000, guid: d9641cbaa1c043e468658766b7b66ce2, type: 2}
@@ -2104,7 +2106,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1123851487
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2678,7 +2680,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CountdownTimer
   timerText: {fileID: 888696581}
-  totalTime: 300
+  totalTime: 180
   resultSceneName: ResultScene
 --- !u!4 &1328263941
 Transform:
@@ -2688,8 +2690,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1328263939}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.70663, y: -0.51781, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -2.7066529, y: -0.51780725, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4592,7 +4594,6 @@ SceneRoots:
   m_Roots:
   - {fileID: 183993855}
   - {fileID: 732797524}
-  - {fileID: 1328263941}
   - {fileID: 1948313059}
   - {fileID: 1224246969}
   - {fileID: 3652812407404478737}
@@ -4606,3 +4607,4 @@ SceneRoots:
   - {fileID: 1629676553}
   - {fileID: 817179105}
   - {fileID: 543396788}
+  - {fileID: 1328263941}
