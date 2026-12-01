@@ -131,7 +131,6 @@ Transform:
   m_Children:
   - {fileID: 7873301628196230388}
   - {fileID: 3338635923804907225}
-  - {fileID: 7743289791212272018}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &653231142774652164
@@ -247,8 +246,8 @@ MonoBehaviour:
   warningSpriteRenderer: {fileID: 4326219149792272681}
   eyeGlowSpriteRenderer: {fileID: 1826767594496180979}
   eyeGlowDuration: 0.1
-  magicCircle: {fileID: 2515524380464956009, guid: f1c9278dc4edda34c9c3575366746844, type: 3}
-  magicCircleRenderer: {fileID: 942061525001319862, guid: f1c9278dc4edda34c9c3575366746844, type: 3}
+  magicCircle: {fileID: 0}
+  magicCircleRenderer: {fileID: 0}
   magicCircleColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   magicCircleStartScale: 0.7
   magicCircleEndScale: 1.5
@@ -292,6 +291,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHP: 300
   GPDropAmount: 1
+  dropOrbCountOnHit: 0
+  dropOrbCountOnDeath: 1
+  dropSpreadRadius: 1
   deathEffectPrefab: {fileID: 4507934178083678765, guid: 9fbec09751879cf4c801d0e7bd6face9, type: 3}
   dropOrbPrefab: {fileID: 7934304021674551781, guid: 9884841c9faeb2640bc0fce6302f11aa, type: 3}
   scoreReward: 300
@@ -928,94 +930,4 @@ Transform:
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 6484452817633982394, guid: ee3b7ec552c02454981892e349251ec3, type: 3}
   m_PrefabInstance: {fileID: 7346697134227773075}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &7701029142279627614
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1172661498968085640}
-    m_Modifications:
-    - target: {fileID: 119974559492315852, guid: f1c9278dc4edda34c9c3575366746844, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 119974559492315852, guid: f1c9278dc4edda34c9c3575366746844, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 119974559492315852, guid: f1c9278dc4edda34c9c3575366746844, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 119974559492315852, guid: f1c9278dc4edda34c9c3575366746844, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.03
-      objectReference: {fileID: 0}
-    - target: {fileID: 119974559492315852, guid: f1c9278dc4edda34c9c3575366746844, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -5.27
-      objectReference: {fileID: 0}
-    - target: {fileID: 119974559492315852, guid: f1c9278dc4edda34c9c3575366746844, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 119974559492315852, guid: f1c9278dc4edda34c9c3575366746844, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 119974559492315852, guid: f1c9278dc4edda34c9c3575366746844, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 119974559492315852, guid: f1c9278dc4edda34c9c3575366746844, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 119974559492315852, guid: f1c9278dc4edda34c9c3575366746844, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 119974559492315852, guid: f1c9278dc4edda34c9c3575366746844, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 119974559492315852, guid: f1c9278dc4edda34c9c3575366746844, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 119974559492315852, guid: f1c9278dc4edda34c9c3575366746844, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 942061525001319862, guid: f1c9278dc4edda34c9c3575366746844, type: 3}
-      propertyPath: m_Color.a
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 942061525001319862, guid: f1c9278dc4edda34c9c3575366746844, type: 3}
-      propertyPath: m_Color.b
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 942061525001319862, guid: f1c9278dc4edda34c9c3575366746844, type: 3}
-      propertyPath: m_Color.g
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2515524380464956009, guid: f1c9278dc4edda34c9c3575366746844, type: 3}
-      propertyPath: m_Name
-      value: MajicCircle
-      objectReference: {fileID: 0}
-    - target: {fileID: 2515524380464956009, guid: f1c9278dc4edda34c9c3575366746844, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: f1c9278dc4edda34c9c3575366746844, type: 3}
---- !u!4 &7743289791212272018 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 119974559492315852, guid: f1c9278dc4edda34c9c3575366746844, type: 3}
-  m_PrefabInstance: {fileID: 7701029142279627614}
   m_PrefabAsset: {fileID: 0}
