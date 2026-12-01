@@ -286,7 +286,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3e7fe1cfdb732049afde80aff24f887, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHP: 150
+  maxHP: 200
   GPDropAmount: 1
   dropOrbCountOnHit: 1
   dropOrbCountOnDeath: 1
@@ -306,5 +306,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 306d4374a85aec04aa451f27a2e61efa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::E_Enemy2Controller
-  moveSpeed: 4
+  moveSpeed: 3
   contactDamage: 1
