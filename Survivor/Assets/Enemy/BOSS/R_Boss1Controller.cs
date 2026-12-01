@@ -10,6 +10,7 @@ public class R_Boss1Controller : MonoBehaviour, IEnemyAttack
     [Header("弾のPrefab")]
     public GameObject homingBullet;
     public GameObject straightBullet;
+    public GameObject splitBulletPrefab;
 
     [Header("弾の生成位置")]
     public Transform bulletSpawnPoint;
@@ -30,6 +31,12 @@ public class R_Boss1Controller : MonoBehaviour, IEnemyAttack
     public GameObject rockSpikePrefab;
     public int rockSpikeCount = 3;
     public float rockSpikeInterval = 0.6f;
+
+    [Header("岩の牢獄")]
+    public GameObject rockPrisonPrefab;
+    public int prisonRockCount = 24;
+    public float prisonRadius = 3.0f;
+    public float prisonOpeningAngle = 70f;
 
     [Header("攻撃予告設定")]
     public float flashInterval = 0.12f;
@@ -322,19 +329,83 @@ public class R_Boss1Controller : MonoBehaviour, IEnemyAttack
     // 岩の牢獄
     IEnumerator AttackRockPrison()
     {
-        Debug.Log("岩の牢獄");
+        if (rockPrisonPrefab == null || player == null)
+            yield break;
 
-        // 後で実装
+        // プレイヤーを中心に配置
+        Vector2 center = player.position;
+
+        // プレイヤーからラスボスへの方向
+        Vector2 bossDirection =
+            ((Vector2)transform.position - center).normalized;
+
+        float bossAngle =
+            Mathf.Atan2(bossDirection.y, bossDirection.x)
+            * Mathf.Rad2Deg;
+
+        float angleStep = 360f / prisonRockCount;
+
+        for (int i = 0; i < prisonRockCount; i++)
+        {
+            float angle = i * angleStep;
+
+            // ラスボス方向の穴を判定
+            float angleDifference =
+                Mathf.Abs(Mathf.DeltaAngle(bossAngle, angle));
+
+            if (angleDifference < prisonOpeningAngle / 2f)
+                continue;
+
+            // 円周上の配置位置
+            float radian = angle * Mathf.Deg2Rad;
+
+            Vector2 position = center + new Vector2(
+                Mathf.Cos(radian),
+                Mathf.Sin(radian)
+            ) * prisonRadius;
+
+            GameObject rock = Instantiate(
+                rockPrisonPrefab,
+                position,
+                Quaternion.identity
+            );
+
+            if (attackManager != null)
+                attackManager.RegisterBullet(rock);
+        }
 
         yield return null;
     }
 
     // 4分裂炸裂弾
+    // 4分裂炸裂弾
+    // 4分裂炸裂弾
     IEnumerator AttackSplitBullet()
     {
-        Debug.Log("4分裂炸裂弾");
+        if (splitBulletPrefab == null || player == null)
+            yield break;
 
-        // 後で実装
+        Vector3 spawnPosition = GetSpawnPosition();
+
+        // プレイヤー方向を計算
+        Vector2 direction =
+            ((Vector2)player.position - (Vector2)spawnPosition).normalized;
+
+        GameObject bullet = Instantiate(
+            splitBulletPrefab,
+            spawnPosition,
+            Quaternion.identity
+        );
+
+        // 移動方向を設定
+        B1_Bullet5 bulletScript =
+            bullet.GetComponent<B1_Bullet5>();
+
+        if (bulletScript != null)
+            bulletScript.Initialize(direction);
+
+        if (attackManager != null)
+            attackManager.RegisterBullet(bullet);
 
         yield return null;
     }

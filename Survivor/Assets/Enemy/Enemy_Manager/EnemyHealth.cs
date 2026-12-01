@@ -90,7 +90,6 @@ public class EnemyHealth : MonoBehaviour
         if (isDead) return;
 
         isDead = true;
-
         // プレイヤーにスコアを加算
         GameObject playerObject =
             GameObject.FindGameObjectWithTag("Player");
