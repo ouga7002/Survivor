@@ -21,6 +21,10 @@ public class SkillGachaManager : MonoBehaviour
     [Header("UIテキスト・画像設定")]
     [SerializeField] private TextMeshProUGUI resultText;
     [SerializeField] private Image resultSkillImage;
+    [SerializeField] private TextMeshProUGUI gpText;
+
+    [Header("ガチャ設定")]
+    [SerializeField] private int gachaCost = 100;
 
     [Header("プレイヤー設定")]
     [SerializeField] private GameObject playerObject;
@@ -28,6 +32,8 @@ public class SkillGachaManager : MonoBehaviour
     [Header("スキルデータ設定")]
     [SerializeField]
     private List<SkillData> skillDatabase = new List<SkillData>();
+
+    private PlayerStatus playerStatus;
 
     private GachaState currentState = GachaState.None;
 
@@ -52,6 +58,8 @@ public class SkillGachaManager : MonoBehaviour
         ResetAllSkills();
 
         UpdateUIState(GachaState.None);
+
+        UpdateGPText();
     }
 
     // =====================================
@@ -60,9 +68,10 @@ public class SkillGachaManager : MonoBehaviour
 
     void FindPlayer()
     {
-        if (playerObject != null) return;
-
-        playerObject = GameObject.Find("player2_0");
+        if (playerObject == null)
+        {
+            playerObject = GameObject.Find("player2_0");
+        }
 
         if (playerObject == null)
         {
@@ -73,6 +82,17 @@ public class SkillGachaManager : MonoBehaviour
         {
             Debug.LogError(
                 "[SkillGachaManager] Playerが見つかりません。"
+            );
+
+            return;
+        }
+
+        playerStatus = playerObject.GetComponent<PlayerStatus>();
+
+        if (playerStatus == null)
+        {
+            Debug.LogError(
+                "[SkillGachaManager] PlayerStatusが見つかりません。"
             );
         }
     }
@@ -135,6 +155,9 @@ public class SkillGachaManager : MonoBehaviour
 
     void Update()
     {
+        // GP表示を更新
+        UpdateGPText();
+
         switch (currentState)
         {
             case GachaState.None:
@@ -176,6 +199,17 @@ public class SkillGachaManager : MonoBehaviour
 
                 break;
         }
+    }
+
+    // =====================================
+    // GP表示更新
+    // =====================================
+
+    void UpdateGPText()
+    {
+        if (gpText == null || playerStatus == null) return;
+
+        gpText.text = "GP: " + playerStatus.CurrentGP;
     }
 
     // =====================================
@@ -251,7 +285,7 @@ public class SkillGachaManager : MonoBehaviour
             totalWeight += data.drawWeight;
         }
 
-        // 全スキル獲得済み、または抽選可能なスキルがない
+        // 抽選可能なスキルがない場合
         if (availableSkills.Count == 0 || totalWeight <= 0f)
         {
             if (resultText != null)
@@ -264,6 +298,38 @@ public class SkillGachaManager : MonoBehaviour
             {
                 resultSkillImage.gameObject.SetActive(false);
             }
+
+            UpdateUIState(GachaState.ResultScreen);
+
+            return;
+        }
+
+        // PlayerStatus確認
+        if (playerStatus == null)
+        {
+            Debug.LogError(
+                "[Gacha] PlayerStatusが見つかりません！"
+            );
+
+            return;
+        }
+
+        // GPを消費
+        if (!playerStatus.TrySpendGatyaPoint(gachaCost))
+        {
+            if (resultText != null)
+            {
+                resultText.text =
+                    "GPが足りません！\nガチャには"
+                    + gachaCost + "GP必要です。";
+            }
+
+            if (resultSkillImage != null)
+            {
+                resultSkillImage.gameObject.SetActive(false);
+            }
+
+            UpdateGPText();
 
             UpdateUIState(GachaState.ResultScreen);
 
@@ -296,7 +362,11 @@ public class SkillGachaManager : MonoBehaviour
                 availableSkills[availableSkills.Count - 1];
         }
 
+        // スキル獲得
         AcquireSkill(selectedSkill);
+
+        // GP表示更新
+        UpdateGPText();
 
         UpdateUIState(GachaState.ResultScreen);
     }
