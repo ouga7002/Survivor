@@ -49,7 +49,7 @@ MonoBehaviour:
     spawnTime: 30
     hasSpawned: 0
   - bossPrefab: {fileID: 7643033774077511420, guid: d1938e1856f59cb4f90ec6dfea7cdd3b, type: 3}
-    spawnTime: 300
+    spawnTime: 150
     hasSpawned: 0
   minSpawnDistance: 10
   maxSpawnDistance: 12
