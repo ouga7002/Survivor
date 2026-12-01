@@ -306,5 +306,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 306d4374a85aec04aa451f27a2e61efa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::E_Enemy2Controller
-  moveSpeed: 3
+  moveSpeed: 5
   contactDamage: 1
