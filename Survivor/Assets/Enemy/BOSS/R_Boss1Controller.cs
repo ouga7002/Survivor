@@ -38,6 +38,12 @@ public class R_Boss1Controller : MonoBehaviour, IEnemyAttack
     public float prisonRadius = 3.0f;
     public float prisonOpeningAngle = 70f;
 
+    [Header("ラスボス登場演出")]
+    public GameObject magicCirclePrefab;
+    public float appearanceDelay = 1f;
+
+    private SpriteRenderer bossSpriteRenderer;
+
     [Header("攻撃予告設定")]
     public float flashInterval = 0.12f;
 
@@ -70,14 +76,16 @@ public class R_Boss1Controller : MonoBehaviour, IEnemyAttack
 
         if (playerObject != null)
             player = playerObject.transform;
+        bossSpriteRenderer = GetComponent<SpriteRenderer>();
 
-        SpriteRenderer spriteRenderer =
-            GetComponent<SpriteRenderer>();
+        // 登場演出前はラスボスを非表示
+        if (bossSpriteRenderer != null)
+            bossSpriteRenderer.enabled = false;
 
         if (warningSpriteRenderer != null)
         {
-            if (spriteRenderer != null)
-                warningSpriteRenderer.sprite = spriteRenderer.sprite;
+            if (bossSpriteRenderer != null)
+                warningSpriteRenderer.sprite = bossSpriteRenderer.sprite;
 
             warningSpriteRenderer.enabled = false;
             warningSpriteRenderer.color =
@@ -87,7 +95,37 @@ public class R_Boss1Controller : MonoBehaviour, IEnemyAttack
         if (eyeGlowSpriteRenderer != null)
             eyeGlowSpriteRenderer.enabled = false;
 
-        attackCoroutine = StartCoroutine(AttackLoop());
+        attackCoroutine = StartCoroutine(BossAppearance());
+    }
+
+    // ラスボス登場演出
+    IEnumerator BossAppearance()
+    {
+        // 魔法陣を生成
+        GameObject circle = null;
+
+        if (magicCirclePrefab != null)
+        {
+            circle = Instantiate(
+                magicCirclePrefab,
+                transform.position,
+                Quaternion.identity
+            );
+        }
+
+        // 1秒待機
+        yield return new WaitForSeconds(appearanceDelay);
+
+        // ラスボス出現
+        if (bossSpriteRenderer != null)
+            bossSpriteRenderer.enabled = true;
+
+        // 魔法陣消失
+        if (circle != null)
+            Destroy(circle);
+
+        // 通常の攻撃開始
+        yield return StartCoroutine(AttackLoop());
     }
 
     IEnumerator AttackLoop()

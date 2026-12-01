@@ -158,6 +158,8 @@ MonoBehaviour:
   prisonRockCount: 24
   prisonRadius: 5
   prisonOpeningAngle: 70
+  magicCirclePrefab: {fileID: 4134583599336491395, guid: 9640e4f225236d043ab82b019321db1c, type: 3}
+  appearanceDelay: 1.5
   flashInterval: 0.12
   warningSpriteRenderer: {fileID: 934620028814711365}
   eyeGlowSpriteRenderer: {fileID: 934620028814711365}
