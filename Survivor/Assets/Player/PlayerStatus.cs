@@ -32,6 +32,7 @@ public class PlayerStatus : MonoBehaviour
 
     void Awake()
     {
+        ScoreData.TotalScore = 0;
         CurrentAtk = baseAtk;
         MaxHp = baseHp;
         CurrentHp = baseHp;
@@ -138,10 +139,9 @@ public class PlayerStatus : MonoBehaviour
         if (amount <= 0) return;
 
         CurrentScore += amount;
+        ScoreData.TotalScore += amount;
 
-        Debug.Log(
-            $"スコアを{amount}獲得！ 現在のスコア：{CurrentScore}"
-        );
+        Debug.Log($"スコアを{amount}獲得！ 現在のスコア：{CurrentScore}");
     }
 
     // =====================================
