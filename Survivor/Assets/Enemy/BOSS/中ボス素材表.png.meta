@@ -832,10 +832,10 @@ TextureImporter:
       name: "\u4E2D\u30DC\u30B9\u7D20\u6750\u8868_23"
       rect:
         serializedVersion: 2
-        x: 765
-        y: 596
-        width: 115
-        height: 141
+        x: 775
+        y: 607
+        width: 82
+        height: 111
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}

@@ -960,6 +960,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 01fef2b3f6fb53349a7e2d3c41a648b0, type: 3}
+--- !u!1 &537164185 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7229375305589946528, guid: c6e82043045c97a42879a75c483faf62, type: 3}
+  m_PrefabInstance: {fileID: 1988886982}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &543396787
 GameObject:
   m_ObjectHideFlags: 0
@@ -3082,10 +3087,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShotgunAttack
   aimCursor: {fileID: 1718772359}
   bulletPrefab: {fileID: 7475178647524223358, guid: 89cad84c92d1706489a65945c948236e, type: 3}
-  shotgunVisualObject: {fileID: 7229375305589946528, guid: c6e82043045c97a42879a75c483faf62, type: 3}
+  shotgunVisualObject: {fileID: 537164185}
   baseWeaponAtk: 5
   attackInterval: 1
   aimDistance: 1.2
+  showDuration: 0.2
   bulletCount: 3
   spreadAngle: 30
 --- !u!1001 &1434636571
@@ -4032,6 +4038,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1418600290}
     m_Modifications:
+    - target: {fileID: 6388211769618166030, guid: c6e82043045c97a42879a75c483faf62, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7229375305589946528, guid: c6e82043045c97a42879a75c483faf62, type: 3}
       propertyPath: m_Name
       value: shootgun

@@ -125,7 +125,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 4
+  m_Constraints: 7
 --- !u!114 &-5356399164270343917
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -140,6 +140,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::R_Boss1Controller
   homingBullet: {fileID: 7606331075079873860, guid: 7ed30077a30ef47468d2e38128be8667, type: 3}
   straightBullet: {fileID: 3639169759883516571, guid: 5f308b1578933174483a572862439301, type: 3}
+  splitBulletPrefab: {fileID: 8397019579014361298, guid: e7cc5be0ff074e24682d1629d2a0aa5a, type: 3}
   bulletSpawnPoint: {fileID: 0}
   spawnHeight: 1
   attackInterval: 4
@@ -152,6 +153,10 @@ MonoBehaviour:
   rockSpikePrefab: {fileID: 1618431917351482523, guid: 9765e11896e4f374e9abb7fd40941ba6, type: 3}
   rockSpikeCount: 3
   rockSpikeInterval: 0.6
+  rockPrisonPrefab: {fileID: 3551727572485756967, guid: f6cc7111b179fdf4d8a06af96cc2f134, type: 3}
+  prisonRockCount: 24
+  prisonRadius: 5
+  prisonOpeningAngle: 70
   flashInterval: 0.12
   warningSpriteRenderer: {fileID: 0}
   eyeGlowSpriteRenderer: {fileID: 0}
