@@ -21,6 +21,7 @@ public class EventMissionManager : MonoBehaviour
     private BaseEventMission currentMission;
     private float nextEventTimer;
     private int sequentialIndex = 0;
+    private int lastMissionIndex = -1; // 直前に選ばれたミッションの番号を記憶する用
 
     void Start()
     {
@@ -73,9 +74,19 @@ public class EventMissionManager : MonoBehaviour
 
     private void TriggerNextMission()
     {
+        if (availableMissions.Count == 0) return;
+
         if (isRandomOrder)
         {
             int randIndex = Random.Range(0, availableMissions.Count);
+
+            // ミッションが2つ以上ある場合、直前と同じならもう一度選び直す（連続発生を防ぐ）
+            if (availableMissions.Count > 1 && randIndex == lastMissionIndex)
+            {
+                randIndex = (randIndex + 1) % availableMissions.Count;
+            }
+
+            lastMissionIndex = randIndex;
             currentMission = availableMissions[randIndex];
         }
         else
@@ -106,3 +117,4 @@ public class EventMissionManager : MonoBehaviour
         nextEventTimer = intervalBetweenEvents;
     }
 }
+

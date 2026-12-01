@@ -976,8 +976,6 @@ GameObject:
   - component: {fileID: 543396788}
   - component: {fileID: 543396791}
   - component: {fileID: 543396790}
-  - component: {fileID: 543396789}
-  - component: {fileID: 543396792}
   m_Layer: 0
   m_Name: EventMissionManager
   m_TagString: Untagged
@@ -999,27 +997,10 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1995031617}
+  - {fileID: 1370985041}
+  - {fileID: 1904944078}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &543396789
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 543396787}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ce006e8a3317f64eb1423529447d64d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EliteHuntMission
-  missionTitle: "\u7DCA\u6025\u30DF\u30C3\u30B7\u30E7\u30F3"
-  missionDescription: "\u5F37\u6575\u304C\u73FE\u308C\u305F!!\u6642\u9593\u5185\u306B\u5012\u305B!!"
-  timeLimit: 30
-  rewardGP: 100
-  rewardScore: 1000
-  eliteEnemyPrefab: {fileID: 8482050319378856896, guid: 7d74b1e6f5e38c6428ea748d8af171f1, type: 3}
-  spawnDistance: 8
 --- !u!114 &543396790
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1049,34 +1030,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EventMissionManager
   firstTriggerDelay: 60
-  intervalBetweenEvents: 60
+  intervalBetweenEvents: 5
   isRandomOrder: 1
   availableMissions:
-  - {fileID: 543396789}
-  - {fileID: 543396789}
+  - {fileID: 1370985040}
+  - {fileID: 1904944077}
   playerTransform: {fileID: 1418600290}
   playerStatus: {fileID: 1418600293}
   missionUI: {fileID: 543396790}
---- !u!114 &543396792
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 543396787}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bf622f4938cedb64a8b0c7036f3400d4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TreasureHuntMission
-  missionTitle: "\u7DCA\u6025\u30DF\u30C3\u30B7\u30E7\u30F3"
-  missionDescription: "\u73CD\u3057\u3044\u30E2\u30F3\u30B9\u30BF\u30FC\u304C\u73FE\u308C\u305F!!\u6642\u9593\u5185\u306B\u5012\u3057\u3066\u307F\u3088\u3046!!"
-  timeLimit: 30
-  rewardGP: 200
-  rewardScore: 1000
-  treasureEnemyPrefab: {fileID: 5272686950124487040, guid: f29520e32150d65428ac83315945b4e2, type: 3}
-  arrowUIPrefab: {fileID: 1123851486}
-  spawnDistance: 6
 --- !u!1001 &599845418
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2717,7 +2678,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CountdownTimer
   timerText: {fileID: 888696581}
-  totalTime: 120
+  totalTime: 300
   resultSceneName: ResultScene
 --- !u!4 &1328263941
 Transform:
@@ -2813,6 +2774,57 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1370985039
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1370985041}
+  - component: {fileID: 1370985040}
+  m_Layer: 0
+  m_Name: EliteHuntMission
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1370985040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1370985039}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ce006e8a3317f64eb1423529447d64d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EliteHuntMission
+  missionTitle: "\u7DCA\u6025\u30DF\u30C3\u30B7\u30E7\u30F3"
+  missionDescription: "\u5F37\u6575\u304C\u73FE\u308C\u305F!!\u6642\u9593\u5185\u306B\u5012\u305B!!"
+  timeLimit: 30
+  rewardGP: 100
+  rewardScore: 1000
+  eliteEnemyPrefab: {fileID: 8482050319378856896, guid: 7d74b1e6f5e38c6428ea748d8af171f1, type: 3}
+  spawnDistance: 8
+--- !u!4 &1370985041
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1370985039}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 541.8178, y: 236.79095, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 543396788}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1378922699
 PrefabInstance:
@@ -3892,6 +3904,58 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!1 &1904944076
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1904944078}
+  - component: {fileID: 1904944077}
+  m_Layer: 0
+  m_Name: TreasureHuntMission
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1904944077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1904944076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf622f4938cedb64a8b0c7036f3400d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TreasureHuntMission
+  missionTitle: "\u7DCA\u6025\u30DF\u30C3\u30B7\u30E7\u30F3"
+  missionDescription: "\u73CD\u3057\u3044\u30E2\u30F3\u30B9\u30BF\u30FC\u304C\u73FE\u308C\u305F!!\u6642\u9593\u5185\u306B\u5012\u3057\u3066\u307F\u3088\u3046!!"
+  timeLimit: 30
+  rewardGP: 200
+  rewardScore: 1000
+  treasureEnemyPrefab: {fileID: 5272686950124487040, guid: f29520e32150d65428ac83315945b4e2, type: 3}
+  arrowUIPrefab: {fileID: 1123851486}
+  spawnDistance: 8
+--- !u!4 &1904944078
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1904944076}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 541.8178, y: 236.79095, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 543396788}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1909678180 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 911767697465250786, guid: 6fc5d1196d8f364459acf033b96cd06a, type: 3}
