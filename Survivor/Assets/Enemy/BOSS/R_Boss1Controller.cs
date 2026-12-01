@@ -1,207 +1,365 @@
 using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
 
 public class R_Boss1Controller : MonoBehaviour, IEnemyAttack
 {
-    public float moveSpeed = 2;
-
     private Transform player;
-    private Rigidbody2D rb;
-    private SpriteRenderer spriteRenderer;
     private EnemyAttackManager attackManager;
 
     [Header("弾のPrefab")]
-    public GameObject bullet1; // 3方向直進弾
-    public GameObject bullet2; // 既存の追尾弾
+    public GameObject homingBullet;
+    public GameObject straightBullet;
 
-    // 既存の追尾弾の生成位置
+    [Header("弾の生成位置")]
     public Transform bulletSpawnPoint;
-
     public float spawnHeight = 1.0f;
 
     [Header("攻撃設定")]
     public float attackInterval = 5f;
+    public float firstAttackDelay = 2f;
+    public float attackWarningDuration = 1.5f;
+    public float attackBetweenDelay = 0.5f;
 
-    [Header("追尾弾の設定")]
-    public int homingBulletCount = 2;
-    public float homingBulletSpacing = 0.5f;
+    [Header("32方向拡散弾の設定")]
+    public int spreadBulletCount = 32;
+    public float spreadAngle = 360f;
+    public float spreadBulletSpawnDistance = 1.0f;
 
-    [Header("5方向直進弾の設定")]
-    public int straightBulletCount = 5;
-    public float straightBulletSpreadAngle = 15f;
-    public float straightBulletSpawnDistance = 1.0f;
+    [Header("岩の棘")]
+    public GameObject rockSpikePrefab;
+    public int rockSpikeCount = 3;
+    public float rockSpikeInterval = 0.6f;
+
+    [Header("攻撃予告設定")]
+    public float flashInterval = 0.12f;
+
+    [Header("ボス点滅用")]
+    public SpriteRenderer warningSpriteRenderer;
+
+    [Header("攻撃直前の目の発光")]
+    public SpriteRenderer eyeGlowSpriteRenderer;
+    public float eyeGlowDuration = 0.1f;
+
+    private Coroutine attackCoroutine;
+    private bool isAttacking = true;
+    private bool isDead;
+
+    private enum AttackType
+    {
+        Homing,
+        Spread32,
+        RockSpike,
+        RockPrison,
+        SplitBullet
+    }
 
     void Start()
     {
-        rb = GetComponent<Rigidbody2D>();
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        attackManager = GetComponent<EnemyAttackManager>();
 
         GameObject playerObject =
             GameObject.FindGameObjectWithTag("Player");
 
         if (playerObject != null)
-        {
             player = playerObject.transform;
+
+        SpriteRenderer spriteRenderer =
+            GetComponent<SpriteRenderer>();
+
+        if (warningSpriteRenderer != null)
+        {
+            if (spriteRenderer != null)
+                warningSpriteRenderer.sprite = spriteRenderer.sprite;
+
+            warningSpriteRenderer.enabled = false;
+            warningSpriteRenderer.color =
+                new Color(1f, 0.5f, 0f, 0.7f);
         }
 
-        // 2秒後から5秒おきに攻撃
-        InvokeRepeating(nameof(Attack), 2f, attackInterval);
+        if (eyeGlowSpriteRenderer != null)
+            eyeGlowSpriteRenderer.enabled = false;
 
-        attackManager = GetComponent<EnemyAttackManager>();
+        attackCoroutine = StartCoroutine(AttackLoop());
     }
 
-    void Attack()
+    IEnumerator AttackLoop()
     {
-        if (player == null) return;
+        yield return new WaitForSeconds(firstAttackDelay);
 
-        // どちらの攻撃を使うかランダムに決定
-        bool useStraightAttack =
-            bullet1 != null &&
-            (bullet2 == null || Random.value < 0.5f);
+        while (isAttacking && !isDead)
+        {
+            if (player == null)
+                yield break;
 
-        if (useStraightAttack)
-        {
-            AttackStraight();
-        }
-        else
-        {
-            AttackHoming();
+            // 5種類の攻撃から選択
+            List<AttackType> attacks = new List<AttackType>
+            {
+                AttackType.Homing,
+                AttackType.Spread32,
+                AttackType.RockSpike,
+                AttackType.RockPrison,
+                AttackType.SplitBullet
+            };
+
+            // 1つ目をランダム選択
+            AttackType attack1 =
+                attacks[Random.Range(0, attacks.Count)];
+
+            attacks.Remove(attack1);
+
+            // 残り4種類から2つ目を選択
+            AttackType attack2 =
+                attacks[Random.Range(0, attacks.Count)];
+
+            // 攻撃予告
+            yield return StartCoroutine(ShowAttackWarning());
+
+            if (!isAttacking || isDead)
+                yield break;
+
+            // 1つ目の攻撃
+            yield return StartCoroutine(ExecuteAttack(attack1));
+
+            if (!isAttacking || isDead)
+                yield break;
+
+            yield return new WaitForSeconds(attackBetweenDelay);
+
+            // 2つ目の攻撃
+            yield return StartCoroutine(ExecuteAttack(attack2));
+
+            // 次の攻撃周期まで待機
+            yield return new WaitForSeconds(attackInterval);
         }
     }
 
-
-    void AttackHoming()
+    // 攻撃予告
+    IEnumerator ShowAttackWarning()
     {
-        if (bullet2 == null) return;
+        float elapsed = 0f;
 
-        Vector3 centerPosition;
+        float glowDuration =
+            Mathf.Clamp(eyeGlowDuration, 0f, attackWarningDuration);
 
-        if (bulletSpawnPoint != null)
+        float warningDuration =
+            attackWarningDuration - glowDuration;
+
+        // 通常の点滅予告
+        while (elapsed < warningDuration && isAttacking)
         {
-            centerPosition = bulletSpawnPoint.position;
+            if (warningSpriteRenderer != null)
+                warningSpriteRenderer.enabled = true;
+
+            float waitTime = Mathf.Min(
+                flashInterval,
+                warningDuration - elapsed);
+
+            yield return new WaitForSeconds(waitTime);
+
+            if (warningSpriteRenderer != null)
+                warningSpriteRenderer.enabled = false;
+
+            yield return new WaitForSeconds(waitTime);
+
+            elapsed += waitTime * 2f;
         }
-        else
+
+        // 攻撃直前の発光
+        if (eyeGlowSpriteRenderer != null)
+            eyeGlowSpriteRenderer.enabled = true;
+
+        yield return new WaitForSeconds(glowDuration);
+
+        HideAttackWarning();
+    }
+
+    void HideAttackWarning()
+    {
+        if (warningSpriteRenderer != null)
+            warningSpriteRenderer.enabled = false;
+
+        if (eyeGlowSpriteRenderer != null)
+            eyeGlowSpriteRenderer.enabled = false;
+    }
+
+    // 選択した攻撃を実行
+    IEnumerator ExecuteAttack(AttackType attack)
+    {
+        switch (attack)
         {
-            centerPosition = transform.position;
-            centerPosition.y += spawnHeight;
+            case AttackType.Homing:
+                yield return StartCoroutine(AttackHoming());
+                break;
+
+            case AttackType.Spread32:
+                yield return StartCoroutine(AttackSpread32());
+                break;
+
+            case AttackType.RockSpike:
+                yield return StartCoroutine(AttackRockSpike());
+                break;
+
+            case AttackType.RockPrison:
+                yield return StartCoroutine(AttackRockPrison());
+                break;
+
+            case AttackType.SplitBullet:
+                yield return StartCoroutine(AttackSplitBullet());
+                break;
+        }
+    }
+
+    // 追尾弾2発
+    IEnumerator AttackHoming()
+    {
+        if (homingBullet == null)
+            yield break;
+
+        Vector3 basePosition = GetSpawnPosition();
+
+        // 左右に2発生成
+        GameObject bullet1 = Instantiate(
+            homingBullet,
+            basePosition + Vector3.left * 0.5f,
+            Quaternion.identity
+        );
+
+        GameObject bullet2 = Instantiate(
+            homingBullet,
+            basePosition + Vector3.right * 0.5f,
+            Quaternion.identity
+        );
+
+        if (attackManager != null)
+        {
+            attackManager.RegisterBullet(bullet1);
+            attackManager.RegisterBullet(bullet2);
         }
 
-        // プレイヤーに向かう方向
-        Vector2 direction =
-            ((Vector2)player.position - (Vector2)centerPosition).normalized;
+        yield return null;
+    }
 
-        // 発射方向に対して垂直な方向
-        Vector2 perpendicular =
-            new Vector2(-direction.y, direction.x);
+    // 32方向拡散弾
+    IEnumerator AttackSpread32()
+    {
+        if (straightBullet == null || player == null)
+            yield break;
 
-        for (int i = 0; i < homingBulletCount; i++)
+        Vector2 baseDirection =
+            ((Vector2)player.position -
+            (Vector2)transform.position).normalized;
+
+        float baseAngle =
+            Mathf.Atan2(baseDirection.y, baseDirection.x)
+            * Mathf.Rad2Deg;
+
+        Vector2 spawnPosition = GetSpawnPosition();
+
+        float angleStep = spreadAngle / spreadBulletCount;
+
+        for (int i = 0; i < spreadBulletCount; i++)
         {
-            // 弾を横並びに配置
-            float offset =
-                (i - (homingBulletCount - 1) / 2f) * homingBulletSpacing;
+            float angle =
+                baseAngle - spreadAngle / 2f + angleStep * i;
 
-            Vector3 createPosition =
-                centerPosition + (Vector3)(perpendicular * offset);
+            Vector2 direction = new Vector2(
+                Mathf.Cos(angle * Mathf.Deg2Rad),
+                Mathf.Sin(angle * Mathf.Deg2Rad)
+            );
+
+            Vector2 createPosition =
+                spawnPosition + direction * spreadBulletSpawnDistance;
 
             GameObject bullet = Instantiate(
-                bullet2,
+                straightBullet,
                 createPosition,
                 Quaternion.identity
             );
 
+            B1_Bullet1 bulletScript =
+                bullet.GetComponent<B1_Bullet1>();
+
+            if (bulletScript != null)
+                bulletScript.Initialize(direction);
+
             if (attackManager != null)
-            {
                 attackManager.RegisterBullet(bullet);
-            }
         }
+
+        yield return null;
     }
 
-    // 5方向直進弾攻撃
-    void AttackStraight()
+    // プレイヤー足元の岩の棘3連
+    IEnumerator AttackRockSpike()
     {
-        if (bullet1 == null) return;
+        if (rockSpikePrefab == null || player == null)
+            yield break;
 
-        // プレイヤーに向かう方向
-        Vector2 direction =
-            ((Vector2)player.position - (Vector2)transform.position).normalized;
-
-        // ボスの目の前に生成
-        Vector2 spawnPosition =
-            (Vector2)transform.position +
-            direction * straightBulletSpawnDistance;
-
-        for (int i = 0; i < straightBulletCount; i++)
+        for (int i = 0; i < rockSpikeCount; i++)
         {
-            // 5発の角度を均等にずらす
-            float angle = 0f;
+            if (player == null || isDead)
+                yield break;
 
-            if (straightBulletCount > 1)
-            {
-                float t = (float)i / (straightBulletCount - 1);
-                angle = Mathf.Lerp(
-                    -straightBulletSpreadAngle,
-                    straightBulletSpreadAngle,
-                    t
-                );
-            }
+            // 出現時点でのプレイヤー位置を狙う
+            Vector3 spawnPosition = player.position;
 
-            Vector2 shotDirection =
-                Quaternion.Euler(0, 0, angle) * direction;
-
-            GameObject bullet = Instantiate(
-                bullet1,
+            GameObject spike = Instantiate(
+                rockSpikePrefab,
                 spawnPosition,
                 Quaternion.identity
             );
 
-            B1_Bullet1 straightBullet =
-                bullet.GetComponent<B1_Bullet1>();
-
-            if (straightBullet != null)
-            {
-                straightBullet.Initialize(shotDirection);
-            }
-            else
-            {
-                Debug.LogError(
-                    "Bullet1にB1_StraightBulletが設定されていません！");
-            }
-
             if (attackManager != null)
-            {
-                attackManager.RegisterBullet(bullet);
-            }
+                attackManager.RegisterBullet(spike);
+
+            // 次の棘まで待機
+            if (i < rockSpikeCount - 1)
+                yield return new WaitForSeconds(rockSpikeInterval);
         }
     }
 
-    void FixedUpdate()
+    // 岩の牢獄
+    IEnumerator AttackRockPrison()
     {
-        if (player == null)
-        {
-            rb.linearVelocity = Vector2.zero;
-            return;
-        }
+        Debug.Log("岩の牢獄");
 
-        Vector2 direction =
-            ((Vector2)player.position - rb.position).normalized;
+        // 後で実装
 
-        rb.linearVelocity = direction * moveSpeed;
-
-        // 左右の移動方向に合わせてスプライトを反転
-        if (spriteRenderer != null)
-        {
-            if (direction.x > 0.01f)
-            {
-                spriteRenderer.flipX = false;
-            }
-            else if (direction.x < -0.01f)
-            {
-                spriteRenderer.flipX = true;
-            }
-        }
+        yield return null;
     }
 
+    // 4分裂炸裂弾
+    IEnumerator AttackSplitBullet()
+    {
+        Debug.Log("4分裂炸裂弾");
+
+        // 後で実装
+
+        yield return null;
+    }
+
+    // 弾の生成位置取得
+    Vector3 GetSpawnPosition()
+    {
+        if (bulletSpawnPoint != null)
+            return bulletSpawnPoint.position;
+
+        Vector3 position = transform.position;
+        position.y += spawnHeight;
+
+        return position;
+    }
+
+    // 攻撃停止
     public void StopAttack()
     {
-        CancelInvoke(nameof(Attack));
+        isDead = true;
+        isAttacking = false;
+
+        HideAttackWarning();
+
+        if (attackCoroutine != null)
+            StopCoroutine(attackCoroutine);
     }
 }
