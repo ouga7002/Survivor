@@ -1938,7 +1938,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d5d8fb8891fa9f43836f18b297a9032, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KatanaHitbox
-  baseWeaponAtk: 30
+  baseWeaponAtk: 15
 --- !u!61 &972596004
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3693,7 +3693,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 320af3014c4e3704aaca2bf1ccf81fa8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KnifeHitbox
-  baseWeaponAtk: 15
+  baseWeaponAtk: 10
 --- !u!4 &1718772359 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2595502452938164658, guid: 1cfcdb2be764e3c4ba1e47c658b28b28, type: 3}
