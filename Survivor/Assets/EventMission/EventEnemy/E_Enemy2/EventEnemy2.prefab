@@ -32,7 +32,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -17.463074, y: 4.7734375, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -286,14 +286,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3e7fe1cfdb732049afde80aff24f887, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHP: 100
+  maxHP: 150
   GPDropAmount: 1
   dropOrbCountOnHit: 1
   dropOrbCountOnDeath: 1
   dropSpreadRadius: 1
   deathEffectPrefab: {fileID: 8736383580459821464, guid: 5b12dd08f1e2ce748b38698bbbf83c44, type: 3}
   dropOrbPrefab: {fileID: 5719624584010537925, guid: a97bcf08cb9f8764d9e7ea4ca7afb183, type: 3}
-  scoreReward: 10
+  scoreReward: 200
 --- !u!114 &3396841055812220476
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -306,5 +306,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 306d4374a85aec04aa451f27a2e61efa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::E_Enemy2Controller
-  moveSpeed: 3
+  moveSpeed: 4
   contactDamage: 1
