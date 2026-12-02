@@ -2994,7 +2994,7 @@ MonoBehaviour:
   damage: 1
   knockbackForce: 15
   knockbackDuration: 0.23
-  cooldown: 10
+  cooldown: 6
 --- !u!114 &1418600352
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3505,7 +3505,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSelectUI
   knifeHighlight: {fileID: 2036028146}
   gunHighlight: {fileID: 124232635}
+  knifeImage: {fileID: 2036028148}
+  gunImage: {fileID: 124232637}
   weaponSelectPanel: {fileID: 1629676548}
+  selectedColor: {r: 1, g: 1, b: 1, a: 1}
+  unselectedColor: {r: 0.45, g: 0.45, b: 0.45, a: 1}
+  pulseSpeed: 3
+  pulseScale: 1.05
 --- !u!1 &1662778391
 GameObject:
   m_ObjectHideFlags: 0

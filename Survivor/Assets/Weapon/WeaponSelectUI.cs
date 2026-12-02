@@ -1,23 +1,28 @@
 
 using UnityEngine;
+using UnityEngine.UI;
 using System.Collections;
 
 public class WeaponSelectUI : MonoBehaviour
 {
-    [Header("武器画像（常に表示するオブジェクト）")]
-    [SerializeField] private GameObject knifeOption;
-    [SerializeField] private GameObject gunOption;
-
-    [Header("選択中に光らせる枠")]
+    [Header("武器UI")]
     [SerializeField] private GameObject knifeHighlight;
     [SerializeField] private GameObject gunHighlight;
+
+    [Header("武器画像")]
+    [SerializeField] private Image knifeImage;
+    [SerializeField] private Image gunImage;
 
     [Header("武器選択UI全体")]
     [SerializeField] private GameObject weaponSelectPanel;
 
-    [Header("光る演出")]
+    [Header("表示設定")]
+    [SerializeField] private Color selectedColor = Color.white;
+    [SerializeField] private Color unselectedColor = new Color(0.45f, 0.45f, 0.45f, 1f);
+
+    [Header("光る動作")]
     [SerializeField] private float pulseSpeed = 3f;
-    [SerializeField] private float pulseScale = 1.05f;
+    [SerializeField] private float pulseScale = 1.08f;
 
     private int selectedIndex = 0;
     private bool isSelecting = true;
@@ -29,19 +34,17 @@ public class WeaponSelectUI : MonoBehaviour
     void Start()
     {
         Time.timeScale = 0f;
-
         isSelecting = true;
-        selectedIndex = 0;
 
         if (weaponSelectPanel != null)
             weaponSelectPanel.SetActive(true);
 
-        // 武器画像は両方とも常に表示
-        if (knifeOption != null)
-            knifeOption.SetActive(true);
+        // 両方の画像を常に表示
+        if (knifeHighlight != null)
+            knifeHighlight.SetActive(true);
 
-        if (gunOption != null)
-            gunOption.SetActive(true);
+        if (gunHighlight != null)
+            gunHighlight.SetActive(true);
 
         if (knifeHighlight != null)
             knifeOriginalScale = knifeHighlight.transform.localScale;
@@ -86,38 +89,44 @@ public class WeaponSelectUI : MonoBehaviour
 
     void UpdateHighlight()
     {
-        // 武器画像は常に表示
-        if (knifeOption != null)
-            knifeOption.SetActive(true);
-
-        if (gunOption != null)
-            gunOption.SetActive(true);
-
-        // 選択中の枠だけ表示
+        // 両方の画像を表示したままにする
         if (knifeHighlight != null)
-            knifeHighlight.SetActive(selectedIndex == 0);
+            knifeHighlight.SetActive(true);
 
         if (gunHighlight != null)
-            gunHighlight.SetActive(selectedIndex == 1);
+            gunHighlight.SetActive(true);
+
+        // 選択中の色を明るくする
+        if (knifeImage != null)
+            knifeImage.color = selectedIndex == 0
+                ? selectedColor : unselectedColor;
+
+        if (gunImage != null)
+            gunImage.color = selectedIndex == 1
+                ? selectedColor : unselectedColor;
     }
 
     void LateUpdate()
     {
         if (!isSelecting) return;
 
-        // 選択中の枠を少し拡大・縮小させて光っているように見せる
-        float pulse = 1f + (Mathf.Sin(Time.unscaledTime * pulseSpeed) + 1f)
-            * 0.5f * (pulseScale - 1f);
+        // Time.timeScale = 0 でも動くようにする
+        float pulse = 1f + Mathf.Sin(Time.unscaledTime * pulseSpeed) * 0.04f;
 
-        if (selectedIndex == 0 && knifeHighlight != null)
+        if (knifeHighlight != null)
         {
             knifeHighlight.transform.localScale =
-                knifeOriginalScale * pulse;
+                selectedIndex == 0
+                ? knifeOriginalScale * pulse
+                : knifeOriginalScale;
         }
-        else if (selectedIndex == 1 && gunHighlight != null)
+
+        if (gunHighlight != null)
         {
             gunHighlight.transform.localScale =
-                gunOriginalScale * pulse;
+                selectedIndex == 1
+                ? gunOriginalScale * pulse
+                : gunOriginalScale;
         }
     }
 
@@ -136,7 +145,6 @@ public class WeaponSelectUI : MonoBehaviour
             Debug.Log("【武器選択】銃で決定！");
         }
 
-        // 選択した武器をプレイヤーに適用
         WeaponInitializer initializer =
             FindFirstObjectByType<WeaponInitializer>();
 
