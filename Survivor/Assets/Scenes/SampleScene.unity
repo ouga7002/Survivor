@@ -1746,7 +1746,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
   m_UiScaleMode: 0
-  m_ReferencePixelsPerUnit: 100
+  m_ReferencePixelsPerUnit: 300
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 800, y: 600}
   m_ScreenMatchMode: 0
@@ -1834,6 +1834,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 70c1e0ddaaca444438f7436c87a1776c, type: 2}
   - {fileID: 11400000, guid: f24522a101b16294290b95d7043d14c7, type: 2}
   - {fileID: 11400000, guid: 7a9e62bcb18d5b6448a240f21d688d60, type: 2}
+  - {fileID: 11400000, guid: bfa5d6cab72248d49a33cc8ff15f8be9, type: 2}
 --- !u!1001 &972596000
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2538,6 +2539,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1418600362}
+    - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1418600371}
   m_SourcePrefab: {fileID: 100100000, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
 --- !u!1 &1328263939
 GameObject:
@@ -3046,6 +3050,28 @@ MonoBehaviour:
   showDuration: 0.2
   bulletCount: 3
   spreadAngle: 30
+--- !u!114 &1418600371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 219960696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbcb8abd5401a214e88d294d23773f79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FireballSkill
+  fireballPrefab: {fileID: 3355392086655846287, guid: 87b2b67e178673e42999ede2e795dbae, type: 3}
+  firePoint: {fileID: 0}
+  damage: 10
+  detectionRange: 8
+  attackInterval: 3
+  projectileSpeed: 8
+  projectileLifetime: 5
+  explosionRadius: 2
+  explosionPrefab: {fileID: 0}
+  explosionEffectLifetime: 1
 --- !u!1001 &1434636571
 PrefabInstance:
   m_ObjectHideFlags: 0
