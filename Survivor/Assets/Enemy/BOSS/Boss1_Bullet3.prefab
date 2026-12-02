@@ -194,7 +194,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e2fc61206b3c9f4a849dc7424746c8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStatus
-  Attack: 10
+  Attack: 20
 --- !u!114 &7675264779341575902
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -209,7 +209,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::R_Boss2RockSpike
   warningDuration: 0.6
   activeDuration: 1
-  emergeDistance: 1
   warningCircle: {fileID: 9014395073297230312}
   warningCircleAlpha: 0.7
 --- !u!1 &2302568276955415551

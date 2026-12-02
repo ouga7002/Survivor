@@ -52,4 +52,6 @@ MonoBehaviour:
   - enemyPrefab: {fileID: 8772636149481982011, guid: fcbad8c0906fb24478996bff8e42e0fd, type: 3}
     initialSize: 20
   - enemyPrefab: {fileID: 7164345444577715059, guid: 9db39d61cd012cd4fa1c9eb519e938a2, type: 3}
+    initialSize: 10
+  - enemyPrefab: {fileID: 6359469332110969092, guid: 4895de4bc15d4b649b2d86042edb3392, type: 3}
     initialSize: 20

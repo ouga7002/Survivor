@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: -6384962399028825177}
   - component: {fileID: -2838225284747244639}
   - component: {fileID: -3994624589001033299}
+  - component: {fileID: 2598095635132439774}
   m_Layer: 6
   m_Name: Boss1_Bullet2
   m_TagString: Enemy
@@ -229,8 +230,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3e7fe1cfdb732049afde80aff24f887, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHP: 10
+  maxHP: 30
   GPDropAmount: 0
-  deathEffectPrefab: {fileID: 0}
+  dropOrbCountOnHit: 0
+  dropOrbCountOnDeath: 0
+  dropSpreadRadius: 0
+  deathEffectPrefab: {fileID: 4507934178083678765, guid: 9fbec09751879cf4c801d0e7bd6face9, type: 3}
   dropOrbPrefab: {fileID: 0}
   scoreReward: 0
+--- !u!114 &2598095635132439774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7606331075079873860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32f2448284ec02c43b6683ddcb73e986, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHitFlash
+  hitColor: {r: 1, g: 0, b: 0, a: 1}
+  flashDuration: 0.1
+  ignoreRenderers: []

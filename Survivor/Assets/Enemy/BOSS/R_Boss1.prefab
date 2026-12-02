@@ -144,11 +144,11 @@ MonoBehaviour:
   splitBulletPrefab: {fileID: 8397019579014361298, guid: e7cc5be0ff074e24682d1629d2a0aa5a, type: 3}
   bulletSpawnPoint: {fileID: 0}
   spawnHeight: 1
-  attackInterval: 4
+  attackInterval: 3.5
   firstAttackDelay: 2
   attackWarningDuration: 1.5
   attackBetweenDelay: 0.5
-  spreadBulletCount: 32
+  spreadBulletCount: 45
   spreadAngle: 360
   spreadBulletSpawnDistance: 1
   rockSpikePrefab: {fileID: 1618431917351482523, guid: 9765e11896e4f374e9abb7fd40941ba6, type: 3}
