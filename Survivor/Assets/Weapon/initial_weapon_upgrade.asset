@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillId: initial_weapon_upgrade
   skillName: "\u6B66\u5668\u5F37\u5316"
-  skillIcon: {fileID: 0}
+  skillIcon: {fileID: 6780279305539223668, guid: 9211542d42fffaf4e8a34f93095357cb, type: 3}
   drawWeight: 20

@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillId: hakkei
   skillName: "\u767A\u52C1"
-  skillIcon: {fileID: 0}
+  skillIcon: {fileID: 3206983533752748451, guid: 44a2c9593ab18c04ea8b9ba864802b93, type: 3}
   drawWeight: 20
