@@ -6,46 +6,65 @@ using TMPro;
 
 public class ResultRankingUI : MonoBehaviour
 {
-    [Header("パネル切り替え用オブジェクト")]
-    [SerializeField] private GameObject confirmPanel;     // 「ランキングに登録しますか？ [はい / いいえ]」のパネル
-    [SerializeField] private GameObject nameInputPanel;   // 名前入力パネル
-    [SerializeField] private GameObject rankingListPanel; // TOP10ランキング表示パネル
+    [Header("1. 初期画面（QUIT / RANKING）")]
+    [SerializeField] private GameObject initialPanel;       // QUIT と RANKING をまとめる親パネル
+    [SerializeField] private Button firstRankingButton;     // 最初にフォーカスを当てる RANKING ボタン
 
-    [Header("最初にコントローラーで選択させるボタン")]
-    [SerializeField] private Button yesButton;            // 「登録する」ボタン
-    [SerializeField] private Button retryOrTitleButton;   // ランキング表示後の「タイトルへ戻る」等のボタン
+    [Header("2. 登録確認画面（Yes / No）")]
+    [SerializeField] private GameObject confirmPanel;       // 「ランキングに残しますか？」パネル
+    [SerializeField] private TextMeshProUGUI confirmMessageText; // 「ランキングに保存しますか？」を表示するテキスト
+    [SerializeField] private Button yesButton;              // ConfirmPanel内の Yes ボタン
+    [SerializeField] private Button noButton;               // ConfirmPanel内の No ボタン
 
-    [Header("コンポーネント参照")]
+    [Header("3. 名前入力画面")]
+    [SerializeField] private GameObject nameInputPanel;     // 名前入力パネル
     [SerializeField] private ControllerNameInput nameInputController;
 
-    [Header("TOP10表示用TextMeshPro（1位〜10位の10個を順番にセット）")]
+    [Header("4. TOP10ランキング表示画面")]
+    [SerializeField] private GameObject rankingListPanel;   // ランキング一覧パネル
+    [SerializeField] private Button rankingCloseButton;     // ランキング画面の QUIT（タイトルへ戻る）ボタン
     [SerializeField] private TextMeshProUGUI[] rankRowTexts;
 
     private int currentRunScore;
 
     /// <summary>
-    /// リザルト画面が開いたときに外部（ScoreManager等）からこのメソッドを呼ぶ
+    /// リザルト開始時：まずは「QUIT / RANKING」の二択を出す
     /// </summary>
     public void OpenResult(int finalScore)
     {
         currentRunScore = finalScore;
 
-        confirmPanel.SetActive(true);
+        initialPanel.SetActive(true);
+        confirmPanel.SetActive(false);
         nameInputPanel.SetActive(false);
         rankingListPanel.SetActive(false);
 
-        // ★ コントローラーで即座にボタンを選べるようにフォーカスを当てる
-        EventSystem.current.SetSelectedGameObject(null);
-        EventSystem.current.SetSelectedGameObject(yesButton.gameObject);
+        SetControllerFocus(firstRankingButton);
     }
 
-    // 「はい（登録する）」ボタンの OnClick に設定
+    // ① 初期画面の「RANKING」ボタンの OnClick に設定
+    public void OnClickOpenRankingFlow()
+    {
+        initialPanel.SetActive(false);
+        confirmPanel.SetActive(true);
+
+        // 確認メッセージを表示
+        if (confirmMessageText != null)
+        {
+            confirmMessageText.text = "ランキングに保存しますか？";
+        }
+
+        // 「Yes / No」の Yes にコントローラーのフォーカスを移動
+        SetControllerFocus(yesButton);
+    }
+
+    // ② 確認画面の「Yes」ボタンの OnClick に設定
     public void OnClickRegisterYes()
     {
         confirmPanel.SetActive(false);
         nameInputPanel.SetActive(true);
 
-        // 名前入力を開始し、確定したらスコアを保存してランキング表示へ移る
+        // 名前入力を開始し、確定したら保存してランキング一覧へ
         nameInputController.StartNameInput((enteredName) =>
         {
             RankingManager.AddScore(enteredName, currentRunScore);
@@ -54,7 +73,7 @@ public class ResultRankingUI : MonoBehaviour
         });
     }
 
-    // 「いいえ（登録しない）」ボタンの OnClick に設定
+    // ② 確認画面の「No」ボタンの OnClick に設定（登録せず見るだけ）
     public void OnClickRegisterNo()
     {
         confirmPanel.SetActive(false);
@@ -62,7 +81,7 @@ public class ResultRankingUI : MonoBehaviour
     }
 
     /// <summary>
-    /// TOP10ランキングを画面に描画する
+    /// ④ TOP10ランキングを描画して表示する
     /// </summary>
     private void ShowTop10Ranking()
     {
@@ -74,21 +93,21 @@ public class ResultRankingUI : MonoBehaviour
         {
             if (i < entries.Count)
             {
-                // 例: "1位   PLAYER   12500"
                 rankRowTexts[i].text = $"{i + 1,2}位   {entries[i].playerName,-6}   {entries[i].score:N0}";
             }
             else
             {
-                // まだ記録がない順位
                 rankRowTexts[i].text = $"{i + 1,2}位   ------   0";
             }
         }
 
-        // ランキング表示後、コントローラーで「タイトルへ戻る」等を押せるようにフォーカスを移す
-        if (retryOrTitleButton != null)
-        {
-            EventSystem.current.SetSelectedGameObject(null);
-            EventSystem.current.SetSelectedGameObject(retryOrTitleButton.gameObject);
-        }
+        SetControllerFocus(rankingCloseButton);
+    }
+
+    private void SetControllerFocus(Button targetButton)
+    {
+        if (targetButton == null) return;
+        EventSystem.current.SetSelectedGameObject(null);
+        EventSystem.current.SetSelectedGameObject(targetButton.gameObject);
     }
 }
