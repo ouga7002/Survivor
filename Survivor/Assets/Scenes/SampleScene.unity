@@ -2418,11 +2418,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -708092690547096358, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
       propertyPath: attackPower
-      value: 2
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: -708092690547096358, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
       propertyPath: orbitRadius
-      value: 20
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: -708092690547096358, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
       propertyPath: shurikenPrefab
@@ -3072,7 +3072,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FireballSkill
   fireballPrefab: {fileID: 3355392086655846287, guid: 87b2b67e178673e42999ede2e795dbae, type: 3}
   firePoint: {fileID: 0}
-  damage: 10
+  damage: 15
   detectionRange: 8
   attackInterval: 3
   projectileSpeed: 8
