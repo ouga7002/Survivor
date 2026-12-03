@@ -5,9 +5,6 @@ public class E_Enemy2Controller : MonoBehaviour
     [Header("移動設定")]
     public float moveSpeed = 1.5f; // 少しゆっくり離れる速度
 
-    [Header("接触ダメージ設定")]
-    [SerializeField] private int contactDamage = 1; // プレイヤーに与えるダメージ
-
     private Transform player;
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
