@@ -49,6 +49,8 @@ GameObject:
   - component: {fileID: 2991634116894125212}
   - component: {fileID: -2570078941524943379}
   - component: {fileID: 7312494561184436552}
+  - component: {fileID: -5432139446935367209}
+  - component: {fileID: 9066853917170734265}
   m_Layer: 6
   m_Name: Enmey4
   m_TagString: Enemy
@@ -390,3 +392,28 @@ MonoBehaviour:
   arrowLifeTime: 5
   rotationSpeed: 360
   maxRotationAngle: 35
+--- !u!114 &-5432139446935367209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6359469332110969092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec4ae66be80cb4b4a9ac30b7e070702a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Petrifiable
+--- !u!114 &9066853917170734265
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6359469332110969092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aba0aee7bdad67940a5c062f2f3c7a50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KnockbackReceiver
+  rb: {fileID: -49681275848367765}
