@@ -1835,6 +1835,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f24522a101b16294290b95d7043d14c7, type: 2}
   - {fileID: 11400000, guid: 7a9e62bcb18d5b6448a240f21d688d60, type: 2}
   - {fileID: 11400000, guid: bfa5d6cab72248d49a33cc8ff15f8be9, type: 2}
+  - {fileID: 11400000, guid: 502696570df6d27409618610a0d3e365, type: 2}
 --- !u!1001 &972596000
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2491,6 +2492,10 @@ PrefabInstance:
       propertyPath: baseAtk
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 8929181863863241836, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
+      propertyPath: baseSpeed
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7524703554139864783, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
     - {fileID: -5708305572475645063, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
@@ -2542,6 +2547,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1418600371}
+    - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1418600380}
   m_SourcePrefab: {fileID: 100100000, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
 --- !u!1 &1328263939
 GameObject:
@@ -3070,8 +3078,22 @@ MonoBehaviour:
   projectileSpeed: 8
   projectileLifetime: 5
   explosionRadius: 2
+  rotationOffset: 180
   explosionPrefab: {fileID: 0}
   explosionEffectLifetime: 1
+--- !u!114 &1418600380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 219960696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ee46e87856d581478f132a42189d700, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpeedUpSkill
+  upgradedSpeed: 9
 --- !u!1001 &1434636571
 PrefabInstance:
   m_ObjectHideFlags: 0
