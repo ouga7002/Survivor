@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillId: fireball
   skillName: "\u706B\u708E\u5F3E"
-  skillIcon: {fileID: 0}
+  skillIcon: {fileID: -4086583624991834652, guid: 72dc39ddc2031f7499f31ebb4f527141, type: 3}
   drawWeight: 30

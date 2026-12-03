@@ -52,6 +52,32 @@ public class PlayerStatus : MonoBehaviour
         }
     }
 
+
+    // =====================================
+    // 移動速度の変更
+    // =====================================
+
+    public void SetMoveSpeed(float speed)
+    {
+        if (speed <= 0) return;
+
+        MoveSpeed = speed;
+
+        Debug.Log($"移動速度を変更しました：{MoveSpeed}");
+    }
+
+    // =====================================
+    // 移動速度を初期値に戻す
+    // =====================================
+
+    public void ResetMoveSpeed()
+    {
+        MoveSpeed = baseSpeed;
+
+        Debug.Log($"移動速度を初期値に戻しました：{MoveSpeed}");
+    }
+
+
     // =====================================
     // GPを獲得
     // =====================================

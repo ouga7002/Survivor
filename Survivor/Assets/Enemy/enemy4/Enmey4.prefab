@@ -386,7 +386,7 @@ MonoBehaviour:
   attackInterval: 3
   attackRange: 30
   arrowSpeed: 7
-  arrowDamage: 10
+  arrowDamage: 5
   arrowLifeTime: 5
   rotationSpeed: 360
   maxRotationAngle: 35
