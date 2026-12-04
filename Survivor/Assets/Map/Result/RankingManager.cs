@@ -1,6 +1,8 @@
+
 using System.Collections.Generic;
 using UnityEngine;
 
+// ランキング1件分のデータ
 [System.Serializable]
 public class RankingEntry
 {
@@ -8,6 +10,7 @@ public class RankingEntry
     public int score;
 }
 
+// ランキング全体の保存データ
 [System.Serializable]
 public class RankingData
 {
@@ -16,59 +19,133 @@ public class RankingData
 
 public static class RankingManager
 {
+    // 保存に使用するキー
     private const string SAVE_KEY = "GameTop10Ranking";
+
+    // 保存する最大人数
     private const int MAX_RANKING_COUNT = 10;
 
     /// <summary>
-    /// 現在のTOP10ランキングを取得する
+    /// 保存されているランキングを取得する
     /// </summary>
     public static List<RankingEntry> GetRanking()
     {
+        // 保存データがない場合は空のリストを返す
         if (!PlayerPrefs.HasKey(SAVE_KEY))
         {
             return new List<RankingEntry>();
         }
 
+        // JSONデータを読み込む
         string json = PlayerPrefs.GetString(SAVE_KEY);
+
+        if (string.IsNullOrEmpty(json))
+        {
+            return new List<RankingEntry>();
+        }
+
+        // JSONをランキングデータに変換
         RankingData data = JsonUtility.FromJson<RankingData>(json);
-        return data != null ? data.entries : new List<RankingEntry>();
+
+        if (data == null || data.entries == null)
+        {
+            return new List<RankingEntry>();
+        }
+
+        // 不正なデータを除外
+        data.entries.RemoveAll(entry => entry == null);
+
+        // スコアの高い順に並べる
+        data.entries.Sort((a, b) => b.score.CompareTo(a.score));
+
+        // TOP10を超えていたら削除
+        if (data.entries.Count > MAX_RANKING_COUNT)
+        {
+            data.entries.RemoveRange(
+                MAX_RANKING_COUNT,
+                data.entries.Count - MAX_RANKING_COUNT
+            );
+        }
+
+        return data.entries;
     }
 
     /// <summary>
-    /// スコアと名前をランキングに追加し、TOP10に絞って保存する
+    /// 名前とスコアをランキングに追加する
     /// </summary>
     public static void AddScore(string playerName, int score)
     {
+        // 現在のランキングを取得
         List<RankingEntry> entries = GetRanking();
 
-        entries.Add(new RankingEntry
+        // 名前が空ならPLAYERにする
+        if (string.IsNullOrWhiteSpace(playerName))
         {
-            playerName = string.IsNullOrWhiteSpace(playerName) ? "PLAYER" : playerName,
-            score = score
-        });
-
-        // スコアの降順（高い順）でソート
-        entries.Sort((a, b) => b.score.CompareTo(a.score));
-
-        // 11位以降を切り捨てる
-        if (entries.Count > MAX_RANKING_COUNT)
-        {
-            entries.RemoveRange(MAX_RANKING_COUNT, entries.Count - MAX_RANKING_COUNT);
+            playerName = "PLAYER";
         }
 
-        RankingData data = new RankingData { entries = entries };
+        // 新しいランキングデータを追加
+        RankingEntry newEntry = new RankingEntry
+        {
+            playerName = playerName,
+            score = score
+        };
+
+        entries.Add(newEntry);
+
+        // スコアの高い順に並べ替える
+        entries.Sort((a, b) => b.score.CompareTo(a.score));
+
+        // TOP10だけ残す
+        if (entries.Count > MAX_RANKING_COUNT)
+        {
+            entries.RemoveRange(
+                MAX_RANKING_COUNT,
+                entries.Count - MAX_RANKING_COUNT
+            );
+        }
+
+        // JSON形式に変換
+        RankingData data = new RankingData
+        {
+            entries = entries
+        };
+
         string json = JsonUtility.ToJson(data);
+
+        // 保存
         PlayerPrefs.SetString(SAVE_KEY, json);
         PlayerPrefs.Save();
+
+        Debug.Log("ランキング保存完了：" + playerName + " / " + score);
     }
 
     /// <summary>
-    /// 今回のスコアがTOP10に入る（またはまだ10件埋まっていない）か判定する
+    /// 今回のスコアがTOP10に入るか判定する
     /// </summary>
     public static bool IsRankIn(int score)
     {
         List<RankingEntry> entries = GetRanking();
-        if (entries.Count < MAX_RANKING_COUNT) return true;
+
+        // 10人未満なら登録可能
+        if (entries.Count < MAX_RANKING_COUNT)
+        {
+            return true;
+        }
+
+        // 10位のスコアより高ければ登録可能
         return score > entries[entries.Count - 1].score;
+    }
+
+    /// <summary>
+    /// ランキングデータをすべて削除する
+    /// テスト用
+    /// </summary>
+    public static void ClearRanking()
+    {
+        PlayerPrefs.DeleteKey(SAVE_KEY);
+        PlayerPrefs.Save();
+
+        Debug.Log("ランキングを初期化しました");
     }
 }
