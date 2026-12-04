@@ -1213,6 +1213,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6fc5d1196d8f364459acf033b96cd06a, type: 3}
+--- !u!114 &599845419 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 911767697465250786, guid: 6fc5d1196d8f364459acf033b96cd06a, type: 3}
+  m_PrefabInstance: {fileID: 599845418}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37f554010015e484fb09069b1d6c272f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyPool
 --- !u!1 &679328288
 GameObject:
   m_ObjectHideFlags: 0
@@ -2912,6 +2923,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -4724935807054432624, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
+      propertyPath: enemyPool
+      value: 
+      objectReference: {fileID: 599845419}
+    - target: {fileID: -4724935807054432624, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
+      propertyPath: enemySpawner
+      value: 
+      objectReference: {fileID: 1434636572}
+    - target: {fileID: -4724935807054432624, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
       propertyPath: bosses.Array.data[1].spawnTime
       value: 120
       objectReference: {fileID: 0}
@@ -3268,9 +3287,21 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3637127767848806519, guid: 7677794a5a56bb1449b85c545f680ef4, type: 3}
+      propertyPath: enemyPool
+      value: 
+      objectReference: {fileID: 599845419}
+    - target: {fileID: 3637127767848806519, guid: 7677794a5a56bb1449b85c545f680ef4, type: 3}
       propertyPath: minSpawnInterval
       value: 0.1
       objectReference: {fileID: 0}
+    - target: {fileID: 3637127767848806519, guid: 7677794a5a56bb1449b85c545f680ef4, type: 3}
+      propertyPath: enemies.Array.data[3].enemyPrefab
+      value: 
+      objectReference: {fileID: 7164345444577715059, guid: 9db39d61cd012cd4fa1c9eb519e938a2, type: 3}
+    - target: {fileID: 3637127767848806519, guid: 7677794a5a56bb1449b85c545f680ef4, type: 3}
+      propertyPath: enemies.Array.data[4].enemyPrefab
+      value: 
+      objectReference: {fileID: 6359469332110969092, guid: 4895de4bc15d4b649b2d86042edb3392, type: 3}
     - target: {fileID: 3637127767848806519, guid: 7677794a5a56bb1449b85c545f680ef4, type: 3}
       propertyPath: enemies.Array.data[0].spawnInterval
       value: 1.5
@@ -3288,6 +3319,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7677794a5a56bb1449b85c545f680ef4, type: 3}
+--- !u!114 &1434636572 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3637127767848806519, guid: 7677794a5a56bb1449b85c545f680ef4, type: 3}
+  m_PrefabInstance: {fileID: 1434636571}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f97c624bc12adeb438ad92227d4f5d9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
 --- !u!1 &1485849976
 GameObject:
   m_ObjectHideFlags: 0
