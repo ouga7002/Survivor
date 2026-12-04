@@ -1,4 +1,4 @@
-
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -26,6 +26,15 @@ public class SkillGachaManager : MonoBehaviour
 
     [Tooltip("結果画面を表示する時間")]
     [SerializeField] private float resultDisplayDuration = 3f;
+
+    [Header("ガチャ演出設定")]
+    [SerializeField] private GameObject magicCircleObject;
+    [SerializeField] private Animator magicCircleAnimator;
+
+    [Tooltip("ガチャ演出の再生時間")]
+    [SerializeField] private float gachaEffectDuration = 1.5f;
+
+    private bool isDrawing = false;
 
     [Header("ガチャ誘導UI設定")]
     [SerializeField] private Image hudPromptImage;
@@ -70,6 +79,11 @@ public class SkillGachaManager : MonoBehaviour
         ResetAllSkills();
 
         SetupGachaPromptUI();
+
+        if (magicCircleObject != null)
+        {
+            magicCircleObject.SetActive(false);
+        }
 
         UpdateUIState(GachaState.None);
 
@@ -200,6 +214,12 @@ public class SkillGachaManager : MonoBehaviour
             return;
         }
 
+        // 演出中は再抽選しない
+        if (isDrawing)
+        {
+            return;
+        }
+
         // プレイ中のガチャ操作
         if (currentState == GachaState.None)
         {
@@ -323,6 +343,8 @@ public class SkillGachaManager : MonoBehaviour
 
     void DrawGacha()
     {
+        if (isDrawing) return;
+
         if (!CanOpenGacha())
         {
             Debug.Log("[Gacha] GPが足りません。");
@@ -363,7 +385,7 @@ public class SkillGachaManager : MonoBehaviour
         // 抽選可能なスキルがない場合
         if (availableSkills.Count == 0 || totalWeight <= 0f)
         {
-            ShowResult(
+            StartGachaEffect(
                 "すべてのスキルを獲得済み！",
                 null
             );
@@ -429,9 +451,85 @@ public class SkillGachaManager : MonoBehaviour
 
         skill.SetSkillUnlocked(true);
 
-        ShowResult(data.skillName + " を獲得した！", data.skillIcon);
+        // 抽選結果を確定してから演出を開始
+        StartGachaEffect(
+            data.skillName + " を獲得した！",
+            data.skillIcon
+        );
 
         Debug.Log("[ガチャ結果] " + data.skillName + " を獲得！");
+    }
+
+    // =====================================
+    // ガチャ演出開始
+    // =====================================
+
+    void StartGachaEffect(string message, Sprite icon)
+    {
+        if (isDrawing) return;
+
+        isDrawing = true;
+
+        StartCoroutine(
+            PlayGachaEffectAndShowResult(message, icon)
+        );
+    }
+
+    // =====================================
+    // 魔法陣演出再生
+    // =====================================
+
+    IEnumerator PlayGachaEffectAndShowResult(
+        string message,
+        Sprite icon)
+    {
+        // ガチャ演出開始時にゲーム全体を停止
+        Time.timeScale = 0f;
+
+        if (magicCircleObject != null &&
+            magicCircleAnimator != null)
+        {
+            magicCircleObject.SetActive(true);
+
+            // 時間停止中でもアニメーションを再生できるようにする
+            magicCircleAnimator.updateMode =
+                AnimatorUpdateMode.UnscaledTime;
+
+            // 拡大アニメーションを最初から再生
+            magicCircleAnimator.Play(
+                "MagicCircle_Enter",
+                0,
+                0f
+            );
+
+            // 拡大アニメーションの再生時間
+            yield return new WaitForSecondsRealtime(0.33f);
+
+            // 回転アニメーションを最初から再生
+            magicCircleAnimator.Play(
+                "MagicCircle_Rotate",
+                0,
+                0f
+            );
+
+            // 残りの演出時間を待つ
+            yield return new WaitForSecondsRealtime(
+                Mathf.Max(0f, gachaEffectDuration - 0.33f)
+            );
+
+            magicCircleObject.SetActive(false);
+        }
+        else
+        {
+            Debug.LogWarning(
+                "[Gacha] 魔法陣のGameObjectまたはAnimatorが未設定です。"
+            );
+        }
+
+        isDrawing = false;
+
+        // 演出終了後に結果を表示
+        ShowResult(message, icon);
     }
 
     // =====================================
