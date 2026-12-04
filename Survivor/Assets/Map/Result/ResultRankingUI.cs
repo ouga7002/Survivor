@@ -4,6 +4,9 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using TMPro;
 
+/// <summary>
+/// リザルト画面とランキング画面を管理するクラス
+/// </summary>
 public class ResultRankingUI : MonoBehaviour
 {
     [Header("1. 初期画面（QUIT / RANKING）")]
@@ -20,32 +23,33 @@ public class ResultRankingUI : MonoBehaviour
     [SerializeField] private GameObject nameInputPanel;
     [SerializeField] private ControllerNameInput nameInputController;
 
-    [Header("4. TOP10ランキング表示画面")]
+    [Header("4. TOP10ランキング画面")]
     [SerializeField] private GameObject rankingListPanel;
     [SerializeField] private Button rankingCloseButton;
 
-    [Header("ランキング表示管理")]
+    [Header("ランキング表示")]
     [SerializeField] private RankingListUI rankingListUI;
 
     // 今回のゲームで獲得した最終スコア
     private int currentRunScore;
 
+
     /// <summary>
-    /// リザルト開始時に呼び出す
+    /// リザルト画面を開く
+    /// ResultManagerから呼び出す
     /// </summary>
     public void OpenResult(int finalScore)
     {
         currentRunScore = finalScore;
 
-        // 各画面を初期状態にする
         initialPanel.SetActive(true);
         confirmPanel.SetActive(false);
         nameInputPanel.SetActive(false);
         rankingListPanel.SetActive(false);
 
-        // RANKINGボタンにフォーカス
         SetControllerFocus(firstRankingButton);
     }
+
 
     /// <summary>
     /// 初期画面のRANKINGボタン
@@ -60,9 +64,9 @@ public class ResultRankingUI : MonoBehaviour
             confirmMessageText.text = "ランキングに保存しますか？";
         }
 
-        // Yesボタンを選択状態にする
         SetControllerFocus(yesButton);
     }
+
 
     /// <summary>
     /// 確認画面のYesボタン
@@ -70,22 +74,28 @@ public class ResultRankingUI : MonoBehaviour
     /// </summary>
     public void OnClickRegisterYes()
     {
+        if (nameInputController == null)
+        {
+            Debug.LogError("ControllerNameInputが設定されていません。");
+            return;
+        }
+
         confirmPanel.SetActive(false);
         nameInputPanel.SetActive(true);
 
-        // 名前入力を開始
         nameInputController.StartNameInput((enteredName) =>
         {
-            // 名前と今回のスコアをランキングに保存
+            // 名前と今回の最終スコアを保存
             RankingManager.AddScore(enteredName, currentRunScore);
 
             // 名前入力画面を閉じる
             nameInputPanel.SetActive(false);
 
-            // ランキング画面を表示
+            // ランキングを表示
             ShowTop10Ranking();
         });
     }
+
 
     /// <summary>
     /// 確認画面のNoボタン
@@ -98,43 +108,38 @@ public class ResultRankingUI : MonoBehaviour
         ShowTop10Ranking();
     }
 
+
     /// <summary>
     /// TOP10ランキングを表示する
     /// </summary>
     private void ShowTop10Ranking()
     {
-        // 他の画面を閉じる
         initialPanel.SetActive(false);
         confirmPanel.SetActive(false);
         nameInputPanel.SetActive(false);
 
-        // ランキング画面を開く
         rankingListPanel.SetActive(true);
 
-        // ランキングのデータを取得して表示
+        // ランキングデータを画面に反映
         if (rankingListUI != null)
         {
-            rankingListUI.ShowRanking();
+            rankingListUI.RefreshRanking();
         }
         else
         {
-            Debug.LogError(
-                "RankingListUIがInspectorに設定されていません。"
-            );
+            Debug.LogError("RankingListUIが設定されていません。");
         }
 
         // QUITボタンにフォーカス
         SetControllerFocus(rankingCloseButton);
     }
 
+
     /// <summary>
     /// ランキング画面のQUITボタン
-    /// ButtonのOnClickに設定する
     /// </summary>
     public void OnClickRankingClose()
     {
-        // タイトル画面へ戻る
-        // タイトルへ戻る処理は既存のResultManagerに任せる
         ResultManager resultManager =
             FindFirstObjectByType<ResultManager>();
 
@@ -142,7 +147,12 @@ public class ResultRankingUI : MonoBehaviour
         {
             resultManager.GoToTitle();
         }
+        else
+        {
+            Debug.LogError("ResultManagerが見つかりません。");
+        }
     }
+
 
     /// <summary>
     /// コントローラーの選択位置を変更する
@@ -156,8 +166,6 @@ public class ResultRankingUI : MonoBehaviour
             return;
 
         EventSystem.current.SetSelectedGameObject(null);
-        EventSystem.current.SetSelectedGameObject(
-            targetButton.gameObject
-        );
+        EventSystem.current.SetSelectedGameObject(targetButton.gameObject);
     }
 }
