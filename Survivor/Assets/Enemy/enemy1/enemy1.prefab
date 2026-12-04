@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: -4024906934649019204}
   - component: {fileID: -2453793208425085427}
   - component: {fileID: -7042292642284700910}
+  - component: {fileID: -5741744150096928758}
   m_Layer: 6
   m_Name: enemy1
   m_TagString: Enemy
@@ -142,6 +143,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHP: 10
   GPDropAmount: 1
+  dropOrbCountOnHit: 0
+  dropOrbCountOnDeath: 1
+  dropSpreadRadius: 1
   deathEffectPrefab: {fileID: 4507934178083678765, guid: 9fbec09751879cf4c801d0e7bd6face9, type: 3}
   dropOrbPrefab: {fileID: 373015031572606197, guid: 1cff645bcedb397418df59b368fd9305, type: 3}
   scoreReward: 10
@@ -355,3 +359,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KnockbackReceiver
   rb: {fileID: 7451735034127302369}
+--- !u!114 &-5741744150096928758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4818612936148183212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd61eac135df59a438e4dbf46f60e083, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PooledEnemy
