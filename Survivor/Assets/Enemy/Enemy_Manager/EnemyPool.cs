@@ -34,6 +34,8 @@ public class EnemyPool : MonoBehaviour
 
             for (int i = 0; i < data.initialSize; i++)
             {
+                Debug.Log($"[Pool Awake] PoolID={GetInstanceID()} Prefab={data.enemyPrefab.name} PrefabID={data.enemyPrefab.GetInstanceID()}");
+
                 CreateEnemy(data.enemyPrefab);
             }
         }
@@ -64,6 +66,8 @@ public class EnemyPool : MonoBehaviour
     {
         if (prefab == null) return null;
 
+        Debug.Log($"[Pool Spawn] PoolID={GetInstanceID()} Prefab={prefab.name} PrefabID={prefab.GetInstanceID()} 登録済み={poolDictionary.ContainsKey(prefab)}");
+
         if (!poolDictionary.ContainsKey(prefab))
         {
             poolDictionary.Add(
@@ -73,6 +77,8 @@ public class EnemyPool : MonoBehaviour
         }
 
         Queue<PooledEnemy> pool = poolDictionary[prefab];
+
+        Debug.Log($"[Pool Spawn] 待機中の敵={pool.Count}");
 
         // 待機中の敵がいなければ追加生成
         if (pool.Count == 0)

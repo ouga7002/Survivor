@@ -49,9 +49,9 @@ MonoBehaviour:
     spawnTime: 30
     hasSpawned: 0
   - bossPrefab: {fileID: 7643033774077511420, guid: d1938e1856f59cb4f90ec6dfea7cdd3b, type: 3}
-    spawnTime: 150
+    spawnTime: 120
     hasSpawned: 0
   minSpawnDistance: 10
   maxSpawnDistance: 12
-  enemyPool: {fileID: 911767697465250786, guid: 6fc5d1196d8f364459acf033b96cd06a, type: 3}
-  enemySpawner: {fileID: 3637127767848806519, guid: 7677794a5a56bb1449b85c545f680ef4, type: 3}
+  enemyPool: {fileID: 0}
+  enemySpawner: {fileID: 0}
