@@ -21,6 +21,7 @@ public class EventMissionManager : MonoBehaviour
     private BaseEventMission currentMission;
     private float nextEventTimer;
     private int sequentialIndex = 0;
+    private int lastMissionIndex = -1;
 
     void Start()
     {
@@ -49,6 +50,12 @@ public class EventMissionManager : MonoBehaviour
 
     void Update()
     {
+        // ★ CountdownTimer 側で時間が止まっている（ボス戦中など）なら、イベントのタイマーを進めない
+        if (CountdownTimer.Instance != null && CountdownTimer.Instance.IsTimeStopped)
+        {
+            return;
+        }
+
         // 現在ミッション進行中の場合
         if (currentMission != null && currentMission.IsActive)
         {
@@ -60,7 +67,7 @@ public class EventMissionManager : MonoBehaviour
             return;
         }
 
-        // 待機中：次のイベントまでのカウントダウン
+        // 待機中：次のイベントまでのカウントダウン（タイマーが動いている時だけ減る）
         if (availableMissions.Count > 0)
         {
             nextEventTimer -= Time.deltaTime;
@@ -73,9 +80,18 @@ public class EventMissionManager : MonoBehaviour
 
     private void TriggerNextMission()
     {
+        if (availableMissions.Count == 0) return;
+
         if (isRandomOrder)
         {
             int randIndex = Random.Range(0, availableMissions.Count);
+
+            if (availableMissions.Count > 1 && randIndex == lastMissionIndex)
+            {
+                randIndex = (randIndex + 1) % availableMissions.Count;
+            }
+
+            lastMissionIndex = randIndex;
             currentMission = availableMissions[randIndex];
         }
         else

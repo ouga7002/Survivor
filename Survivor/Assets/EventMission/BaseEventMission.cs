@@ -21,7 +21,6 @@ public abstract class BaseEventMission : MonoBehaviour
     public string MissionTitle => missionTitle;
     public string MissionDescription => missionDescription;
 
-    // マネージャーから初期化される
     public void Initialize(EventMissionManager missionManager, Transform player, PlayerStatus status)
     {
         manager = missionManager;
@@ -29,7 +28,6 @@ public abstract class BaseEventMission : MonoBehaviour
         playerStatus = status;
     }
 
-    // ミッション開始
     public virtual void StartMission()
     {
         IsActive = true;
@@ -37,30 +35,26 @@ public abstract class BaseEventMission : MonoBehaviour
         OnMissionStart();
     }
 
-    // 毎フレームの更新（マネージャーから呼ばれる）
     public virtual void UpdateMission(float deltaTime)
     {
         if (!IsActive) return;
 
         RemainingTime -= deltaTime;
 
-        // 固有の更新・クリア判定
+        // 引数なしで呼び出す
         OnMissionUpdate();
 
-        // まだクリアしておらず、時間切れになったら失敗
         if (IsActive && RemainingTime <= 0f)
         {
             FailMission();
         }
     }
 
-    // クリア処理
     protected void CompleteMission()
     {
         if (!IsActive) return;
         IsActive = false;
 
-        // 報酬付与
         if (playerStatus != null)
         {
             playerStatus.AddGatyaPoint(rewardGP);
@@ -71,7 +65,6 @@ public abstract class BaseEventMission : MonoBehaviour
         manager.NotifyMissionResult(true, $"【ミッションクリア！】GP +{rewardGP} 獲得！");
     }
 
-    // 失敗処理
     protected void FailMission()
     {
         if (!IsActive) return;
@@ -81,8 +74,7 @@ public abstract class BaseEventMission : MonoBehaviour
         manager.NotifyMissionResult(false, "【ミッション失敗...】時間切れ！");
     }
 
-    // --- 各イベント固有で実装する処理 ---
     protected abstract void OnMissionStart();
-    protected abstract void OnMissionUpdate();
+    protected abstract void OnMissionUpdate(); // 引数なし
     protected abstract void OnMissionEnd();
 }
