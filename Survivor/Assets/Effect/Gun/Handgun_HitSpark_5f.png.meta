@@ -1,79 +1,76 @@
 fileFormatVersion: 2
-guid: 07628b56e087a6448a8f2c238c20df62
+guid: a953c22bd8684594eba80aa43d4337b7
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4712543290797242741
-    second: Gun_HitSpark_5f_0
+      213: -6661191042381911921
+    second: Handgun_HitSpark_5f_0
   - first:
-      213: -4349434363435962158
-    second: Gun_HitSpark_5f_1
+      213: -3354225736701645483
+    second: Handgun_HitSpark_5f_1
   - first:
-      213: -8050126237407379289
-    second: Gun_HitSpark_5f_2
+      213: -1689603578402287535
+    second: Handgun_HitSpark_5f_2
   - first:
-      213: -4594644883904173836
-    second: Gun_HitSpark_5f_3
+      213: -6356764730719497664
+    second: Handgun_HitSpark_5f_3
   - first:
-      213: 4624481896888373894
-    second: Gun_HitSpark_5f_4
+      213: -3600538375467269033
+    second: Handgun_HitSpark_5f_4
   - first:
-      213: -7687072981469953203
-    second: Gun_HitSpark_5f_5
+      213: -2206492664387366805
+    second: Handgun_HitSpark_5f_5
   - first:
-      213: -3522742593759817033
-    second: Gun_HitSpark_5f_6
+      213: 2874424216397068845
+    second: Handgun_HitSpark_5f_6
   - first:
-      213: -5491216795125935647
-    second: Gun_HitSpark_5f_7
+      213: -406405917363611182
+    second: Handgun_HitSpark_5f_7
   - first:
-      213: -5783893533254155102
-    second: Gun_HitSpark_5f_8
+      213: -8551504426086507963
+    second: Handgun_HitSpark_5f_8
   - first:
-      213: 2386881100683190490
-    second: Gun_HitSpark_5f_9
+      213: -8497209324040467015
+    second: Handgun_HitSpark_5f_9
   - first:
-      213: 7519062142686306057
-    second: Gun_HitSpark_5f_10
+      213: -5588046149282154072
+    second: Handgun_HitSpark_5f_10
   - first:
-      213: -1097066873130589722
-    second: Gun_HitSpark_5f_11
+      213: -1206780229081787155
+    second: Handgun_HitSpark_5f_11
   - first:
-      213: 7046045370893862630
-    second: Gun_HitSpark_5f_12
+      213: -5504326310482765515
+    second: Handgun_HitSpark_5f_12
   - first:
-      213: 672919672734728687
-    second: Gun_HitSpark_5f_13
+      213: 2454034965705330658
+    second: Handgun_HitSpark_5f_13
   - first:
-      213: 1179188119227238370
-    second: Gun_HitSpark_5f_14
+      213: -4209855362944375633
+    second: Handgun_HitSpark_5f_14
   - first:
-      213: -3111643311336844295
-    second: Gun_HitSpark_5f_15
+      213: 587282462087298967
+    second: Handgun_HitSpark_5f_15
   - first:
-      213: 7125710438484697470
-    second: Gun_HitSpark_5f_16
+      213: -5206448689588502766
+    second: Handgun_HitSpark_5f_16
   - first:
-      213: 851722739526333416
-    second: Gun_HitSpark_5f_17
+      213: -338199429455541197
+    second: Handgun_HitSpark_5f_17
   - first:
-      213: 4533758093214772214
-    second: Gun_HitSpark_5f_18
+      213: 6603367127605553520
+    second: Handgun_HitSpark_5f_18
   - first:
-      213: -5123395602846265841
-    second: Gun_HitSpark_5f_19
+      213: -8175349324642790267
+    second: Handgun_HitSpark_5f_19
   - first:
-      213: -5381035067436526239
-    second: Gun_HitSpark_5f_20
+      213: -5398523225898667291
+    second: Handgun_HitSpark_5f_20
   - first:
-      213: -3713297523761774410
-    second: Gun_HitSpark_5f_21
+      213: -1564239508409086794
+    second: Handgun_HitSpark_5f_21
   - first:
-      213: -659789436060697598
-    second: Gun_HitSpark_5f_22
-  - first:
-      213: -1695599434369564853
-    second: Gun_HitSpark_5f_23
+      213: -1294957117275432503
+    second: Handgun_HitSpark_5f_22
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -182,13 +179,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Gun_HitSpark_5f_0
+      name: Handgun_HitSpark_5f_0
       rect:
         serializedVersion: 2
-        x: 239
-        y: 91
-        width: 6
-        height: 5
+        x: 205
+        y: 22
+        width: 66
+        height: 61
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -197,152 +194,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 579be94a721566140800000000000000
-      internalID: 4712543290797242741
+      spriteID: f88efc91a02be83a0800000000000000
+      internalID: -6661191042381911921
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gun_HitSpark_5f_1
+      name: Handgun_HitSpark_5f_1
       rect:
         serializedVersion: 2
-        x: 303
-        y: 17
-        width: 78
-        height: 74
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2d0b581ad74b3a3c0800000000000000
-      internalID: -4349434363435962158
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Gun_HitSpark_5f_2
-      rect:
-        serializedVersion: 2
-        x: 393
-        y: 5
-        width: 54
-        height: 86
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7a00846a6d4384090800000000000000
-      internalID: -8050126237407379289
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Gun_HitSpark_5f_3
-      rect:
-        serializedVersion: 2
-        x: 143
-        y: 83
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4f863d152da8c30c0800000000000000
-      internalID: -4594644883904173836
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Gun_HitSpark_5f_4
-      rect:
-        serializedVersion: 2
-        x: 199
-        y: 0
-        width: 84
-        height: 89
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 682914e98c57d2040800000000000000
-      internalID: 4624481896888373894
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Gun_HitSpark_5f_5
-      rect:
-        serializedVersion: 2
-        x: 47
-        y: 71
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d430bf8e9d7025590800000000000000
-      internalID: -7687072981469953203
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Gun_HitSpark_5f_6
-      rect:
-        serializedVersion: 2
-        x: 115
-        y: 17
-        width: 60
-        height: 60
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7b2dec77644bc1fc0800000000000000
-      internalID: -3522742593759817033
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Gun_HitSpark_5f_7
-      rect:
-        serializedVersion: 2
-        x: 127
+        x: 252
         y: 75
-        width: 6
-        height: 6
+        width: 8
+        height: 9
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -351,20 +216,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1e11cd52b674bc3b0800000000000000
-      internalID: -5491216795125935647
+      spriteID: 55dec63c6756371d0800000000000000
+      internalID: -3354225736701645483
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gun_HitSpark_5f_8
+      name: Handgun_HitSpark_5f_2
       rect:
         serializedVersion: 2
-        x: 283
-        y: 69
-        width: 6
-        height: 6
+        x: 125
+        y: 31
+        width: 40
+        height: 42
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -373,20 +238,86 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2a405b3d97b7bbfa0800000000000000
-      internalID: -5783893533254155102
+      spriteID: 1505a125f725d88e0800000000000000
+      internalID: -1689603578402287535
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gun_HitSpark_5f_9
+      name: Handgun_HitSpark_5f_3
       rect:
         serializedVersion: 2
-        x: 37
+        x: 160
+        y: 59
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0429bb0382c38c7a0800000000000000
+      internalID: -6356764730719497664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_HitSpark_5f_4
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 62
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7548c1a8c61580ec0800000000000000
+      internalID: -3600538375467269033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_HitSpark_5f_5
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 34
+        width: 40
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b609fabbc96f061e0800000000000000
+      internalID: -2206492664387366805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_HitSpark_5f_6
+      rect:
+        serializedVersion: 2
+        x: 324
         y: 65
         width: 6
-        height: 6
+        height: 8
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -395,19 +326,63 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ad0a05ff6b7ef1120800000000000000
-      internalID: 2386881100683190490
+      spriteID: d2ab020789104e720800000000000000
+      internalID: 2874424216397068845
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gun_HitSpark_5f_10
+      name: Handgun_HitSpark_5f_7
       rect:
         serializedVersion: 2
-        x: 107
+        x: 350
         y: 61
-        width: 6
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d9dceca8f72c5af0800000000000000
+      internalID: -406405917363611182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_HitSpark_5f_8
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 50
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54adee34804f25980800000000000000
+      internalID: -8551504426086507963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_HitSpark_5f_9
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 56
+        width: 7
         height: 6
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -417,20 +392,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 90f97ea5e23195860800000000000000
-      internalID: 7519062142686306057
+      spriteID: 9bd4e62d329d31a80800000000000000
+      internalID: -8497209324040467015
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gun_HitSpark_5f_11
+      name: Handgun_HitSpark_5f_10
       rect:
         serializedVersion: 2
-        x: 179
-        y: 63
-        width: 6
-        height: 6
+        x: 39
+        y: 40
+        width: 20
+        height: 19
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -439,84 +414,62 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6e1e33ccd7f66c0f0800000000000000
-      internalID: -1097066873130589722
+      spriteID: 8a93c8b42a54372b0800000000000000
+      internalID: -5588046149282154072
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gun_HitSpark_5f_12
+      name: Handgun_HitSpark_5f_11
       rect:
         serializedVersion: 2
-        x: 195
-        y: 63
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6e60a6beee498c160800000000000000
-      internalID: 7046045370893862630
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Gun_HitSpark_5f_13
-      rect:
-        serializedVersion: 2
-        x: 23
-        y: 55
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fe1c9b780e0b65900800000000000000
-      internalID: 672919672734728687
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Gun_HitSpark_5f_14
-      rect:
-        serializedVersion: 2
-        x: 35
-        y: 33
-        width: 28
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2e786e9c8515d5010800000000000000
-      internalID: 1179188119227238370
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Gun_HitSpark_5f_15
-      rect:
-        serializedVersion: 2
-        x: 71
+        x: 56
         y: 57
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de49d9386c7a04fe0800000000000000
+      internalID: -1206780229081787155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_HitSpark_5f_12
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 50
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53996df3264bc93b0800000000000000
+      internalID: -5504326310482765515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_HitSpark_5f_13
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 49
         width: 6
         height: 6
       alignment: 0
@@ -527,20 +480,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9f31c0005e831d4d0800000000000000
-      internalID: -3111643311336844295
+      spriteID: 2ef014d9ccb7e0220800000000000000
+      internalID: 2454034965705330658
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gun_HitSpark_5f_16
+      name: Handgun_HitSpark_5f_14
       rect:
         serializedVersion: 2
-        x: 27
-        y: 31
-        width: 6
-        height: 6
+        x: 356
+        y: 42
+        width: 9
+        height: 8
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -549,20 +502,86 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e716c22e3eb93e260800000000000000
-      internalID: 7125710438484697470
+      spriteID: fa46de72ad69395c0800000000000000
+      internalID: -4209855362944375633
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gun_HitSpark_5f_17
+      name: Handgun_HitSpark_5f_15
       rect:
         serializedVersion: 2
-        x: 75
+        x: 443
+        y: 42
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79fb787a942762800800000000000000
+      internalID: 587282462087298967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_HitSpark_5f_16
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 37
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21f77c3708afeb7b0800000000000000
+      internalID: -5206448689588502766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_HitSpark_5f_17
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 37
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33c001829697e4bf0800000000000000
+      internalID: -338199429455541197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_HitSpark_5f_18
+      rect:
+        serializedVersion: 2
+        x: 313
         y: 33
-        width: 6
-        height: 6
+        width: 9
+        height: 8
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -571,20 +590,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8e3f698a15de1db00800000000000000
-      internalID: 851722739526333416
+      spriteID: 079ab6a9a6fd3ab50800000000000000
+      internalID: 6603367127605553520
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gun_HitSpark_5f_18
+      name: Handgun_HitSpark_5f_19
       rect:
         serializedVersion: 2
-        x: 183
-        y: 27
-        width: 6
-        height: 6
+        x: 427
+        y: 37
+        width: 7
+        height: 7
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -593,20 +612,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6fb6e9307f42bee30800000000000000
-      internalID: 4533758093214772214
+      spriteID: 584dfe5aa135b8e80800000000000000
+      internalID: -8175349324642790267
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gun_HitSpark_5f_19
+      name: Handgun_HitSpark_5f_20
       rect:
         serializedVersion: 2
-        x: 55
-        y: 17
-        width: 6
-        height: 6
+        x: 135
+        y: 28
+        width: 7
+        height: 7
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -615,20 +634,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f0ecc8818da06e8b0800000000000000
-      internalID: -5123395602846265841
+      spriteID: 5e23d988ab79415b0800000000000000
+      internalID: -5398523225898667291
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gun_HitSpark_5f_20
+      name: Handgun_HitSpark_5f_21
       rect:
         serializedVersion: 2
-        x: 63
-        y: 23
-        width: 6
-        height: 6
+        x: 347
+        y: 29
+        width: 7
+        height: 7
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -637,20 +656,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1659689bd19b255b0800000000000000
-      internalID: -5381035067436526239
+      spriteID: 6bc05ad6474ba4ae0800000000000000
+      internalID: -1564239508409086794
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gun_HitSpark_5f_21
+      name: Handgun_HitSpark_5f_22
       rect:
         serializedVersion: 2
-        x: 113
-        y: 23
-        width: 6
-        height: 6
+        x: 247
+        y: 19
+        width: 7
+        height: 7
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -659,52 +678,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6b087d67397b77cc0800000000000000
-      internalID: -3713297523761774410
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Gun_HitSpark_5f_22
-      rect:
-        serializedVersion: 2
-        x: 167
-        y: 13
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 20cfb0de005f7d6f0800000000000000
-      internalID: -659789436060697598
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Gun_HitSpark_5f_23
-      rect:
-        serializedVersion: 2
-        x: 155
-        y: 5
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b4f7c015c450878e0800000000000000
-      internalID: -1695599434369564853
+      spriteID: 9c91f61ec53670ee0800000000000000
+      internalID: -1294957117275432503
       vertices: []
       indices: 
       edges: []
@@ -723,30 +698,29 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Gun_HitSpark_5f_0: 4712543290797242741
-      Gun_HitSpark_5f_1: -4349434363435962158
-      Gun_HitSpark_5f_10: 7519062142686306057
-      Gun_HitSpark_5f_11: -1097066873130589722
-      Gun_HitSpark_5f_12: 7046045370893862630
-      Gun_HitSpark_5f_13: 672919672734728687
-      Gun_HitSpark_5f_14: 1179188119227238370
-      Gun_HitSpark_5f_15: -3111643311336844295
-      Gun_HitSpark_5f_16: 7125710438484697470
-      Gun_HitSpark_5f_17: 851722739526333416
-      Gun_HitSpark_5f_18: 4533758093214772214
-      Gun_HitSpark_5f_19: -5123395602846265841
-      Gun_HitSpark_5f_2: -8050126237407379289
-      Gun_HitSpark_5f_20: -5381035067436526239
-      Gun_HitSpark_5f_21: -3713297523761774410
-      Gun_HitSpark_5f_22: -659789436060697598
-      Gun_HitSpark_5f_23: -1695599434369564853
-      Gun_HitSpark_5f_3: -4594644883904173836
-      Gun_HitSpark_5f_4: 4624481896888373894
-      Gun_HitSpark_5f_5: -7687072981469953203
-      Gun_HitSpark_5f_6: -3522742593759817033
-      Gun_HitSpark_5f_7: -5491216795125935647
-      Gun_HitSpark_5f_8: -5783893533254155102
-      Gun_HitSpark_5f_9: 2386881100683190490
+      Handgun_HitSpark_5f_0: -6661191042381911921
+      Handgun_HitSpark_5f_1: -3354225736701645483
+      Handgun_HitSpark_5f_10: -5588046149282154072
+      Handgun_HitSpark_5f_11: -1206780229081787155
+      Handgun_HitSpark_5f_12: -5504326310482765515
+      Handgun_HitSpark_5f_13: 2454034965705330658
+      Handgun_HitSpark_5f_14: -4209855362944375633
+      Handgun_HitSpark_5f_15: 587282462087298967
+      Handgun_HitSpark_5f_16: -5206448689588502766
+      Handgun_HitSpark_5f_17: -338199429455541197
+      Handgun_HitSpark_5f_18: 6603367127605553520
+      Handgun_HitSpark_5f_19: -8175349324642790267
+      Handgun_HitSpark_5f_2: -1689603578402287535
+      Handgun_HitSpark_5f_20: -5398523225898667291
+      Handgun_HitSpark_5f_21: -1564239508409086794
+      Handgun_HitSpark_5f_22: -1294957117275432503
+      Handgun_HitSpark_5f_3: -6356764730719497664
+      Handgun_HitSpark_5f_4: -3600538375467269033
+      Handgun_HitSpark_5f_5: -2206492664387366805
+      Handgun_HitSpark_5f_6: 2874424216397068845
+      Handgun_HitSpark_5f_7: -406405917363611182
+      Handgun_HitSpark_5f_8: -8551504426086507963
+      Handgun_HitSpark_5f_9: -8497209324040467015
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
