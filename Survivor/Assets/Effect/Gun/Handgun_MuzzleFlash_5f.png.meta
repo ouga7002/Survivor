@@ -1,25 +1,40 @@
 fileFormatVersion: 2
-guid: 5d51447e4ff88a34abaf7331585ace62
+guid: b4eeb9142179d9e4b92067308b66f43c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1952455020407784069
-    second: Gun_MuzzleFlash_4f_0
+      213: -7297345041295364248
+    second: Handgun_MuzzleFlash_5f_0
   - first:
-      213: -1116825789949717184
-    second: Gun_MuzzleFlash_4f_1
+      213: 3381171191167503202
+    second: Handgun_MuzzleFlash_5f_1
   - first:
-      213: -4332643353760233542
-    second: Gun_MuzzleFlash_4f_2
+      213: -2332080383442629504
+    second: Handgun_MuzzleFlash_5f_2
   - first:
-      213: 3062358838679281280
-    second: Gun_MuzzleFlash_4f_3
+      213: 818001604513989027
+    second: Handgun_MuzzleFlash_5f_3
   - first:
-      213: -552733126835311212
-    second: Gun_MuzzleFlash_4f_4
+      213: -6149212677091334620
+    second: Handgun_MuzzleFlash_5f_4
   - first:
-      213: -6780848825262397170
-    second: Gun_MuzzleFlash_4f_5
+      213: -4457066290330865402
+    second: Handgun_MuzzleFlash_5f_5
+  - first:
+      213: 723019707785534990
+    second: Handgun_MuzzleFlash_5f_6
+  - first:
+      213: 1719598882898097315
+    second: Handgun_MuzzleFlash_5f_7
+  - first:
+      213: 6777755842997678748
+    second: Handgun_MuzzleFlash_5f_8
+  - first:
+      213: -3577977767858866885
+    second: Handgun_MuzzleFlash_5f_9
+  - first:
+      213: -1820330229758876956
+    second: Handgun_MuzzleFlash_5f_10
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -128,133 +143,111 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Gun_MuzzleFlash_4f_0
+      name: Handgun_MuzzleFlash_5f_0
       rect:
         serializedVersion: 2
-        x: 47
-        y: 31
-        width: 30
-        height: 32
+        x: 0
+        y: 0
+        width: 96
+        height: 96
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 582855b1f73881b10800000000000000
-      internalID: 1952455020407784069
+      spriteID: 86fa122195f9aba90800000000000000
+      internalID: -7297345041295364248
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gun_MuzzleFlash_4f_1
+      name: Handgun_MuzzleFlash_5f_1
       rect:
         serializedVersion: 2
-        x: 131
-        y: 19
-        width: 60
-        height: 56
+        x: 96
+        y: 0
+        width: 96
+        height: 96
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0455d0a7cdc3080f0800000000000000
-      internalID: -1116825789949717184
+      spriteID: 26bc25eb8455cee20800000000000000
+      internalID: 3381171191167503202
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gun_MuzzleFlash_4f_2
+      name: Handgun_MuzzleFlash_5f_2
       rect:
         serializedVersion: 2
-        x: 233
-        y: 25
-        width: 54
-        height: 44
+        x: 192
+        y: 0
+        width: 96
+        height: 96
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ab70aa833db5fd3c0800000000000000
-      internalID: -4332643353760233542
+      spriteID: 08cce354f39c2afd0800000000000000
+      internalID: -2332080383442629504
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gun_MuzzleFlash_4f_3
+      name: Handgun_MuzzleFlash_5f_3
       rect:
         serializedVersion: 2
-        x: 273
-        y: 63
-        width: 8
-        height: 8
+        x: 288
+        y: 0
+        width: 96
+        height: 96
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 08e9142832faf7a20800000000000000
-      internalID: 3062358838679281280
+      spriteID: 3a181c610202a5b00800000000000000
+      internalID: 818001604513989027
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gun_MuzzleFlash_4f_4
+      name: Handgun_MuzzleFlash_5f_4
       rect:
         serializedVersion: 2
-        x: 339
-        y: 37
-        width: 20
-        height: 20
+        x: 384
+        y: 0
+        width: 96
+        height: 96
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 49de36f462c4458f0800000000000000
-      internalID: -552733126835311212
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Gun_MuzzleFlash_4f_5
-      rect:
-        serializedVersion: 2
-        x: 269
-        y: 23
-        width: 8
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e092c9e7be595e1a0800000000000000
-      internalID: -6780848825262397170
+      spriteID: 42664ad66ab99aaa0800000000000000
+      internalID: -6149212677091334620
       vertices: []
       indices: 
       edges: []
@@ -263,7 +256,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: fd226029603bc28478f174e2f9103274
     internalID: 0
     vertices: []
     indices: 
@@ -271,14 +264,15 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":96.0,"y":96.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Gun_MuzzleFlash_4f_0: 1952455020407784069
-      Gun_MuzzleFlash_4f_1: -1116825789949717184
-      Gun_MuzzleFlash_4f_2: -4332643353760233542
-      Gun_MuzzleFlash_4f_3: 3062358838679281280
-      Gun_MuzzleFlash_4f_4: -552733126835311212
-      Gun_MuzzleFlash_4f_5: -6780848825262397170
+      Handgun_MuzzleFlash_5f_0: -7297345041295364248
+      Handgun_MuzzleFlash_5f_1: 3381171191167503202
+      Handgun_MuzzleFlash_5f_2: -2332080383442629504
+      Handgun_MuzzleFlash_5f_3: 818001604513989027
+      Handgun_MuzzleFlash_5f_4: -6149212677091334620
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

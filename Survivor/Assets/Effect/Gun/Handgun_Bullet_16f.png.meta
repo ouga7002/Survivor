@@ -1,0 +1,1404 @@
+fileFormatVersion: 2
+guid: f3abfbe03f2ab9a439b006b48e59f7ad
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6826833459821202228
+    second: Handgun_Bullet_16f_0
+  - first:
+      213: 2151825135663927409
+    second: Handgun_Bullet_16f_1
+  - first:
+      213: -3753330875573992235
+    second: Handgun_Bullet_16f_2
+  - first:
+      213: -7979673195199473562
+    second: Handgun_Bullet_16f_3
+  - first:
+      213: 5498239251401565718
+    second: Handgun_Bullet_16f_4
+  - first:
+      213: 8807306237429316871
+    second: Handgun_Bullet_16f_5
+  - first:
+      213: 3122464859800319977
+    second: Handgun_Bullet_16f_6
+  - first:
+      213: 2730708514878063114
+    second: Handgun_Bullet_16f_7
+  - first:
+      213: 8936333544347000464
+    second: Handgun_Bullet_16f_8
+  - first:
+      213: -5375545332483779107
+    second: Handgun_Bullet_16f_9
+  - first:
+      213: -6291421136407010966
+    second: Handgun_Bullet_16f_10
+  - first:
+      213: 1859061895417049371
+    second: Handgun_Bullet_16f_11
+  - first:
+      213: 2395867021657918905
+    second: Handgun_Bullet_16f_12
+  - first:
+      213: -2747626860200271765
+    second: Handgun_Bullet_16f_13
+  - first:
+      213: 8116265984181001509
+    second: Handgun_Bullet_16f_14
+  - first:
+      213: -7513224575730881980
+    second: Handgun_Bullet_16f_15
+  - first:
+      213: 3865064219481502721
+    second: Handgun_Bullet_16f_16
+  - first:
+      213: 2709051609278130745
+    second: Handgun_Bullet_16f_17
+  - first:
+      213: 3022502985365448541
+    second: Handgun_Bullet_16f_18
+  - first:
+      213: 3668464165816319985
+    second: Handgun_Bullet_16f_19
+  - first:
+      213: 4688328800079239175
+    second: Handgun_Bullet_16f_20
+  - first:
+      213: -8402015405758796061
+    second: Handgun_Bullet_16f_21
+  - first:
+      213: 13441705008584948
+    second: Handgun_Bullet_16f_22
+  - first:
+      213: -7852112136159939857
+    second: Handgun_Bullet_16f_23
+  - first:
+      213: -6780475228027995423
+    second: Handgun_Bullet_16f_24
+  - first:
+      213: 2953280011594647854
+    second: Handgun_Bullet_16f_25
+  - first:
+      213: 1774403382459075644
+    second: Handgun_Bullet_16f_26
+  - first:
+      213: 7056075462466660859
+    second: Handgun_Bullet_16f_27
+  - first:
+      213: 4760334439064335563
+    second: Handgun_Bullet_16f_28
+  - first:
+      213: 1770961872909986944
+    second: Handgun_Bullet_16f_29
+  - first:
+      213: 6407793177328762973
+    second: Handgun_Bullet_16f_30
+  - first:
+      213: 6442559761856301979
+    second: Handgun_Bullet_16f_31
+  - first:
+      213: -1834500829303611082
+    second: Handgun_Bullet_16f_32
+  - first:
+      213: 6195557732538415648
+    second: Handgun_Bullet_16f_33
+  - first:
+      213: 606134895491342495
+    second: Handgun_Bullet_16f_34
+  - first:
+      213: 1204423064503958212
+    second: Handgun_Bullet_16f_35
+  - first:
+      213: -7620599995487371662
+    second: Handgun_Bullet_16f_36
+  - first:
+      213: 4772996886483787469
+    second: Handgun_Bullet_16f_37
+  - first:
+      213: 5221902246810053209
+    second: Handgun_Bullet_16f_38
+  - first:
+      213: -4806523340539633634
+    second: Handgun_Bullet_16f_39
+  - first:
+      213: 5465176016058980849
+    second: Handgun_Bullet_16f_40
+  - first:
+      213: -6088128049715450856
+    second: Handgun_Bullet_16f_41
+  - first:
+      213: -3484975084830231069
+    second: Handgun_Bullet_16f_42
+  - first:
+      213: 6100016379141197266
+    second: Handgun_Bullet_16f_43
+  - first:
+      213: -3417282158041269283
+    second: Handgun_Bullet_16f_44
+  - first:
+      213: 5168711798621167273
+    second: Handgun_Bullet_16f_45
+  - first:
+      213: 8544235466214585430
+    second: Handgun_Bullet_16f_46
+  - first:
+      213: 6688952274059176924
+    second: Handgun_Bullet_16f_47
+  - first:
+      213: -3317602776523360527
+    second: Handgun_Bullet_16f_48
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_0
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 643
+        width: 136
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43bc4619cd8cdbe50800000000000000
+      internalID: 6826833459821202228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_1
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 643
+        width: 151
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 170510e5f81dcdd10800000000000000
+      internalID: 2151825135663927409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_2
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 700
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d408e4647d79ebc0800000000000000
+      internalID: -3753330875573992235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_3
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 631
+        width: 163
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 668dd60d181824190800000000000000
+      internalID: -7979673195199473562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_4
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 606
+        width: 178
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61666edd77bad4c40800000000000000
+      internalID: 5498239251401565718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_5
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 680
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70d7e0e1c56d93a70800000000000000
+      internalID: 8807306237429316871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_6
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 676
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e7b9081f39355b20800000000000000
+      internalID: 3122464859800319977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_7
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 675
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0201762dec65e520800000000000000
+      internalID: 2730708514878063114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_8
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 651
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09ed539030c340c70800000000000000
+      internalID: 8936333544347000464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_9
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 648
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd59b4f300a3665b0800000000000000
+      internalID: -5375545332483779107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_10
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 403
+        width: 173
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6163105fc160b8a0800000000000000
+      internalID: -6291421136407010966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_11
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 414
+        width: 164
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b113cc3b1f6bcc910800000000000000
+      internalID: 1859061895417049371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_12
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 540
+        width: 21
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bd4ef2cc54df3120800000000000000
+      internalID: 2395867021657918905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_13
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 492
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b60e07e9de77ed9d0800000000000000
+      internalID: -2747626860200271765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_14
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 487
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52dd1b929e4c2a070800000000000000
+      internalID: 8116265984181001509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_15
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 487
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44a63dd1e0aabb790800000000000000
+      internalID: -7513224575730881980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_16
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 430
+        width: 167
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 104744cfd6773a530800000000000000
+      internalID: 3865064219481502721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_17
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 485
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93a2931e51c789520800000000000000
+      internalID: 2709051609278130745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_18
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 439
+        width: 149
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d57e347837612f920800000000000000
+      internalID: 3022502985365448541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_19
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 459
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ff3bb2f8b009e230800000000000000
+      internalID: 3668464165816319985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_20
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 453
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 708d4fe243a401140800000000000000
+      internalID: 4688328800079239175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_21
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 448
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ee2366118b066b80800000000000000
+      internalID: -8402015405758796061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_22
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 439
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f85634d821cf2000800000000000000
+      internalID: 13441705008584948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_23
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 427
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe237ab4d91b70390800000000000000
+      internalID: -7852112136159939857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_24
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 247
+        width: 139
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ea3e0164b9e6e1a0800000000000000
+      internalID: -6780475228027995423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_25
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 252
+        width: 131
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e294c5df5882cf820800000000000000
+      internalID: 2953280011594647854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_26
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 305
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3c89b3a972ff9810800000000000000
+      internalID: 1774403382459075644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_27
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 260
+        width: 126
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf9eca89f373ce160800000000000000
+      internalID: 7056075462466660859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_28
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 297
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc4fc7473fa101240800000000000000
+      internalID: 4760334439064335563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_29
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 260
+        width: 135
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08c6f81c078b39810800000000000000
+      internalID: 1770961872909986944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_30
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 291
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d504ad0e1fd0de850800000000000000
+      internalID: 6407793177328762973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_31
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 291
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9b8ba128f1986950800000000000000
+      internalID: 6442559761856301979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_32
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 288
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 631e231273b8a86e0800000000000000
+      internalID: -1834500829303611082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_33
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 252
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02a7069aeea0bf550800000000000000
+      internalID: 6195557732538415648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_34
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 262
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f90eabbd97c696800800000000000000
+      internalID: 606134895491342495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_35
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 255
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cabb075568f6b010800000000000000
+      internalID: 1204423064503958212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_36
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 264
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27eb1a50ea03e3690800000000000000
+      internalID: -7620599995487371662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_37
+      rect:
+        serializedVersion: 2
+        x: 759
+        y: 255
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dce59ec31671d3240800000000000000
+      internalID: 4772996886483787469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_38
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 123
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95a6de83d6ce77840800000000000000
+      internalID: 5221902246810053209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_39
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 67
+        width: 127
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e10e282ec7ccb4db0800000000000000
+      internalID: -4806523340539633634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_40
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 116
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f91e2081a438db40800000000000000
+      internalID: 5465176016058980849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_41
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 67
+        width: 124
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81c6e998bcf928ba0800000000000000
+      internalID: -6088128049715450856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_42
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 67
+        width: 129
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e57b91ef91e2afc0800000000000000
+      internalID: -3484975084830231069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_43
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 67
+        width: 136
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dd86cad39c97a450800000000000000
+      internalID: 6100016379141197266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_44
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 108
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddb7ba89bff5390d0800000000000000
+      internalID: -3417282158041269283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_45
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 88
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ae5f2feef3fab740800000000000000
+      internalID: 5168711798621167273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_46
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 93
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 654b30123e8339670800000000000000
+      internalID: 8544235466214585430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_47
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 81
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdba6d657aee3dc50800000000000000
+      internalID: 6688952274059176924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Handgun_Bullet_16f_48
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 74
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f6b9772ad185f1d0800000000000000
+      internalID: -3317602776523360527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Handgun_Bullet_16f_0: 6826833459821202228
+      Handgun_Bullet_16f_1: 2151825135663927409
+      Handgun_Bullet_16f_10: -6291421136407010966
+      Handgun_Bullet_16f_11: 1859061895417049371
+      Handgun_Bullet_16f_12: 2395867021657918905
+      Handgun_Bullet_16f_13: -2747626860200271765
+      Handgun_Bullet_16f_14: 8116265984181001509
+      Handgun_Bullet_16f_15: -7513224575730881980
+      Handgun_Bullet_16f_16: 3865064219481502721
+      Handgun_Bullet_16f_17: 2709051609278130745
+      Handgun_Bullet_16f_18: 3022502985365448541
+      Handgun_Bullet_16f_19: 3668464165816319985
+      Handgun_Bullet_16f_2: -3753330875573992235
+      Handgun_Bullet_16f_20: 4688328800079239175
+      Handgun_Bullet_16f_21: -8402015405758796061
+      Handgun_Bullet_16f_22: 13441705008584948
+      Handgun_Bullet_16f_23: -7852112136159939857
+      Handgun_Bullet_16f_24: -6780475228027995423
+      Handgun_Bullet_16f_25: 2953280011594647854
+      Handgun_Bullet_16f_26: 1774403382459075644
+      Handgun_Bullet_16f_27: 7056075462466660859
+      Handgun_Bullet_16f_28: 4760334439064335563
+      Handgun_Bullet_16f_29: 1770961872909986944
+      Handgun_Bullet_16f_3: -7979673195199473562
+      Handgun_Bullet_16f_30: 6407793177328762973
+      Handgun_Bullet_16f_31: 6442559761856301979
+      Handgun_Bullet_16f_32: -1834500829303611082
+      Handgun_Bullet_16f_33: 6195557732538415648
+      Handgun_Bullet_16f_34: 606134895491342495
+      Handgun_Bullet_16f_35: 1204423064503958212
+      Handgun_Bullet_16f_36: -7620599995487371662
+      Handgun_Bullet_16f_37: 4772996886483787469
+      Handgun_Bullet_16f_38: 5221902246810053209
+      Handgun_Bullet_16f_39: -4806523340539633634
+      Handgun_Bullet_16f_4: 5498239251401565718
+      Handgun_Bullet_16f_40: 5465176016058980849
+      Handgun_Bullet_16f_41: -6088128049715450856
+      Handgun_Bullet_16f_42: -3484975084830231069
+      Handgun_Bullet_16f_43: 6100016379141197266
+      Handgun_Bullet_16f_44: -3417282158041269283
+      Handgun_Bullet_16f_45: 5168711798621167273
+      Handgun_Bullet_16f_46: 8544235466214585430
+      Handgun_Bullet_16f_47: 6688952274059176924
+      Handgun_Bullet_16f_48: -3317602776523360527
+      Handgun_Bullet_16f_5: 8807306237429316871
+      Handgun_Bullet_16f_6: 3122464859800319977
+      Handgun_Bullet_16f_7: 2730708514878063114
+      Handgun_Bullet_16f_8: 8936333544347000464
+      Handgun_Bullet_16f_9: -5375545332483779107
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
