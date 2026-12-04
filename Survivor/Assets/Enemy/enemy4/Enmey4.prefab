@@ -51,6 +51,7 @@ GameObject:
   - component: {fileID: 7312494561184436552}
   - component: {fileID: -5432139446935367209}
   - component: {fileID: 9066853917170734265}
+  - component: {fileID: -9061060907358538589}
   m_Layer: 6
   m_Name: Enmey4
   m_TagString: Enemy
@@ -417,3 +418,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KnockbackReceiver
   rb: {fileID: -49681275848367765}
+--- !u!114 &-9061060907358538589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6359469332110969092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd61eac135df59a438e4dbf46f60e083, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PooledEnemy
