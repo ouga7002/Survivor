@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
@@ -27,6 +26,9 @@ public class ResultRankingUI : MonoBehaviour
     [SerializeField] private GameObject rankingListPanel;
     [SerializeField] private Button rankingCloseButton;
 
+    [Header("トータルスコア表示")]
+    [SerializeField] private GameObject totalScoreObject;
+
     [Header("ランキング表示")]
     [SerializeField] private RankingListUI rankingListUI;
 
@@ -41,6 +43,11 @@ public class ResultRankingUI : MonoBehaviour
     public void OpenResult(int finalScore)
     {
         currentRunScore = finalScore;
+
+        if (totalScoreObject != null)
+        {
+            totalScoreObject.SetActive(true);
+        }
 
         initialPanel.SetActive(true);
         confirmPanel.SetActive(false);
@@ -80,6 +87,12 @@ public class ResultRankingUI : MonoBehaviour
             return;
         }
 
+        // 名前入力画面に移るタイミングでトータルスコアを非表示にする
+        if (totalScoreObject != null)
+        {
+            totalScoreObject.SetActive(false);
+        }
+
         confirmPanel.SetActive(false);
         nameInputPanel.SetActive(true);
 
@@ -114,6 +127,11 @@ public class ResultRankingUI : MonoBehaviour
     /// </summary>
     private void ShowTop10Ranking()
     {
+        if (totalScoreObject != null)
+        {
+            totalScoreObject.SetActive(false);
+        }
+
         initialPanel.SetActive(false);
         confirmPanel.SetActive(false);
         nameInputPanel.SetActive(false);

@@ -1135,8 +1135,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e7f407abae82b74a854a5c647524f4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EventMissionManager
-  firstTriggerDelay: 60
-  intervalBetweenEvents: 55
+  firstTriggerDelay: 80
+  intervalBetweenEvents: 60
   isRandomOrder: 1
   availableMissions:
   - {fileID: 1370985040}
@@ -1949,6 +1949,9 @@ MonoBehaviour:
   gpText: {fileID: 0}
   gachaCost: 100
   resultDisplayDuration: 2
+  magicCircleObject: {fileID: 0}
+  magicCircleAnimator: {fileID: 0}
+  gachaEffectDuration: 1.5
   hudPromptImage: {fileID: 0}
   pulseSpeed: 2
   pulseScale: 1.05
