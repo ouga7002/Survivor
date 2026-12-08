@@ -15,4 +15,5 @@ MonoBehaviour:
   skillId: vampire
   skillName: "\u5438\u8840"
   skillIcon: {fileID: 965788036745314830, guid: 0e5356c1d3cf0924e81f7c35e1680502, type: 3}
-  drawWeight: 30
+  rarity: 0
+  drawWeight: 25
