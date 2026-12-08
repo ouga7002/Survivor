@@ -65,6 +65,10 @@ MonoBehaviour:
     spawnInterval: 2.5
     requiresMidBossDefeat: 0
     nextSpawnTime: 0
+  - enemyPrefab: {fileID: 8772636149481982011, guid: 8e4ccb026d6c1414486ef2483156df1f, type: 3}
+    spawnInterval: 5
+    requiresMidBossDefeat: 0
+    nextSpawnTime: 0
   minSpawnDistance: 8
   maxSpawnDistance: 20
   maxEnemyCount: 100

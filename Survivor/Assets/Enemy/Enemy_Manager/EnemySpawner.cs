@@ -64,6 +64,8 @@ public class EnemySpawner : MonoBehaviour
             data.nextSpawnTime =
                 Time.time + GetCurrentSpawnInterval(data);
         }
+
+        midBossDefeated = false;  //Enemy3の初期スポーン防止用
     }
 
     void Update()
