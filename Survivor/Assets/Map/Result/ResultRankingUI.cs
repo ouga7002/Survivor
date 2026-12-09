@@ -60,18 +60,28 @@ public class ResultRankingUI : MonoBehaviour
 
     /// <summary>
     /// 初期画面のRANKINGボタン
+    /// 10位以内なら保存確認画面へ、圏外なら直接ランキング表へ進む
     /// </summary>
     public void OnClickOpenRankingFlow()
     {
         initialPanel.SetActive(false);
-        confirmPanel.SetActive(true);
 
-        if (confirmMessageText != null)
+        if (RankingManager.IsRankIn(currentRunScore))
         {
-            confirmMessageText.text = "ランキングに保存しますか？";
-        }
+            confirmPanel.SetActive(true);
 
-        SetControllerFocus(yesButton);
+            if (confirmMessageText != null)
+            {
+                confirmMessageText.text = "ランキングに保存しますか？";
+            }
+
+            SetControllerFocus(yesButton);
+        }
+        else
+        {
+            // 10位以内に入らない場合は確認画面・名前入力をスキップしてランキング表へ
+            ShowTop10Ranking();
+        }
     }
 
 
