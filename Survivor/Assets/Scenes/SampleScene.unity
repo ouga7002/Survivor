@@ -267,7 +267,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 2
-  m_VerticalAlignment: 256
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -924,8 +924,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 4950b5b88f531364b996b40898faa27e, type: 2}
+  m_sharedMaterial: {fileID: -7633837444182134153, guid: 4950b5b88f531364b996b40898faa27e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -957,7 +957,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 2
-  m_VerticalAlignment: 256
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -2795,7 +2795,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -708092690547096358, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
       propertyPath: attackPower
-      value: 5
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: -708092690547096358, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
       propertyPath: orbitRadius
@@ -3180,6 +3180,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1434636572}
     - target: {fileID: -4724935807054432624, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
+      propertyPath: bosses.Array.data[0].spawnTime
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: -4724935807054432624, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
       propertyPath: bosses.Array.data[1].spawnTime
       value: 120
       objectReference: {fileID: 0}
@@ -3562,6 +3566,18 @@ PrefabInstance:
     - target: {fileID: 3637127767848806519, guid: 7677794a5a56bb1449b85c545f680ef4, type: 3}
       propertyPath: enemies.Array.data[2].spawnInterval
       value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 3637127767848806519, guid: 7677794a5a56bb1449b85c545f680ef4, type: 3}
+      propertyPath: enemies.Array.data[4].spawnInterval
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3637127767848806519, guid: 7677794a5a56bb1449b85c545f680ef4, type: 3}
+      propertyPath: enemies.Array.data[5].spawnInterval
+      value: 45
+      objectReference: {fileID: 0}
+    - target: {fileID: 3637127767848806519, guid: 7677794a5a56bb1449b85c545f680ef4, type: 3}
+      propertyPath: enemies.Array.data[5].requiresMidBossDefeat
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4683,8 +4699,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 4950b5b88f531364b996b40898faa27e, type: 2}
+  m_sharedMaterial: {fileID: -7633837444182134153, guid: 4950b5b88f531364b996b40898faa27e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4716,7 +4732,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 2
-  m_VerticalAlignment: 256
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1

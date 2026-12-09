@@ -1,6 +1,8 @@
 
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 public class PlayerStatus : MonoBehaviour
 {
@@ -30,9 +32,33 @@ public class PlayerStatus : MonoBehaviour
     private float attackUpMultiplier = 1f;
     private float attackUpEndTime = 0f;
 
+    // =====================================
+    // コントローラー振動設定
+    // =====================================
+
+    [Header("コントローラー振動設定")]
+
+    [Tooltip("振動の強さ（左モーター）")]
+    [Range(0f, 1f)]
+    [SerializeField] private float lowFrequencyMotor = 0.5f;
+
+    [Tooltip("振動の強さ（右モーター）")]
+    [Range(0f, 1f)]
+    [SerializeField] private float highFrequencyMotor = 0.8f;
+
+    [Tooltip("振動する時間")]
+    [SerializeField] private float vibrationDuration = 0.2f;
+
+    private Coroutine vibrationCoroutine;
+
+    // =====================================
+    // 初期設定
+    // =====================================
+
     void Awake()
     {
         ScoreData.TotalScore = 0;
+
         CurrentAtk = baseAtk;
         MaxHp = baseHp;
         CurrentHp = baseHp;
@@ -51,7 +77,6 @@ public class PlayerStatus : MonoBehaviour
             Debug.Log("攻撃力アップ終了");
         }
     }
-
 
     // =====================================
     // 移動速度の変更
@@ -77,7 +102,6 @@ public class PlayerStatus : MonoBehaviour
         Debug.Log($"移動速度を初期値に戻しました：{MoveSpeed}");
     }
 
-
     // =====================================
     // GPを獲得
     // =====================================
@@ -101,7 +125,6 @@ public class PlayerStatus : MonoBehaviour
     {
         if (amount <= 0) return false;
 
-        // GPが足りない場合
         if (CurrentGP < amount)
         {
             Debug.Log("ガチャポイントが足りません！");
@@ -187,10 +210,88 @@ public class PlayerStatus : MonoBehaviour
 
         Debug.Log("プレイヤーHP：" + CurrentHp);
 
+        // ダメージを受けたらコントローラーを振動
+        StartControllerVibration();
+
         if (CurrentHp <= 0)
         {
             Die();
         }
+    }
+
+    // =====================================
+    // コントローラー振動開始
+    // =====================================
+
+    void StartControllerVibration()
+    {
+        // コントローラーが接続されていない場合
+        if (Gamepad.current == null)
+        {
+            return;
+        }
+
+        // 前回の振動を停止
+        if (vibrationCoroutine != null)
+        {
+            StopCoroutine(vibrationCoroutine);
+            vibrationCoroutine = null;
+        }
+
+        // 振動開始
+        vibrationCoroutine = StartCoroutine(
+            ControllerVibrationRoutine(Gamepad.current)
+        );
+    }
+
+    // =====================================
+    // コントローラー振動処理
+    // =====================================
+
+    IEnumerator ControllerVibrationRoutine(Gamepad gamepad)
+    {
+        if (gamepad == null) yield break;
+
+        gamepad.SetMotorSpeeds(
+            lowFrequencyMotor,
+            highFrequencyMotor
+        );
+
+        // 指定時間振動
+        yield return new WaitForSecondsRealtime(
+            vibrationDuration
+        );
+
+        // 振動停止
+        if (gamepad != null)
+        {
+            gamepad.ResetHaptics();
+        }
+
+        vibrationCoroutine = null;
+    }
+
+    // =====================================
+    // コントローラー振動停止
+    // =====================================
+
+    void StopControllerVibration()
+    {
+        if (vibrationCoroutine != null)
+        {
+            StopCoroutine(vibrationCoroutine);
+            vibrationCoroutine = null;
+        }
+
+        if (Gamepad.current != null)
+        {
+            Gamepad.current.ResetHaptics();
+        }
+    }
+
+    void OnDisable()
+    {
+        StopControllerVibration();
     }
 
     // =====================================
