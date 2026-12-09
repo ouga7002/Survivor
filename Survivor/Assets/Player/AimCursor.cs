@@ -10,6 +10,8 @@ public class AimCursor : MonoBehaviour
     private Transform player;
     private Vector2 aimDirection = Vector2.right;
 
+    public Vector2 AimDirection => aimDirection;
+
     void Start()
     {
         // ヒエラルキー上の名前「player2_0」を検索
