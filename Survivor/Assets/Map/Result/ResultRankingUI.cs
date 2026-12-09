@@ -32,8 +32,14 @@ public class ResultRankingUI : MonoBehaviour
     [Header("ランキング表示")]
     [SerializeField] private RankingListUI rankingListUI;
 
+    [Header("ランキング画面のAボタン入力クールタイム（秒）")]
+    [SerializeField] private float inputCooldownAfterOpen = 0.15f;
+
     // 今回のゲームで獲得した最終スコア
     private int currentRunScore;
+
+    // ランキング画面を開いた時刻（誤爆防止用）
+    private float rankingOpenedTime = -10f;
 
 
     /// <summary>
@@ -147,6 +153,7 @@ public class ResultRankingUI : MonoBehaviour
         nameInputPanel.SetActive(false);
 
         rankingListPanel.SetActive(true);
+        rankingOpenedTime = Time.unscaledTime;
 
         // ランキングデータを画面に反映
         if (rankingListUI != null)
@@ -178,6 +185,37 @@ public class ResultRankingUI : MonoBehaviour
         else
         {
             Debug.LogError("ResultManagerが見つかりません。");
+        }
+    }
+
+
+    /// <summary>
+    /// ランキング画面表示中のコントローラー入力監視
+    /// </summary>
+    private void Update()
+    {
+        if (rankingListPanel == null || !rankingListPanel.activeInHierarchy)
+            return;
+
+        // 画面遷移直後のAボタン連打・持ち越しによる誤爆防止
+        if (Time.unscaledTime - rankingOpenedTime < inputCooldownAfterOpen)
+            return;
+
+        // 選択が外れていたらQUITボタンにフォーカスを戻す
+        if (EventSystem.current != null &&
+            rankingCloseButton != null &&
+            EventSystem.current.currentSelectedGameObject != rankingCloseButton.gameObject)
+        {
+            SetControllerFocus(rankingCloseButton);
+        }
+
+        // コントローラーのAボタン（JoystickButton0）でQUITボタンを押す
+        if (Input.GetKeyDown(KeyCode.JoystickButton0))
+        {
+            if (rankingCloseButton != null && rankingCloseButton.interactable)
+            {
+                rankingCloseButton.onClick.Invoke();
+            }
         }
     }
 
