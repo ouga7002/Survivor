@@ -15,4 +15,5 @@ MonoBehaviour:
   skillId: lightning
   skillName: "\u96F7\u6483"
   skillIcon: {fileID: 2808115512186103975, guid: 0416b965aafba7140944dbc3ac0a128a, type: 3}
-  drawWeight: 10
+  rarity: 2
+  drawWeight: 100

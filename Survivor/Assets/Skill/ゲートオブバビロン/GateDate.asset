@@ -15,4 +15,5 @@ MonoBehaviour:
   skillId: gate
   skillName: "\u30B2\u30FC\u30C8\u30AA\u30D6\u30D0\u30D3\u30ED\u30F3"
   skillIcon: {fileID: -2369883427113350859, guid: bf35480d33c0219499b308fb3927fbe3, type: 3}
-  drawWeight: 1
+  rarity: 3
+  drawWeight: 100

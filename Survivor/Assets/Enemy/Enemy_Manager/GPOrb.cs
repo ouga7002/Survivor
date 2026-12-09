@@ -6,7 +6,8 @@ namespace Assets.Enemy.Enemy_Manager
     {
         GP,
         Heal,
-        AttackUp
+        AttackUp,
+        Bomb
     }
 
     public class GPOrb : MonoBehaviour
@@ -19,6 +20,13 @@ namespace Assets.Enemy.Enemy_Manager
 
         [Tooltip("攻撃力アップの持続時間")]
         public float duration = 10f;
+
+        [Header("全画面爆弾")]
+        public float bombDamage = 100f;
+
+        [Header("全画面爆弾エフェクト")]
+        public GameObject bombEffectPrefab;
+        public float bombEffectDestroyTime = 2f;
 
         [Header("吸引設定")]
         public float attractionRange = 5f;
@@ -116,6 +124,42 @@ namespace Assets.Enemy.Enemy_Manager
                         duration
                     );
                     break;
+
+                case OrbEffectType.Bomb:
+                    ExplodeBomb();
+                    break;
+            }
+        }
+
+        // 全画面爆弾
+        void ExplodeBomb()
+        {
+            // 爆発エフェクトを生成
+            if (bombEffectPrefab != null && player != null)
+            {
+                GameObject effect = Instantiate(
+                    bombEffectPrefab,
+                    player.position,
+                    Quaternion.identity
+                );
+
+                Destroy(effect, bombEffectDestroyTime);
+            }
+
+            GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
+
+            foreach (GameObject enemy in enemies)
+            {
+                // ボスは除外
+                if (enemy.CompareTag("Boss"))
+                    continue;
+
+                EnemyHealth enemyHealth = enemy.GetComponent<EnemyHealth>();
+
+                if (enemyHealth != null)
+                {
+                    enemyHealth.TakeDamage(bombDamage);
+                }
             }
         }
     }

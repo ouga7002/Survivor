@@ -1,3 +1,4 @@
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -9,32 +10,65 @@ public class SkillGachaManager : MonoBehaviour
     public enum GachaState
     {
         None,
-        ResultScreen
+        Drawing,
+        Selecting
+    }
+
+    // =====================================
+    // スキルカード設定
+    // =====================================
+
+    [System.Serializable]
+    public class SkillCardUI
+    {
+        [Header("カード全体")]
+        public GameObject cardObject;
+
+        [Header("スキル画像")]
+        public Image skillImage;
+
+        [Header("スキル名")]
+        public TextMeshProUGUI skillNameText;
+
+        [Header("レアリティ表示")]
+        public TextMeshProUGUI rarityText;
+
+        [HideInInspector]
+        public Vector3 originalScale;
     }
 
     [Header("UIパネル設定")]
     [SerializeField] private GameObject hudPromptUI;
-    [SerializeField] private GameObject skillResultUI;
 
-    [Header("UIテキスト・画像設定")]
-    [SerializeField] private TextMeshProUGUI resultText;
-    [SerializeField] private Image resultSkillImage;
+    [Header("3択スキルUI")]
+    [SerializeField] private SkillCardUI skill1UI;
+    [SerializeField] private SkillCardUI skill2UI;
+    [SerializeField] private SkillCardUI skill3UI;
+
+    [Header("GP表示")]
     [SerializeField] private TextMeshProUGUI gpText;
 
     [Header("ガチャ設定")]
     [SerializeField] private int gachaCost = 100;
 
-    [Tooltip("結果画面を表示する時間")]
-    [SerializeField] private float resultDisplayDuration = 3f;
+    [Header("レアリティ排出率")]
+    [Range(0f, 100f)]
+    [SerializeField] private float normalRate = 60f;
+
+    [Range(0f, 100f)]
+    [SerializeField] private float rareRate = 30f;
+
+    [Range(0f, 100f)]
+    [SerializeField] private float superRareRate = 9f;
+
+    [Range(0f, 100f)]
+    [SerializeField] private float ultraRareRate = 1f;
 
     [Header("ガチャ演出設定")]
     [SerializeField] private GameObject magicCircleObject;
     [SerializeField] private Animator magicCircleAnimator;
 
-    [Tooltip("ガチャ演出の再生時間")]
     [SerializeField] private float gachaEffectDuration = 1.5f;
-
-    private bool isDrawing = false;
 
     [Header("ガチャ誘導UI設定")]
     [SerializeField] private Image hudPromptImage;
@@ -51,6 +85,10 @@ public class SkillGachaManager : MonoBehaviour
     [SerializeField]
     private List<SkillData> skillDatabase = new List<SkillData>();
 
+    // =====================================
+    // 内部データ
+    // =====================================
+
     private GachaState currentState = GachaState.None;
 
     private PlayerStatus playerStatus;
@@ -58,13 +96,20 @@ public class SkillGachaManager : MonoBehaviour
     private Vector3 hudPromptBaseScale;
     private Transform hudPromptTransform;
 
-    private float resultTimer = 0f;
-
     private Dictionary<string, ISkillUnlockable> skillLookup =
         new Dictionary<string, ISkillUnlockable>();
 
     private HashSet<string> ownedSkillIds =
         new HashSet<string>();
+
+    private List<SkillData> currentCandidates =
+        new List<SkillData>();
+
+    private int selectedIndex = 0;
+
+    private bool isDrawing = false;
+
+    private int lastHorizontalDirection = 0;
 
     // =====================================
     // 初期設定
@@ -79,6 +124,8 @@ public class SkillGachaManager : MonoBehaviour
         ResetAllSkills();
 
         SetupGachaPromptUI();
+
+        SetupSkillCards();
 
         if (magicCircleObject != null)
         {
@@ -123,7 +170,7 @@ public class SkillGachaManager : MonoBehaviour
     }
 
     // =====================================
-    // ガチャUI初期設定
+    // HUD初期設定
     // =====================================
 
     void SetupGachaPromptUI()
@@ -141,6 +188,39 @@ public class SkillGachaManager : MonoBehaviour
         else
         {
             Debug.LogWarning("[Gacha] HUDのImageが設定されていません。");
+        }
+    }
+
+    // =====================================
+    // スキルカード初期設定
+    // =====================================
+
+    void SetupSkillCards()
+    {
+        SetupOneCard(skill1UI);
+        SetupOneCard(skill2UI);
+        SetupOneCard(skill3UI);
+
+        HideAllSkillCards();
+    }
+
+    void SetupOneCard(SkillCardUI card)
+    {
+        if (card == null) return;
+
+        if (card.cardObject != null)
+        {
+            card.originalScale = card.cardObject.transform.localScale;
+        }
+
+        if (card.skillImage == null)
+        {
+            Debug.LogWarning("[Gacha] SkillImageが未設定です。");
+        }
+
+        if (card.skillNameText == null)
+        {
+            Debug.LogWarning("[Gacha] SkillNameTextが未設定です。");
         }
     }
 
@@ -164,11 +244,18 @@ public class SkillGachaManager : MonoBehaviour
 
             if (skill == null) continue;
 
+            if (string.IsNullOrEmpty(skill.SkillId))
+            {
+                Debug.LogWarning("[Gacha] SkillIdが空です。");
+                continue;
+            }
+
             if (skillLookup.ContainsKey(skill.SkillId))
             {
                 Debug.LogWarning(
                     "[Gacha] スキルIDが重複しています: " + skill.SkillId
                 );
+
                 continue;
             }
 
@@ -201,26 +288,17 @@ public class SkillGachaManager : MonoBehaviour
         UpdateGPText();
         UpdateGachaPromptUI();
 
-        // 結果画面中
-        if (currentState == GachaState.ResultScreen)
-        {
-            resultTimer -= Time.unscaledDeltaTime;
-
-            if (resultTimer <= 0f)
-            {
-                UpdateUIState(GachaState.None);
-            }
-
-            return;
-        }
-
-        // 演出中は再抽選しない
-        if (isDrawing)
+        if (currentState == GachaState.Drawing)
         {
             return;
         }
 
-        // プレイ中のガチャ操作
+        if (currentState == GachaState.Selecting)
+        {
+            UpdateSkillSelectionInput();
+            return;
+        }
+
         if (currentState == GachaState.None)
         {
             if (Input.GetKeyDown(KeyCode.Y) ||
@@ -239,6 +317,140 @@ public class SkillGachaManager : MonoBehaviour
     }
 
     // =====================================
+    // スキル選択入力
+    // =====================================
+
+    void UpdateSkillSelectionInput()
+    {
+        bool keyboardMoved = false;
+
+        if (Input.GetKeyDown(KeyCode.LeftArrow))
+        {
+            MoveSelection(-1);
+            keyboardMoved = true;
+        }
+        else if (Input.GetKeyDown(KeyCode.RightArrow))
+        {
+            MoveSelection(1);
+            keyboardMoved = true;
+        }
+
+        // ゲームパッド十字キー
+        float horizontal = Input.GetAxisRaw("Horizontal");
+
+        int currentDirection = 0;
+
+        if (horizontal > 0.5f)
+        {
+            currentDirection = 1;
+        }
+        else if (horizontal < -0.5f)
+        {
+            currentDirection = -1;
+        }
+
+        if (!keyboardMoved &&
+            currentDirection != 0 &&
+            lastHorizontalDirection == 0)
+        {
+            MoveSelection(currentDirection);
+        }
+
+        lastHorizontalDirection = currentDirection;
+
+        // 決定：Enter / Aボタン
+        if (Input.GetKeyDown(KeyCode.Return) ||
+            Input.GetKeyDown(KeyCode.KeypadEnter) ||
+            Input.GetButtonDown("Fire1"))
+        {
+            ConfirmSelection();
+        }
+    }
+
+    // =====================================
+    // 選択カード変更
+    // =====================================
+
+    void MoveSelection(int direction)
+    {
+        if (currentCandidates.Count <= 1) return;
+
+        selectedIndex += direction;
+
+        if (selectedIndex < 0)
+        {
+            selectedIndex = currentCandidates.Count - 1;
+        }
+        else if (selectedIndex >= currentCandidates.Count)
+        {
+            selectedIndex = 0;
+        }
+
+        UpdateCardSelectionVisual();
+
+        Debug.Log(
+            "[Gacha] 選択中：" +
+            currentCandidates[selectedIndex].skillName
+        );
+    }
+
+    // =====================================
+    // 選択カードの見た目
+    // =====================================
+
+    void UpdateCardSelectionVisual()
+    {
+        UpdateOneCardSelection(skill1UI, 0);
+        UpdateOneCardSelection(skill2UI, 1);
+        UpdateOneCardSelection(skill3UI, 2);
+    }
+
+    void UpdateOneCardSelection(SkillCardUI card, int index)
+    {
+        if (card == null || card.cardObject == null) return;
+
+        if (index >= currentCandidates.Count)
+        {
+            card.cardObject.transform.localScale = card.originalScale;
+            return;
+        }
+
+        float scale = index == selectedIndex ? 1.12f : 1f;
+
+        card.cardObject.transform.localScale =
+            card.originalScale * scale;
+    }
+
+    // =====================================
+    // 選択確定
+    // =====================================
+
+    void ConfirmSelection()
+    {
+        if (currentCandidates.Count == 0) return;
+
+        if (selectedIndex < 0 ||
+            selectedIndex >= currentCandidates.Count)
+        {
+            return;
+        }
+
+        SkillData selectedSkill =
+            currentCandidates[selectedIndex];
+
+        AcquireSkill(selectedSkill);
+
+        currentCandidates.Clear();
+
+        HideAllSkillCards();
+
+        UpdateUIState(GachaState.None);
+
+        UpdateGPText();
+        UpdateGachaPromptUI();
+    }
+
+    // =====================================
     // ガチャ可能か確認
     // =====================================
 
@@ -250,7 +462,7 @@ public class SkillGachaManager : MonoBehaviour
     }
 
     // =====================================
-    // GP表示更新
+    // GP表示
     // =====================================
 
     void UpdateGPText()
@@ -261,7 +473,7 @@ public class SkillGachaManager : MonoBehaviour
     }
 
     // =====================================
-    // ガチャ誘導UI更新
+    // ガチャ誘導UI
     // =====================================
 
     void UpdateGachaPromptUI()
@@ -273,7 +485,8 @@ public class SkillGachaManager : MonoBehaviour
             return;
         }
 
-        bool canGacha = CanOpenGacha();
+        bool canGacha =
+            currentState == GachaState.None && CanOpenGacha();
 
         if (canGacha)
         {
@@ -326,19 +539,44 @@ public class SkillGachaManager : MonoBehaviour
             );
         }
 
-        if (skillResultUI != null)
-        {
-            skillResultUI.SetActive(
-                currentState == GachaState.ResultScreen
-            );
-        }
+        bool showCards =
+            currentState == GachaState.Selecting;
+
+        SetCardActive(
+            skill1UI,
+            showCards && currentCandidates.Count >= 1
+        );
+
+        SetCardActive(
+            skill2UI,
+            showCards && currentCandidates.Count >= 2
+        );
+
+        SetCardActive(
+            skill3UI,
+            showCards && currentCandidates.Count >= 3
+        );
 
         Time.timeScale =
             currentState == GachaState.None ? 1f : 0f;
     }
 
+    void SetCardActive(SkillCardUI card, bool active)
+    {
+        if (card == null || card.cardObject == null) return;
+
+        card.cardObject.SetActive(active);
+    }
+
+    void HideAllSkillCards()
+    {
+        SetCardActive(skill1UI, false);
+        SetCardActive(skill2UI, false);
+        SetCardActive(skill3UI, false);
+    }
+
     // =====================================
-    // ガチャ抽選
+    // ガチャ開始
     // =====================================
 
     void DrawGacha()
@@ -351,10 +589,216 @@ public class SkillGachaManager : MonoBehaviour
             return;
         }
 
-        List<SkillData> availableSkills =
-            new List<SkillData>();
+        // 全レアリティの未獲得スキルを確認
+        List<SkillData> normalSkills =
+            GetAvailableSkills(SkillRarity.N);
 
-        float totalWeight = 0f;
+        List<SkillData> rareSkills =
+            GetAvailableSkills(SkillRarity.R);
+
+        List<SkillData> superRareSkills =
+            GetAvailableSkills(SkillRarity.SR);
+
+        List<SkillData> ultraRareSkills =
+            GetAvailableSkills(SkillRarity.UR);
+
+        // 抽選可能なレアリティだけで抽選する
+        SkillRarity selectedRarity;
+
+        if (!TryRollRarity(
+            normalSkills,
+            rareSkills,
+            superRareSkills,
+            ultraRareSkills,
+            out selectedRarity))
+        {
+            Debug.LogWarning(
+                "[Gacha] 抽選可能なスキルがありません。GPは消費しません。"
+            );
+
+            return;
+        }
+
+        // 選ばれたレアリティのスキルを取得
+        List<SkillData> availableSkills =
+            GetSkillsByRarity(
+                selectedRarity,
+                normalSkills,
+                rareSkills,
+                superRareSkills,
+                ultraRareSkills
+            );
+
+        if (availableSkills.Count == 0)
+        {
+            Debug.LogError("[Gacha] 抽選候補がありません。");
+            return;
+        }
+
+        // 3つのスキルを抽選
+        List<SkillData> candidates =
+            SelectThreeSkills(availableSkills);
+
+        if (candidates.Count == 0)
+        {
+            Debug.LogWarning("[Gacha] スキル抽選に失敗しました。");
+            return;
+        }
+
+        // 最後にGPを消費
+        if (!playerStatus.TrySpendGatyaPoint(gachaCost))
+        {
+            Debug.Log("[Gacha] GPの消費に失敗しました。");
+            return;
+        }
+
+        currentCandidates = candidates;
+
+        selectedIndex = 0;
+        lastHorizontalDirection = 0;
+
+        Debug.Log(
+            "[Gacha] レアリティ抽選結果：" + selectedRarity
+        );
+
+        foreach (SkillData data in currentCandidates)
+        {
+            Debug.Log(
+                "[Gacha候補] " + data.skillName
+            );
+        }
+
+        UpdateGPText();
+
+        StartGachaEffect();
+    }
+
+    // =====================================
+    // レアリティ抽選
+    // =====================================
+
+    bool TryRollRarity(
+        List<SkillData> normalSkills,
+        List<SkillData> rareSkills,
+        List<SkillData> superRareSkills,
+        List<SkillData> ultraRareSkills,
+        out SkillRarity selectedRarity)
+    {
+        selectedRarity = SkillRarity.N;
+
+        // スキルが存在するレアリティだけを登録
+        List<SkillRarity> availableRarities =
+            new List<SkillRarity>();
+
+        List<float> availableRates =
+            new List<float>();
+
+        float totalRate = 0f;
+
+        AddRarityIfAvailable(
+            SkillRarity.N,
+            normalSkills,
+            normalRate,
+            availableRarities,
+            availableRates,
+            ref totalRate
+        );
+
+        AddRarityIfAvailable(
+            SkillRarity.R,
+            rareSkills,
+            rareRate,
+            availableRarities,
+            availableRates,
+            ref totalRate
+        );
+
+        AddRarityIfAvailable(
+            SkillRarity.SR,
+            superRareSkills,
+            superRareRate,
+            availableRarities,
+            availableRates,
+            ref totalRate
+        );
+
+        AddRarityIfAvailable(
+            SkillRarity.UR,
+            ultraRareSkills,
+            ultraRareRate,
+            availableRarities,
+            availableRates,
+            ref totalRate
+        );
+
+        if (availableRarities.Count == 0 ||
+            totalRate <= 0f)
+        {
+            return false;
+        }
+
+        // 残っているレアリティの確率を再計算して抽選
+        float randomValue = Random.Range(0f, totalRate);
+
+        float currentRate = 0f;
+
+        for (int i = 0; i < availableRarities.Count; i++)
+        {
+            currentRate += availableRates[i];
+
+            if (randomValue < currentRate)
+            {
+                selectedRarity = availableRarities[i];
+                return true;
+            }
+        }
+
+        selectedRarity =
+            availableRarities[availableRarities.Count - 1];
+
+        return true;
+    }
+
+    // =====================================
+    // 抽選可能なレアリティを登録
+    // =====================================
+
+    void AddRarityIfAvailable(
+        SkillRarity rarity,
+        List<SkillData> skills,
+        float rate,
+        List<SkillRarity> rarities,
+        List<float> rates,
+        ref float totalRate)
+    {
+        // 未獲得スキルがなければ除外
+        if (skills == null || skills.Count == 0)
+        {
+            Debug.Log(
+                "[Gacha] " + rarity +
+                " の未獲得スキルがありません。"
+            );
+
+            return;
+        }
+
+        // 排出率が0以下なら除外
+        if (rate <= 0f) return;
+
+        rarities.Add(rarity);
+        rates.Add(rate);
+
+        totalRate += rate;
+    }
+
+    // =====================================
+    // レアリティ別スキル取得
+    // =====================================
+
+    List<SkillData> GetAvailableSkills(SkillRarity rarity)
+    {
+        List<SkillData> result =
+            new List<SkillData>();
 
         foreach (SkillData data in skillDatabase)
         {
@@ -363,10 +807,10 @@ public class SkillGachaManager : MonoBehaviour
             if (string.IsNullOrEmpty(data.skillId))
                 continue;
 
-            if (ownedSkillIds.Contains(data.skillId))
+            if (data.rarity != rarity)
                 continue;
 
-            if (data.drawWeight <= 0f)
+            if (ownedSkillIds.Contains(data.skillId))
                 continue;
 
             if (!skillLookup.ContainsKey(data.skillId))
@@ -375,58 +819,207 @@ public class SkillGachaManager : MonoBehaviour
                     "[Gacha] Playerにスキルがありません: "
                     + data.skillId
                 );
+
                 continue;
             }
 
-            availableSkills.Add(data);
-            totalWeight += data.drawWeight;
+            // drawWeightは新方式では使用しない
+            result.Add(data);
         }
 
-        // 抽選可能なスキルがない場合
-        if (availableSkills.Count == 0 || totalWeight <= 0f)
+        return result;
+    }
+
+    // =====================================
+    // 選択レアリティのスキルリスト取得
+    // =====================================
+
+    List<SkillData> GetSkillsByRarity(
+        SkillRarity rarity,
+        List<SkillData> normalSkills,
+        List<SkillData> rareSkills,
+        List<SkillData> superRareSkills,
+        List<SkillData> ultraRareSkills)
+    {
+        switch (rarity)
         {
-            StartGachaEffect(
-                "すべてのスキルを獲得済み！",
-                null
+            case SkillRarity.N:
+                return normalSkills;
+
+            case SkillRarity.R:
+                return rareSkills;
+
+            case SkillRarity.SR:
+                return superRareSkills;
+
+            case SkillRarity.UR:
+                return ultraRareSkills;
+
+            default:
+                return new List<SkillData>();
+        }
+    }
+
+    // =====================================
+    // 3つのスキルを重複なしで抽選
+    // =====================================
+
+    List<SkillData> SelectThreeSkills(
+        List<SkillData> availableSkills)
+    {
+        List<SkillData> pool =
+            new List<SkillData>(availableSkills);
+
+        List<SkillData> selected =
+            new List<SkillData>();
+
+        int count = Mathf.Min(3, pool.Count);
+
+        for (int i = 0; i < count; i++)
+        {
+            int randomIndex =
+                Random.Range(0, pool.Count);
+
+            selected.Add(pool[randomIndex]);
+
+            pool.RemoveAt(randomIndex);
+        }
+
+        return selected;
+    }
+
+    // =====================================
+    // ガチャ演出開始
+    // =====================================
+
+    void StartGachaEffect()
+    {
+        if (isDrawing) return;
+
+        isDrawing = true;
+
+        UpdateUIState(GachaState.Drawing);
+
+        StartCoroutine(PlayGachaEffect());
+    }
+
+    // =====================================
+    // 魔法陣演出
+    // =====================================
+
+    IEnumerator PlayGachaEffect()
+    {
+        Time.timeScale = 0f;
+
+        if (magicCircleObject != null)
+        {
+            magicCircleObject.SetActive(true);
+
+            if (magicCircleAnimator != null)
+            {
+                magicCircleAnimator.updateMode =
+                    AnimatorUpdateMode.UnscaledTime;
+
+                magicCircleAnimator.Play(
+                    "MagicCircle_Enter",
+                    0,
+                    0f
+                );
+
+                yield return new WaitForSecondsRealtime(0.33f);
+
+                magicCircleAnimator.Play(
+                    "MagicCircle_Rotate",
+                    0,
+                    0f
+                );
+
+                yield return new WaitForSecondsRealtime(
+                    Mathf.Max(0f, gachaEffectDuration - 0.33f)
+                );
+            }
+            else
+            {
+                yield return new WaitForSecondsRealtime(
+                    gachaEffectDuration
+                );
+            }
+
+            magicCircleObject.SetActive(false);
+        }
+        else
+        {
+            Debug.LogWarning(
+                "[Gacha] Magic Circle Objectが設定されていません。"
             );
 
+            yield return new WaitForSecondsRealtime(
+                gachaEffectDuration
+            );
+        }
+
+        isDrawing = false;
+
+        DisplaySkillCandidates();
+    }
+
+    // =====================================
+    // 3つのスキルを表示
+    // =====================================
+
+    void DisplaySkillCandidates()
+    {
+        if (currentCandidates.Count == 0)
+        {
+            UpdateUIState(GachaState.None);
             return;
         }
 
-        // GP消費
-        if (!playerStatus.TrySpendGatyaPoint(gachaCost))
+        DisplayOneCard(skill1UI, 0);
+        DisplayOneCard(skill2UI, 1);
+        DisplayOneCard(skill3UI, 2);
+
+        UpdateCardSelectionVisual();
+
+        UpdateUIState(GachaState.Selecting);
+    }
+
+    // =====================================
+    // 個別カード表示
+    // =====================================
+
+    void DisplayOneCard(SkillCardUI card, int index)
+    {
+        if (card == null || card.cardObject == null)
+            return;
+
+        if (index >= currentCandidates.Count)
         {
-            Debug.Log("[Gacha] GPの消費に失敗しました。");
+            card.cardObject.SetActive(false);
             return;
         }
 
-        // 重み付きランダム抽選
-        float randomValue = Random.Range(0f, totalWeight);
+        SkillData data = currentCandidates[index];
 
-        float currentWeight = 0f;
+        card.cardObject.SetActive(true);
 
-        SkillData selectedSkill = null;
-
-        foreach (SkillData data in availableSkills)
+        if (card.skillImage != null)
         {
-            currentWeight += data.drawWeight;
+            card.skillImage.sprite = data.skillIcon;
 
-            if (randomValue < currentWeight)
-            {
-                selectedSkill = data;
-                break;
-            }
+            card.skillImage.enabled =
+                data.skillIcon != null;
         }
 
-        if (selectedSkill == null)
+        if (card.skillNameText != null)
         {
-            selectedSkill =
-                availableSkills[availableSkills.Count - 1];
+            card.skillNameText.text = data.skillName;
         }
 
-        AcquireSkill(selectedSkill);
-
-        UpdateGPText();
+        if (card.rarityText != null)
+        {
+            card.rarityText.text = data.rarity.ToString();
+        }
     }
 
     // =====================================
@@ -437,13 +1030,26 @@ public class SkillGachaManager : MonoBehaviour
     {
         if (data == null) return;
 
+        if (ownedSkillIds.Contains(data.skillId))
+        {
+            Debug.LogWarning(
+                "[Gacha] すでに獲得済みです: " + data.skillId
+            );
+
+            return;
+        }
+
         ISkillUnlockable skill;
 
-        if (!skillLookup.TryGetValue(data.skillId, out skill))
+        if (!skillLookup.TryGetValue(
+            data.skillId,
+            out skill))
         {
             Debug.LogError(
-                "[Gacha] スキルが見つかりません: " + data.skillId
+                "[Gacha] スキルが見つかりません: "
+                + data.skillId
             );
+
             return;
         }
 
@@ -451,107 +1057,9 @@ public class SkillGachaManager : MonoBehaviour
 
         skill.SetSkillUnlocked(true);
 
-        // 抽選結果を確定してから演出を開始
-        StartGachaEffect(
-            data.skillName + " を獲得した！",
-            data.skillIcon
+        Debug.Log(
+            "[ガチャ結果] " + data.skillName + " を獲得！"
         );
-
-        Debug.Log("[ガチャ結果] " + data.skillName + " を獲得！");
-    }
-
-    // =====================================
-    // ガチャ演出開始
-    // =====================================
-
-    void StartGachaEffect(string message, Sprite icon)
-    {
-        if (isDrawing) return;
-
-        isDrawing = true;
-
-        StartCoroutine(
-            PlayGachaEffectAndShowResult(message, icon)
-        );
-    }
-
-    // =====================================
-    // 魔法陣演出再生
-    // =====================================
-
-    IEnumerator PlayGachaEffectAndShowResult(
-        string message,
-        Sprite icon)
-    {
-        // ガチャ演出開始時にゲーム全体を停止
-        Time.timeScale = 0f;
-
-        if (magicCircleObject != null &&
-            magicCircleAnimator != null)
-        {
-            magicCircleObject.SetActive(true);
-
-            // 時間停止中でもアニメーションを再生できるようにする
-            magicCircleAnimator.updateMode =
-                AnimatorUpdateMode.UnscaledTime;
-
-            // 拡大アニメーションを最初から再生
-            magicCircleAnimator.Play(
-                "MagicCircle_Enter",
-                0,
-                0f
-            );
-
-            // 拡大アニメーションの再生時間
-            yield return new WaitForSecondsRealtime(0.33f);
-
-            // 回転アニメーションを最初から再生
-            magicCircleAnimator.Play(
-                "MagicCircle_Rotate",
-                0,
-                0f
-            );
-
-            // 残りの演出時間を待つ
-            yield return new WaitForSecondsRealtime(
-                Mathf.Max(0f, gachaEffectDuration - 0.33f)
-            );
-
-            magicCircleObject.SetActive(false);
-        }
-        else
-        {
-            Debug.LogWarning(
-                "[Gacha] 魔法陣のGameObjectまたはAnimatorが未設定です。"
-            );
-        }
-
-        isDrawing = false;
-
-        // 演出終了後に結果を表示
-        ShowResult(message, icon);
-    }
-
-    // =====================================
-    // 結果画面表示
-    // =====================================
-
-    void ShowResult(string message, Sprite icon)
-    {
-        if (resultText != null)
-        {
-            resultText.text = message;
-        }
-
-        if (resultSkillImage != null)
-        {
-            resultSkillImage.sprite = icon;
-            resultSkillImage.gameObject.SetActive(icon != null);
-        }
-
-        resultTimer = resultDisplayDuration;
-
-        UpdateUIState(GachaState.ResultScreen);
     }
 
     // =====================================

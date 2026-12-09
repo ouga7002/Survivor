@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 3342381216940176112, guid: b5378aae342e4f445afca8387b613bfc, type: 3}
-  m_Color: {r: 0.9840557, g: 0.33018857, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -107,6 +107,9 @@ MonoBehaviour:
   effectType: 0
   effectAmount: 10
   duration: 10
+  bombDamage: 100
+  bombEffectPrefab: {fileID: 0}
+  bombEffectDestroyTime: 2
   attractionRange: 5
   moveSpeed: 8
   pickupRange: 0.3
