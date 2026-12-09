@@ -53,3 +53,5 @@ MonoBehaviour:
     initialSize: 10
   - orbPrefab: {fileID: 1214922664183747227, guid: 358183ced6e9bfd4980e2e987646b580, type: 3}
     initialSize: 10
+  - orbPrefab: {fileID: 3361271186237676765, guid: c93db0cf23176474697d191b7f970a53, type: 3}
+    initialSize: 10
