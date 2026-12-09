@@ -1269,16 +1269,24 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 911767697465250786, guid: 6fc5d1196d8f364459acf033b96cd06a, type: 3}
       propertyPath: pools.Array.size
-      value: 3
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 911767697465250786, guid: 6fc5d1196d8f364459acf033b96cd06a, type: 3}
       propertyPath: pools.Array.data[3].enemyPrefab
       value: 
-      objectReference: {fileID: 8772636149481982011, guid: fcbad8c0906fb24478996bff8e42e0fd, type: 3}
+      objectReference: {fileID: 7164345444577715059, guid: 9db39d61cd012cd4fa1c9eb519e938a2, type: 3}
     - target: {fileID: 911767697465250786, guid: 6fc5d1196d8f364459acf033b96cd06a, type: 3}
       propertyPath: pools.Array.data[3].initialSize
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 911767697465250786, guid: 6fc5d1196d8f364459acf033b96cd06a, type: 3}
+      propertyPath: pools.Array.data[4].enemyPrefab
+      value: 
+      objectReference: {fileID: 6359469332110969092, guid: 4895de4bc15d4b649b2d86042edb3392, type: 3}
+    - target: {fileID: 911767697465250786, guid: 6fc5d1196d8f364459acf033b96cd06a, type: 3}
+      propertyPath: pools.Array.data[5].enemyPrefab
+      value: 
+      objectReference: {fileID: 8772636149481982011, guid: 8e4ccb026d6c1414486ef2483156df1f, type: 3}
     - target: {fileID: 6503537884975531097, guid: 6fc5d1196d8f364459acf033b96cd06a, type: 3}
       propertyPath: m_Name
       value: EnemyPool
