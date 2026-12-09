@@ -229,7 +229,7 @@ MonoBehaviour:
   dropOrbCountOnHit: 0
   dropOrbCountOnDeath: 0
   dropSpreadRadius: 0
-  deathEffectPrefab: {fileID: 0}
+  deathEffectPrefab: {fileID: 4507934178083678765, guid: 9fbec09751879cf4c801d0e7bd6face9, type: 3}
   dropOrbPrefab: {fileID: 0}
   scoreReward: 0
 --- !u!114 &-2654823101880674181
