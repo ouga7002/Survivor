@@ -687,6 +687,8 @@ GameObject:
   - component: {fileID: 253931241735088028}
   - component: {fileID: -7130733257285958931}
   - component: {fileID: 5555657244035515846}
+  - component: {fileID: -8808601366709586004}
+  - component: {fileID: -1454064520454313214}
   m_Layer: 6
   m_Name: Enemy3_1
   m_TagString: Enemy
@@ -1118,3 +1120,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd61eac135df59a438e4dbf46f60e083, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PooledEnemy
+--- !u!114 &-8808601366709586004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7164345444577715059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec4ae66be80cb4b4a9ac30b7e070702a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Petrifiable
+--- !u!114 &-1454064520454313214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7164345444577715059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aba0aee7bdad67940a5c062f2f3c7a50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KnockbackReceiver
+  rb: {fileID: 0}

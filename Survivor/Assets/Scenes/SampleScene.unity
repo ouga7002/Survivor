@@ -2795,7 +2795,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -708092690547096358, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
       propertyPath: attackPower
-      value: 5
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: -708092690547096358, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
       propertyPath: orbitRadius
@@ -3180,6 +3180,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1434636572}
     - target: {fileID: -4724935807054432624, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
+      propertyPath: bosses.Array.data[0].spawnTime
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: -4724935807054432624, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
       propertyPath: bosses.Array.data[1].spawnTime
       value: 120
       objectReference: {fileID: 0}
@@ -3562,6 +3566,18 @@ PrefabInstance:
     - target: {fileID: 3637127767848806519, guid: 7677794a5a56bb1449b85c545f680ef4, type: 3}
       propertyPath: enemies.Array.data[2].spawnInterval
       value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 3637127767848806519, guid: 7677794a5a56bb1449b85c545f680ef4, type: 3}
+      propertyPath: enemies.Array.data[4].spawnInterval
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3637127767848806519, guid: 7677794a5a56bb1449b85c545f680ef4, type: 3}
+      propertyPath: enemies.Array.data[5].spawnInterval
+      value: 45
+      objectReference: {fileID: 0}
+    - target: {fileID: 3637127767848806519, guid: 7677794a5a56bb1449b85c545f680ef4, type: 3}
+      propertyPath: enemies.Array.data[5].requiresMidBossDefeat
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
