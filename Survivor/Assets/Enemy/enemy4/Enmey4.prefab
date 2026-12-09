@@ -386,7 +386,7 @@ MonoBehaviour:
   distanceTolerance: 0.5
   arrowPrefab: {fileID: 1457429884655119638, guid: b43844c5063cf1c4eb3636e100239fcf, type: 3}
   firePoint: {fileID: 8234226107873755713}
-  attackInterval: 3
+  attackInterval: 4
   attackRange: 30
   arrowSpeed: 7
   arrowDamage: 5

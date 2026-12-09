@@ -107,6 +107,9 @@ MonoBehaviour:
   effectType: 0
   effectAmount: 10
   duration: 10
+  bombDamage: 100
+  bombEffectPrefab: {fileID: 0}
+  bombEffectDestroyTime: 2
   attractionRange: 5
   moveSpeed: 8
   pickupRange: 0.3
