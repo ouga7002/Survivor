@@ -39,7 +39,7 @@ public class DynamiteProjectile : MonoBehaviour
         explosionEffectDuration = effectDuration;
 
         // 飛翔方向へ移動
-        rb.velocity = direction.normalized * speed;
+        rb.linearVelocity = direction.normalized * speed;
 
         // 一定時間後に爆発
         Invoke(nameof(Explode), fuseTime);
@@ -74,7 +74,7 @@ public class DynamiteProjectile : MonoBehaviour
         // 飛翔を停止
         if (rb != null)
         {
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
             rb.simulated = false;
         }
 
