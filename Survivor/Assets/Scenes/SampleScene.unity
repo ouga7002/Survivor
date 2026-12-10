@@ -2222,6 +2222,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 502696570df6d27409618610a0d3e365, type: 2}
   - {fileID: 11400000, guid: e5a267765f311114c8c0d116f2adb988, type: 2}
   - {fileID: 11400000, guid: 1d8f4b625198e504a98152c2ea003073, type: 2}
+  - {fileID: 11400000, guid: c6e2038091dd8924ebde10c5d6940034, type: 2}
 --- !u!1001 &972596000
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2939,6 +2940,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1418600389}
+    - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1418600398}
   m_SourcePrefab: {fileID: 100100000, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
 --- !u!1 &1328263939
 GameObject:
@@ -3514,10 +3518,29 @@ MonoBehaviour:
   throwSpeed: 8
   fuseTime: 1.5
   explosionDamage: 30
-  explosionRadius: 2.5
-  explosionEffectPrefab: {fileID: 6671497396058095243, guid: efde3edd5f57c5b4786447108d3f1175, type: 3}
+  explosionRadius: 3
+  explosionEffectPrefab: {fileID: 8376900680851738558, guid: 27030952bc536624db3f5037cb169b43, type: 3}
   explosionEffectDuration: 0.8
   isUnlocked: 0
+--- !u!114 &1418600398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 219960696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75d073fcbd473644bba756c8aabd90df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NeedleSkill
+  needlePrefab: {fileID: 5185227681466605426, guid: 984e863586df33f4999e9f5fc1d3893c, type: 3}
+  damage: 10
+  attackInterval: 2
+  projectileSpeed: 12
+  projectileLifetime: 5
+  rotationOffset: 0
+  aimCursor: {fileID: 1718772360}
 --- !u!1001 &1434636571
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4189,6 +4212,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2595502452938164658, guid: 1cfcdb2be764e3c4ba1e47c658b28b28, type: 3}
   m_PrefabInstance: {fileID: 3652812407404478737}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1718772360 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8463348782391995991, guid: 1cfcdb2be764e3c4ba1e47c658b28b28, type: 3}
+  m_PrefabInstance: {fileID: 3652812407404478737}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1f5dbb0b0213eb4bb34aec2208f694d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AimCursor
 --- !u!1 &1845739052
 GameObject:
   m_ObjectHideFlags: 0

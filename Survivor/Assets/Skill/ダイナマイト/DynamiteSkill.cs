@@ -8,7 +8,7 @@ public class DynamiteSkill : MonoBehaviour, ISkillUnlockable
     [SerializeField] private GameObject dynamitePrefab;
 
     [Header("エイム設定")]
-    [SerializeField] private Transform aimCursor;
+    [SerializeField] private AimCursor aimCursor;
     [SerializeField] private float spawnOffset = 0.5f;
 
     [Header("投擲設定")]
@@ -52,22 +52,16 @@ public class DynamiteSkill : MonoBehaviour, ISkillUnlockable
 
     private void Start()
     {
-        // AimCursorを自動取得
         if (aimCursor == null)
         {
-            AimCursor cursor = FindObjectOfType<AimCursor>();
-
-            if (cursor != null)
-            {
-                aimCursor = cursor.transform;
-            }
-            else
-            {
-                Debug.LogWarning("【DynamiteSkill】AimCursorが見つかりません。");
-            }
+            aimCursor = FindObjectOfType<AimCursor>();
         }
 
-        // Inspectorで最初から解放状態にした場合にも対応
+        if (aimCursor == null)
+        {
+            Debug.LogError("【DynamiteSkill】AimCursorが見つかりません！");
+        }
+
         if (isUnlocked && throwCoroutine == null)
         {
             throwCoroutine = StartCoroutine(ThrowRoutine());
@@ -94,17 +88,18 @@ public class DynamiteSkill : MonoBehaviour, ISkillUnlockable
     {
         if (dynamitePrefab == null)
         {
-            Debug.LogError("【DynamiteSkill】ダイナマイトPrefabが設定されていません！");
+            Debug.LogError("ダイナマイトPrefabが設定されていません！");
             return;
         }
 
-        // カーソルの方向を取得
-        Vector2 direction = Vector2.right;
-
-        if (aimCursor != null)
+        if (aimCursor == null)
         {
-            direction = (aimCursor.position - transform.position).normalized;
+            Debug.LogError("AimCursorが取得できていません！");
+            return;
         }
+
+        // AimCursorが管理している方向を直接取得
+        Vector2 direction = aimCursor.AimDirection.normalized;
 
         if (direction.sqrMagnitude < 0.001f)
         {
@@ -138,9 +133,11 @@ public class DynamiteSkill : MonoBehaviour, ISkillUnlockable
         }
         else
         {
-            Debug.LogError("【DynamiteSkill】PrefabにDynamiteProjectileがありません！");
+            Debug.LogError("DynamiteProjectileがPrefabにありません！");
             Destroy(dynamite);
         }
+
+        Debug.Log("ダイナマイト投擲方向：" + direction);
     }
 
     private void OnDisable()
