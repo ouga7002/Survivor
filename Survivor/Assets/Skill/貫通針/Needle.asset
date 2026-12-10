@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillId: needle
   skillName: "\u8CAB\u901A\u91DD"
-  skillIcon: {fileID: -3623823619288317848, guid: 21ca77a66040d0541a2d2171d4f4a4a0, type: 3}
+  skillIcon: {fileID: -1269302735798286513, guid: 83cb061f1ee93ed498292debb41a9acd, type: 3}
   rarity: 0
   drawWeight: 1
