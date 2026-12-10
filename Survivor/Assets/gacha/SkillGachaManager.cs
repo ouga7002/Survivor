@@ -67,7 +67,6 @@ public class SkillGachaManager : MonoBehaviour
     [Header("ガチャ演出設定")]
     [SerializeField] private GameObject magicCircleObject;
     [SerializeField] private Animator magicCircleAnimator;
-
     [SerializeField] private float gachaEffectDuration = 1.5f;
 
     [Header("ガチャ誘導UI設定")]
@@ -115,7 +114,7 @@ public class SkillGachaManager : MonoBehaviour
     // 初期設定
     // =====================================
 
-    void Awake()
+    private void Awake()
     {
         FindPlayer();
 
@@ -143,7 +142,7 @@ public class SkillGachaManager : MonoBehaviour
     // プレイヤー取得
     // =====================================
 
-    void FindPlayer()
+    private void FindPlayer()
     {
         if (playerObject == null)
         {
@@ -173,7 +172,7 @@ public class SkillGachaManager : MonoBehaviour
     // HUD初期設定
     // =====================================
 
-    void SetupGachaPromptUI()
+    private void SetupGachaPromptUI()
     {
         if (hudPromptImage == null && hudPromptUI != null)
         {
@@ -195,7 +194,7 @@ public class SkillGachaManager : MonoBehaviour
     // スキルカード初期設定
     // =====================================
 
-    void SetupSkillCards()
+    private void SetupSkillCards()
     {
         SetupOneCard(skill1UI);
         SetupOneCard(skill2UI);
@@ -204,7 +203,7 @@ public class SkillGachaManager : MonoBehaviour
         HideAllSkillCards();
     }
 
-    void SetupOneCard(SkillCardUI card)
+    private void SetupOneCard(SkillCardUI card)
     {
         if (card == null) return;
 
@@ -228,7 +227,7 @@ public class SkillGachaManager : MonoBehaviour
     // スキル自動登録
     // =====================================
 
-    void BuildSkillLookup()
+    private void BuildSkillLookup()
     {
         skillLookup.Clear();
 
@@ -269,7 +268,7 @@ public class SkillGachaManager : MonoBehaviour
     // スキル初期化
     // =====================================
 
-    void ResetAllSkills()
+    private void ResetAllSkills()
     {
         ownedSkillIds.Clear();
 
@@ -283,7 +282,7 @@ public class SkillGachaManager : MonoBehaviour
     // 更新処理
     // =====================================
 
-    void Update()
+    private void Update()
     {
         UpdateGPText();
         UpdateGachaPromptUI();
@@ -320,7 +319,7 @@ public class SkillGachaManager : MonoBehaviour
     // スキル選択入力
     // =====================================
 
-    void UpdateSkillSelectionInput()
+    private void UpdateSkillSelectionInput()
     {
         bool keyboardMoved = false;
 
@@ -335,7 +334,6 @@ public class SkillGachaManager : MonoBehaviour
             keyboardMoved = true;
         }
 
-        // ゲームパッド十字キー
         float horizontal = Input.GetAxisRaw("Horizontal");
 
         int currentDirection = 0;
@@ -358,7 +356,6 @@ public class SkillGachaManager : MonoBehaviour
 
         lastHorizontalDirection = currentDirection;
 
-        // 決定：Enter / Aボタン
         if (Input.GetKeyDown(KeyCode.Return) ||
             Input.GetKeyDown(KeyCode.KeypadEnter) ||
             Input.GetButtonDown("Fire1"))
@@ -371,7 +368,7 @@ public class SkillGachaManager : MonoBehaviour
     // 選択カード変更
     // =====================================
 
-    void MoveSelection(int direction)
+    private void MoveSelection(int direction)
     {
         if (currentCandidates.Count <= 1) return;
 
@@ -398,14 +395,14 @@ public class SkillGachaManager : MonoBehaviour
     // 選択カードの見た目
     // =====================================
 
-    void UpdateCardSelectionVisual()
+    private void UpdateCardSelectionVisual()
     {
         UpdateOneCardSelection(skill1UI, 0);
         UpdateOneCardSelection(skill2UI, 1);
         UpdateOneCardSelection(skill3UI, 2);
     }
 
-    void UpdateOneCardSelection(SkillCardUI card, int index)
+    private void UpdateOneCardSelection(SkillCardUI card, int index)
     {
         if (card == null || card.cardObject == null) return;
 
@@ -425,7 +422,7 @@ public class SkillGachaManager : MonoBehaviour
     // 選択確定
     // =====================================
 
-    void ConfirmSelection()
+    private void ConfirmSelection()
     {
         if (currentCandidates.Count == 0) return;
 
@@ -454,7 +451,7 @@ public class SkillGachaManager : MonoBehaviour
     // ガチャ可能か確認
     // =====================================
 
-    bool CanOpenGacha()
+    private bool CanOpenGacha()
     {
         if (playerStatus == null) return false;
 
@@ -465,7 +462,7 @@ public class SkillGachaManager : MonoBehaviour
     // GP表示
     // =====================================
 
-    void UpdateGPText()
+    private void UpdateGPText()
     {
         if (gpText == null || playerStatus == null) return;
 
@@ -476,7 +473,7 @@ public class SkillGachaManager : MonoBehaviour
     // ガチャ誘導UI
     // =====================================
 
-    void UpdateGachaPromptUI()
+    private void UpdateGachaPromptUI()
     {
         if (hudPromptImage == null ||
             hudPromptTransform == null ||
@@ -501,11 +498,7 @@ public class SkillGachaManager : MonoBehaviour
                 t
             );
 
-            float scale = Mathf.Lerp(
-                1f,
-                pulseScale,
-                t
-            );
+            float scale = Mathf.Lerp(1f, pulseScale, t);
 
             hudPromptTransform.localScale =
                 hudPromptBaseScale * scale;
@@ -528,7 +521,7 @@ public class SkillGachaManager : MonoBehaviour
     // UI切り替え
     // =====================================
 
-    void UpdateUIState(GachaState newState)
+    private void UpdateUIState(GachaState newState)
     {
         currentState = newState;
 
@@ -561,14 +554,14 @@ public class SkillGachaManager : MonoBehaviour
             currentState == GachaState.None ? 1f : 0f;
     }
 
-    void SetCardActive(SkillCardUI card, bool active)
+    private void SetCardActive(SkillCardUI card, bool active)
     {
         if (card == null || card.cardObject == null) return;
 
         card.cardObject.SetActive(active);
     }
 
-    void HideAllSkillCards()
+    private void HideAllSkillCards()
     {
         SetCardActive(skill1UI, false);
         SetCardActive(skill2UI, false);
@@ -579,7 +572,7 @@ public class SkillGachaManager : MonoBehaviour
     // ガチャ開始
     // =====================================
 
-    void DrawGacha()
+    private void DrawGacha()
     {
         if (isDrawing) return;
 
@@ -589,7 +582,6 @@ public class SkillGachaManager : MonoBehaviour
             return;
         }
 
-        // 全レアリティの未獲得スキルを確認
         List<SkillData> normalSkills =
             GetAvailableSkills(SkillRarity.N);
 
@@ -602,7 +594,6 @@ public class SkillGachaManager : MonoBehaviour
         List<SkillData> ultraRareSkills =
             GetAvailableSkills(SkillRarity.UR);
 
-        // 抽選可能なレアリティだけで抽選する
         SkillRarity selectedRarity;
 
         if (!TryRollRarity(
@@ -619,7 +610,6 @@ public class SkillGachaManager : MonoBehaviour
             return;
         }
 
-        // 選ばれたレアリティのスキルを取得
         List<SkillData> availableSkills =
             GetSkillsByRarity(
                 selectedRarity,
@@ -635,7 +625,6 @@ public class SkillGachaManager : MonoBehaviour
             return;
         }
 
-        // 3つのスキルを抽選
         List<SkillData> candidates =
             SelectThreeSkills(availableSkills);
 
@@ -645,7 +634,6 @@ public class SkillGachaManager : MonoBehaviour
             return;
         }
 
-        // 最後にGPを消費
         if (!playerStatus.TrySpendGatyaPoint(gachaCost))
         {
             Debug.Log("[Gacha] GPの消費に失敗しました。");
@@ -663,9 +651,7 @@ public class SkillGachaManager : MonoBehaviour
 
         foreach (SkillData data in currentCandidates)
         {
-            Debug.Log(
-                "[Gacha候補] " + data.skillName
-            );
+            Debug.Log("[Gacha候補] " + data.skillName);
         }
 
         UpdateGPText();
@@ -677,7 +663,7 @@ public class SkillGachaManager : MonoBehaviour
     // レアリティ抽選
     // =====================================
 
-    bool TryRollRarity(
+    private bool TryRollRarity(
         List<SkillData> normalSkills,
         List<SkillData> rareSkills,
         List<SkillData> superRareSkills,
@@ -686,7 +672,6 @@ public class SkillGachaManager : MonoBehaviour
     {
         selectedRarity = SkillRarity.N;
 
-        // スキルが存在するレアリティだけを登録
         List<SkillRarity> availableRarities =
             new List<SkillRarity>();
 
@@ -696,48 +681,30 @@ public class SkillGachaManager : MonoBehaviour
         float totalRate = 0f;
 
         AddRarityIfAvailable(
-            SkillRarity.N,
-            normalSkills,
-            normalRate,
-            availableRarities,
-            availableRates,
-            ref totalRate
+            SkillRarity.N, normalSkills, normalRate,
+            availableRarities, availableRates, ref totalRate
         );
 
         AddRarityIfAvailable(
-            SkillRarity.R,
-            rareSkills,
-            rareRate,
-            availableRarities,
-            availableRates,
-            ref totalRate
+            SkillRarity.R, rareSkills, rareRate,
+            availableRarities, availableRates, ref totalRate
         );
 
         AddRarityIfAvailable(
-            SkillRarity.SR,
-            superRareSkills,
-            superRareRate,
-            availableRarities,
-            availableRates,
-            ref totalRate
+            SkillRarity.SR, superRareSkills, superRareRate,
+            availableRarities, availableRates, ref totalRate
         );
 
         AddRarityIfAvailable(
-            SkillRarity.UR,
-            ultraRareSkills,
-            ultraRareRate,
-            availableRarities,
-            availableRates,
-            ref totalRate
+            SkillRarity.UR, ultraRareSkills, ultraRareRate,
+            availableRarities, availableRates, ref totalRate
         );
 
-        if (availableRarities.Count == 0 ||
-            totalRate <= 0f)
+        if (availableRarities.Count == 0 || totalRate <= 0f)
         {
             return false;
         }
 
-        // 残っているレアリティの確率を再計算して抽選
         float randomValue = Random.Range(0f, totalRate);
 
         float currentRate = 0f;
@@ -763,7 +730,7 @@ public class SkillGachaManager : MonoBehaviour
     // 抽選可能なレアリティを登録
     // =====================================
 
-    void AddRarityIfAvailable(
+    private void AddRarityIfAvailable(
         SkillRarity rarity,
         List<SkillData> skills,
         float rate,
@@ -771,18 +738,16 @@ public class SkillGachaManager : MonoBehaviour
         List<float> rates,
         ref float totalRate)
     {
-        // 未獲得スキルがなければ除外
         if (skills == null || skills.Count == 0)
         {
             Debug.Log(
                 "[Gacha] " + rarity +
-                " の未獲得スキルがありません。"
+                " の抽選可能なスキルがありません。"
             );
 
             return;
         }
 
-        // 排出率が0以下なら除外
         if (rate <= 0f) return;
 
         rarities.Add(rarity);
@@ -795,7 +760,7 @@ public class SkillGachaManager : MonoBehaviour
     // レアリティ別スキル取得
     // =====================================
 
-    List<SkillData> GetAvailableSkills(SkillRarity rarity)
+    private List<SkillData> GetAvailableSkills(SkillRarity rarity)
     {
         List<SkillData> result =
             new List<SkillData>();
@@ -810,10 +775,9 @@ public class SkillGachaManager : MonoBehaviour
             if (data.rarity != rarity)
                 continue;
 
-            if (ownedSkillIds.Contains(data.skillId))
-                continue;
-
-            if (!skillLookup.ContainsKey(data.skillId))
+            if (!skillLookup.TryGetValue(
+                data.skillId,
+                out ISkillUnlockable skill))
             {
                 Debug.LogWarning(
                     "[Gacha] Playerにスキルがありません: "
@@ -823,8 +787,25 @@ public class SkillGachaManager : MonoBehaviour
                 continue;
             }
 
-            // drawWeightは新方式では使用しない
-            result.Add(data);
+            // 未取得なら抽選候補
+            if (!ownedSkillIds.Contains(data.skillId))
+            {
+                result.Add(data);
+                continue;
+            }
+
+            // 取得済みの場合はレベルアップ可能か確認
+            ILevelableSkill levelable =
+                skill as ILevelableSkill;
+
+            if (levelable == null)
+                continue;
+
+            // 最大レベル未満なら抽選候補に残す
+            if (levelable.CurrentLevel < levelable.MaxLevel)
+            {
+                result.Add(data);
+            }
         }
 
         return result;
@@ -834,7 +815,7 @@ public class SkillGachaManager : MonoBehaviour
     // 選択レアリティのスキルリスト取得
     // =====================================
 
-    List<SkillData> GetSkillsByRarity(
+    private List<SkillData> GetSkillsByRarity(
         SkillRarity rarity,
         List<SkillData> normalSkills,
         List<SkillData> rareSkills,
@@ -864,7 +845,7 @@ public class SkillGachaManager : MonoBehaviour
     // 3つのスキルを重複なしで抽選
     // =====================================
 
-    List<SkillData> SelectThreeSkills(
+    private List<SkillData> SelectThreeSkills(
         List<SkillData> availableSkills)
     {
         List<SkillData> pool =
@@ -892,7 +873,7 @@ public class SkillGachaManager : MonoBehaviour
     // ガチャ演出開始
     // =====================================
 
-    void StartGachaEffect()
+    private void StartGachaEffect()
     {
         if (isDrawing) return;
 
@@ -907,7 +888,7 @@ public class SkillGachaManager : MonoBehaviour
     // 魔法陣演出
     // =====================================
 
-    IEnumerator PlayGachaEffect()
+    private IEnumerator PlayGachaEffect()
     {
         Time.timeScale = 0f;
 
@@ -921,17 +902,13 @@ public class SkillGachaManager : MonoBehaviour
                     AnimatorUpdateMode.UnscaledTime;
 
                 magicCircleAnimator.Play(
-                    "MagicCircle_Enter",
-                    0,
-                    0f
+                    "MagicCircle_Enter", 0, 0f
                 );
 
                 yield return new WaitForSecondsRealtime(0.33f);
 
                 magicCircleAnimator.Play(
-                    "MagicCircle_Rotate",
-                    0,
-                    0f
+                    "MagicCircle_Rotate", 0, 0f
                 );
 
                 yield return new WaitForSecondsRealtime(
@@ -967,7 +944,7 @@ public class SkillGachaManager : MonoBehaviour
     // 3つのスキルを表示
     // =====================================
 
-    void DisplaySkillCandidates()
+    private void DisplaySkillCandidates()
     {
         if (currentCandidates.Count == 0)
         {
@@ -988,7 +965,7 @@ public class SkillGachaManager : MonoBehaviour
     // 個別カード表示
     // =====================================
 
-    void DisplayOneCard(SkillCardUI card, int index)
+    private void DisplayOneCard(SkillCardUI card, int index)
     {
         if (card == null || card.cardObject == null)
             return;
@@ -1013,7 +990,31 @@ public class SkillGachaManager : MonoBehaviour
 
         if (card.skillNameText != null)
         {
-            card.skillNameText.text = data.skillName;
+            string displayName = data.skillName;
+
+            if (skillLookup.TryGetValue(
+                data.skillId,
+                out ISkillUnlockable skill))
+            {
+                if (ownedSkillIds.Contains(data.skillId))
+                {
+                    ILevelableSkill levelable =
+                        skill as ILevelableSkill;
+
+                    if (levelable != null)
+                    {
+                        displayName +=
+                            "\nLv." + levelable.CurrentLevel +
+                            " → Lv." + (levelable.CurrentLevel + 1);
+                    }
+                }
+                else
+                {
+                    displayName += "\nNEW";
+                }
+            }
+
+            card.skillNameText.text = displayName;
         }
 
         if (card.rarityText != null)
@@ -1023,27 +1024,16 @@ public class SkillGachaManager : MonoBehaviour
     }
 
     // =====================================
-    // スキル獲得
+    // スキル獲得・レベルアップ
     // =====================================
 
-    void AcquireSkill(SkillData data)
+    private void AcquireSkill(SkillData data)
     {
         if (data == null) return;
 
-        if (ownedSkillIds.Contains(data.skillId))
-        {
-            Debug.LogWarning(
-                "[Gacha] すでに獲得済みです: " + data.skillId
-            );
-
-            return;
-        }
-
-        ISkillUnlockable skill;
-
         if (!skillLookup.TryGetValue(
             data.skillId,
-            out skill))
+            out ISkillUnlockable skill))
         {
             Debug.LogError(
                 "[Gacha] スキルが見つかりません: "
@@ -1053,13 +1043,71 @@ public class SkillGachaManager : MonoBehaviour
             return;
         }
 
-        ownedSkillIds.Add(data.skillId);
+        // =================================
+        // すでに取得済みの場合
+        // =================================
+
+        if (ownedSkillIds.Contains(data.skillId))
+        {
+            ILevelableSkill levelable =
+                skill as ILevelableSkill;
+
+            if (levelable == null)
+            {
+                Debug.LogWarning(
+                    "[Gacha] このスキルはレベルアップに対応していません: "
+                    + data.skillId
+                );
+
+                return;
+            }
+
+            int beforeLevel = levelable.CurrentLevel;
+
+            if (levelable.LevelUp())
+            {
+                Debug.Log(
+                    "[ガチャ結果] " +
+                    data.skillName +
+                    " Lv." + beforeLevel +
+                    " → Lv." + levelable.CurrentLevel
+                );
+            }
+            else
+            {
+                Debug.Log(
+                    "[Gacha] 最大レベルに達しています: "
+                    + data.skillName
+                );
+            }
+
+            return;
+        }
+
+        // =================================
+        // 初めて取得する場合
+        // =================================
 
         skill.SetSkillUnlocked(true);
+
+        ownedSkillIds.Add(data.skillId);
 
         Debug.Log(
             "[ガチャ結果] " + data.skillName + " を獲得！"
         );
+
+        ILevelableSkill newLevelable =
+            skill as ILevelableSkill;
+
+        if (newLevelable != null)
+        {
+            Debug.Log(
+                "[スキルレベル] " +
+                data.skillName +
+                " Lv." + newLevelable.CurrentLevel +
+                " / Lv." + newLevelable.MaxLevel
+            );
+        }
     }
 
     // =====================================
@@ -1078,5 +1126,27 @@ public class SkillGachaManager : MonoBehaviour
     public int GetOwnedSkillCount()
     {
         return ownedSkillIds.Count;
+    }
+
+    // =====================================
+    // スキルレベル取得
+    // =====================================
+
+    public int GetSkillLevel(string skillId)
+    {
+        if (!skillLookup.TryGetValue(
+            skillId,
+            out ISkillUnlockable skill))
+        {
+            return 0;
+        }
+
+        ILevelableSkill levelable =
+            skill as ILevelableSkill;
+
+        if (levelable == null)
+            return 0;
+
+        return levelable.CurrentLevel;
     }
 }

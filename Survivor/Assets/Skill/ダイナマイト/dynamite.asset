@@ -15,5 +15,5 @@ MonoBehaviour:
   skillId: dynamite
   skillName: "\u30C0\u30A4\u30CA\u30DE\u30A4\u30C8"
   skillIcon: {fileID: -8642053871438533607, guid: 34083e6425c09234a8a014222afe9229, type: 3}
-  rarity: 0
+  rarity: 2
   drawWeight: 1
