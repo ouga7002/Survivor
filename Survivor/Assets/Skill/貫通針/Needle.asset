@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd2286843524f6843a0c4d84dd9e4208, type: 3}
   m_Name: Needle
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillId: Needle
+  skillId: needle
   skillName: "\u8CAB\u901A\u91DD"
-  skillIcon: {fileID: 0}
+  skillIcon: {fileID: -3623823619288317848, guid: 21ca77a66040d0541a2d2171d4f4a4a0, type: 3}
   rarity: 0
   drawWeight: 1
