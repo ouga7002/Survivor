@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class Enemy3Controller : MonoBehaviour
@@ -13,6 +14,7 @@ public class Enemy3Controller : MonoBehaviour
     private Rigidbody2D rb;
     private SpriteRenderer[] spriteRenderers;
     private PooledEnemy pooledEnemy;
+    private Animator animator;
 
     private Vector2 chargeDirection;
     private float faceTimer;
@@ -25,6 +27,7 @@ public class Enemy3Controller : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         spriteRenderers = GetComponentsInChildren<SpriteRenderer>();
         pooledEnemy = GetComponent<PooledEnemy>();
+        animator = GetComponent<Animator>();
 
         GameObject playerObject =
             GameObject.FindGameObjectWithTag("Player");
@@ -38,6 +41,9 @@ public class Enemy3Controller : MonoBehaviour
         faceTimer = faceDuration;
         invisibleTimer = 0f;
         isCharging = false;
+
+        if (animator != null)
+            animator.Play("Enemy3_Run");
 
         if (player != null)
         {
