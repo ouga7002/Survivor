@@ -52,6 +52,7 @@ GameObject:
   - component: {fileID: -5432139446935367209}
   - component: {fileID: 9066853917170734265}
   - component: {fileID: -9061060907358538589}
+  - component: {fileID: -8488512713341470550}
   m_Layer: 6
   m_Name: Enmey4
   m_TagString: Enemy
@@ -430,3 +431,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd61eac135df59a438e4dbf46f60e083, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PooledEnemy
+--- !u!95 &-8488512713341470550
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6359469332110969092}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 24543f4bc66bc574c86a3ebdea6bcf4b, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

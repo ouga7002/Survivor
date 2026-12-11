@@ -1,3 +1,4 @@
+
 using System.Collections;
 using UnityEngine;
 
@@ -24,6 +25,7 @@ public class Enemy4Controller : MonoBehaviour
     private Transform player;
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
+    private Animator animator;
 
     // 石化管理
     private Petrifiable petrifiable;
@@ -39,6 +41,7 @@ public class Enemy4Controller : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
 
         // 石化管理スクリプトを取得
         petrifiable = GetComponent<Petrifiable>();
@@ -77,6 +80,10 @@ public class Enemy4Controller : MonoBehaviour
         if (distance <= attackRange &&
             Time.time >= nextAttackTime)
         {
+            // 攻撃アニメーションを再生
+            if (animator != null)
+                animator.SetTrigger("Attack");
+
             ShootArrow();
             nextAttackTime = Time.time + attackInterval;
         }
@@ -86,13 +93,12 @@ public class Enemy4Controller : MonoBehaviour
     {
         //ノックバック
         KnockbackReceiver knockback =
-    GetComponent<KnockbackReceiver>();
+            GetComponent<KnockbackReceiver>();
 
         if (knockback != null && knockback.IsKnockedBack())
         {
             return;
         }
-        //
 
         // 石化中は移動しない
         if (petrifiable != null && petrifiable.IsPetrified())

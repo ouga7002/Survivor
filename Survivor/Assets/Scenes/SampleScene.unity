@@ -119,6 +119,17 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &42956122 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 911767697465250786, guid: 6fc5d1196d8f364459acf033b96cd06a, type: 3}
+  m_PrefabInstance: {fileID: 599845418}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37f554010015e484fb09069b1d6c272f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyPool
 --- !u!1 &45994296
 GameObject:
   m_ObjectHideFlags: 0
@@ -1938,6 +1949,9 @@ MonoBehaviour:
   gpText: {fileID: 0}
   gachaCost: 100
   resultDisplayDuration: 2
+  magicCircleObject: {fileID: 0}
+  magicCircleAnimator: {fileID: 0}
+  gachaEffectDuration: 1.5
   hudPromptImage: {fileID: 0}
   pulseSpeed: 2
   pulseScale: 1.05
@@ -2668,6 +2682,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1418600380}
   m_SourcePrefab: {fileID: 100100000, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
+--- !u!114 &1310718139 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3637127767848806519, guid: 7677794a5a56bb1449b85c545f680ef4, type: 3}
+  m_PrefabInstance: {fileID: 1434636571}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f97c624bc12adeb438ad92227d4f5d9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
 --- !u!1 &1328263939
 GameObject:
   m_ObjectHideFlags: 0
@@ -2911,6 +2936,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -4724935807054432624, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
+      propertyPath: enemyPool
+      value: 
+      objectReference: {fileID: 42956122}
+    - target: {fileID: -4724935807054432624, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
+      propertyPath: enemySpawner
+      value: 
+      objectReference: {fileID: 1310718139}
     - target: {fileID: -4724935807054432624, guid: 5d5d0418aa9019644bfd2af8a8d51452, type: 3}
       propertyPath: bosses.Array.data[1].spawnTime
       value: 120
@@ -3268,6 +3301,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3637127767848806519, guid: 7677794a5a56bb1449b85c545f680ef4, type: 3}
+      propertyPath: enemyPool
+      value: 
+      objectReference: {fileID: 42956122}
+    - target: {fileID: 3637127767848806519, guid: 7677794a5a56bb1449b85c545f680ef4, type: 3}
       propertyPath: minSpawnInterval
       value: 0.1
       objectReference: {fileID: 0}
@@ -3282,6 +3319,10 @@ PrefabInstance:
     - target: {fileID: 3637127767848806519, guid: 7677794a5a56bb1449b85c545f680ef4, type: 3}
       propertyPath: enemies.Array.data[2].spawnInterval
       value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 3637127767848806519, guid: 7677794a5a56bb1449b85c545f680ef4, type: 3}
+      propertyPath: enemies.Array.data[3].requiresMidBossDefeat
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
