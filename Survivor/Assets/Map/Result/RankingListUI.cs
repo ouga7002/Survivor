@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -40,29 +39,17 @@ public class RankingListUI : MonoBehaviour
         // TOP10を生成
         for (int i = 0; i < displayCount; i++)
         {
-            // ランキング行を生成
             RankingRowUI row = Instantiate(rowPrefab, contentRoot);
+            int rank = i + 1;
 
-            // データが存在する場合
             if (i < entries.Count)
             {
-                RankingEntry entry = entries[i];
-
-                // 順位・名前・スコアを設定
-                row.SetData(
-                    i + 1,
-                    entry.playerName,
-                    entry.score
-                );
+                row.SetData(rank, entries[i].playerName, entries[i].score);
             }
             else
             {
-                // データがない場合
-                row.SetData(
-                    i + 1,
-                    "----------",
-                    0
-                );
+                // 記録がない順位はランクのみ表示
+                row.SetEmpty(rank);
             }
         }
 

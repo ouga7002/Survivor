@@ -15,4 +15,5 @@ MonoBehaviour:
   skillId: speed_up
   skillName: "\u901F\u5EA6UP"
   skillIcon: {fileID: 6792892237429995866, guid: 455ff9689e816664a834a6cef6f3f09b, type: 3}
-  drawWeight: 30
+  rarity: 0
+  drawWeight: 25

@@ -15,4 +15,5 @@ MonoBehaviour:
   skillId: shuriken
   skillName: "\u624B\u88CF\u5263"
   skillIcon: {fileID: -3806798141599162832, guid: 5a9eb60895be3bd45af4a91e11a1e8a1, type: 3}
-  drawWeight: 20
+  rarity: 1
+  drawWeight: 30

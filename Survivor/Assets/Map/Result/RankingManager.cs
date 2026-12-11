@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -58,7 +57,7 @@ public static class RankingManager
         // スコアの高い順に並べる
         data.entries.Sort((a, b) => b.score.CompareTo(a.score));
 
-        // TOP10を超えていたら削除
+        // 万が一10人を超えていたらトリムする
         if (data.entries.Count > MAX_RANKING_COUNT)
         {
             data.entries.RemoveRange(
@@ -75,16 +74,16 @@ public static class RankingManager
     /// </summary>
     public static void AddScore(string playerName, int score)
     {
-        // 現在のランキングを取得
-        List<RankingEntry> entries = GetRanking();
-
         // 名前が空ならPLAYERにする
         if (string.IsNullOrWhiteSpace(playerName))
         {
             playerName = "PLAYER";
         }
 
-        // 新しいランキングデータを追加
+        // 現在のランキングを取得
+        List<RankingEntry> entries = GetRanking();
+
+        // 新しいランキングデータを作成
         RankingEntry newEntry = new RankingEntry
         {
             playerName = playerName,
@@ -96,7 +95,7 @@ public static class RankingManager
         // スコアの高い順に並べ替える
         entries.Sort((a, b) => b.score.CompareTo(a.score));
 
-        // TOP10だけ残す
+        // TOP10を超える場合は、11番目以降（下位の余分なデータ）を切り捨てる
         if (entries.Count > MAX_RANKING_COUNT)
         {
             entries.RemoveRange(
@@ -127,19 +126,18 @@ public static class RankingManager
     {
         List<RankingEntry> entries = GetRanking();
 
-        // 10人未満なら登録可能
+        // 10人未満なら余裕でランクイン
         if (entries.Count < MAX_RANKING_COUNT)
         {
             return true;
         }
 
-        // 10位のスコアより高ければ登録可能
+        // すでに10人いる場合、最下位（10位＝インデックス9）のスコアより高ければランクイン
         return score > entries[entries.Count - 1].score;
     }
 
     /// <summary>
-    /// ランキングデータをすべて削除する
-    /// テスト用
+    /// ランキングデータをすべて削除する（テスト用）
     /// </summary>
     public static void ClearRanking()
     {

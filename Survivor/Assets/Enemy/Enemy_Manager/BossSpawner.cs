@@ -93,8 +93,37 @@ public class BossSpawner : MonoBehaviour
         }
     }
 
+    // ボス出現時に通常敵をすべて消す
+    void RemoveNormalEnemies()
+    {
+        GameObject[] enemies =
+            GameObject.FindGameObjectsWithTag("Enemy");
+
+        foreach (GameObject enemy in enemies)
+        {
+            PooledEnemy pooledEnemy =
+                enemy.GetComponent<PooledEnemy>();
+
+            if (pooledEnemy != null)
+            {
+                // プール管理されている敵はプールに返す
+                pooledEnemy.ReturnToPool();
+            }
+            else
+            {
+                // プール管理されていない敵は破棄
+                Destroy(enemy);
+            }
+        }
+
+        Debug.Log("ボス出現！通常敵をすべて消滅させました");
+    }
+
     void SpawnBoss(BossSpawnData data)
     {
+        // 通常敵をすべて消滅させる
+        RemoveNormalEnemies();
+
         Vector2 direction =
             Random.insideUnitCircle.normalized;
 
