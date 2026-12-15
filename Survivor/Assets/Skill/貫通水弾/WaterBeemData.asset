@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd2286843524f6843a0c4d84dd9e4208, type: 3}
   m_Name: WaterBeemData
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillId: 
-  skillName: 
-  skillIcon: {fileID: 0}
-  rarity: 0
+  skillId: waterbeem
+  skillName: "\u8CAB\u901A\u6C34\u5F3E"
+  skillIcon: {fileID: -361936306143942330, guid: 3b0aaf267166b9b4eb86b05d76a63cff, type: 3}
+  rarity: 2
   drawWeight: 1

@@ -2255,6 +2255,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1d8f4b625198e504a98152c2ea003073, type: 2}
   - {fileID: 11400000, guid: c6e2038091dd8924ebde10c5d6940034, type: 2}
   - {fileID: 11400000, guid: 2996d1956d743f34d8666ebfa4627814, type: 2}
+  - {fileID: 11400000, guid: c80e491c86f39d84aa16c03aecd08656, type: 2}
+  - {fileID: 11400000, guid: 23db12aa9838b4b41bd358ec1f057dc2, type: 2}
 --- !u!1001 &972596000
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2993,6 +2995,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1418600407}
+    - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1418600409}
+    - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1418600408}
   m_SourcePrefab: {fileID: 100100000, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
 --- !u!1 &1328263939
 GameObject:
@@ -3562,7 +3570,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DynamiteSkill
   dynamitePrefab: {fileID: 4246058459825822626, guid: bb2c7d2b9a7dadf4684408188629fa29, type: 3}
-  aimCursor: {fileID: 2595502452938164658, guid: 1cfcdb2be764e3c4ba1e47c658b28b28, type: 3}
+  aimCursor: {fileID: 1718772360}
   spawnOffset: 0.5
   throwInterval: 5
   throwSpeed: 8
@@ -3614,6 +3622,38 @@ MonoBehaviour:
   cooldown: 6
   audioSource: {fileID: 0}
   guitarSound: {fileID: 0}
+--- !u!114 &1418600408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 219960696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa2e94fbdbd717647b9286adc9926c04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaterBeemSkill
+  waterbeemPrefab: {fileID: 464602677463895012, guid: bf1da8bdcda9ac548b808e9300aea1da, type: 3}
+  damage: 20
+  attackInterval: 3
+  projectileSpeed: 15
+  projectileLifetime: 4
+  rotationOffset: 0
+  aimCursor: {fileID: 1718772360}
+--- !u!114 &1418600409
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 219960696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18113059a63cba0459ad6125e788103f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScoreUpSkill
+  scoreMultiplier: 1.1
 --- !u!1001 &1434636571
 PrefabInstance:
   m_ObjectHideFlags: 0

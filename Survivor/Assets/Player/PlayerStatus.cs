@@ -35,6 +35,16 @@ public class PlayerStatus : MonoBehaviour
     private float attackUpMultiplier = 1f;
     private float attackUpEndTime = 0f;
 
+    // 悪魔の契約用ステータス
+    private float contractAttackMultiplier = 1f;
+    private float moveSpeedMultiplier = 1f;
+    private float baseMoveSpeed;
+
+    private bool isInvincible = false;
+
+    // 攻撃速度倍率
+    public float AttackSpeedMultiplier { get; private set; } = 1f;
+
     // =====================================
     // コントローラー振動設定
     // =====================================
@@ -62,10 +72,11 @@ public class PlayerStatus : MonoBehaviour
     {
         ScoreData.TotalScore = 0;
 
-        CurrentAtk = baseAtk;
+        UpdateCurrentAtk();
         MaxHp = baseHp;
         CurrentHp = baseHp;
-        MoveSpeed = baseSpeed;
+        baseMoveSpeed = baseSpeed;
+        MoveSpeed = baseMoveSpeed;
     }
 
     void Update()
@@ -75,7 +86,7 @@ public class PlayerStatus : MonoBehaviour
             Time.time >= attackUpEndTime)
         {
             attackUpMultiplier = 1f;
-            CurrentAtk = baseAtk;
+            UpdateCurrentAtk();
 
             Debug.Log("攻撃力アップ終了");
         }
@@ -89,7 +100,8 @@ public class PlayerStatus : MonoBehaviour
     {
         if (speed <= 0) return;
 
-        MoveSpeed = speed;
+        baseMoveSpeed = speed;
+        MoveSpeed = baseMoveSpeed * moveSpeedMultiplier;
 
         Debug.Log($"移動速度を変更しました：{MoveSpeed}");
     }
@@ -100,9 +112,58 @@ public class PlayerStatus : MonoBehaviour
 
     public void ResetMoveSpeed()
     {
-        MoveSpeed = baseSpeed;
+        baseMoveSpeed = baseSpeed;
+        MoveSpeed = baseMoveSpeed * moveSpeedMultiplier;
 
         Debug.Log($"移動速度を初期値に戻しました：{MoveSpeed}");
+    }
+
+    // =====================================
+    // 悪魔の契約：無敵状態
+    // =====================================
+
+    public void SetInvincible(bool enabled)
+    {
+        isInvincible = enabled;
+
+        Debug.Log(enabled ? "無敵状態になりました" : "無敵状態が解除されました");
+    }
+
+    // =====================================
+    // 悪魔の契約：攻撃力倍率
+    // =====================================
+
+    public void SetContractAttackMultiplier(float multiplier)
+    {
+        contractAttackMultiplier = Mathf.Max(0f, multiplier);
+
+        UpdateCurrentAtk();
+
+        Debug.Log($"攻撃力倍率：{contractAttackMultiplier}");
+    }
+
+    // =====================================
+    // 悪魔の契約：移動速度倍率
+    // =====================================
+
+    public void SetMoveSpeedMultiplier(float multiplier)
+    {
+        moveSpeedMultiplier = Mathf.Max(0f, multiplier);
+
+        MoveSpeed = baseMoveSpeed * moveSpeedMultiplier;
+
+        Debug.Log($"移動速度倍率：{moveSpeedMultiplier}");
+    }
+
+    // =====================================
+    // 悪魔の契約：攻撃速度倍率
+    // =====================================
+
+    public void SetAttackSpeedMultiplier(float multiplier)
+    {
+        AttackSpeedMultiplier = Mathf.Max(0f, multiplier);
+
+        Debug.Log($"攻撃速度倍率：{AttackSpeedMultiplier}");
     }
 
     // =====================================
@@ -173,13 +234,24 @@ public class PlayerStatus : MonoBehaviour
 
         attackUpMultiplier = 1f + percent / 100f;
 
-        CurrentAtk = baseAtk * attackUpMultiplier;
+        UpdateCurrentAtk();
 
         attackUpEndTime = Time.time + duration;
 
         Debug.Log(
             $"攻撃力が{percent}%アップ！ 現在の攻撃力：{CurrentAtk}"
         );
+    }
+
+    // =====================================
+    // 攻撃力の再計算
+    // =====================================
+
+    private void UpdateCurrentAtk()
+    {
+        CurrentAtk = baseAtk
+            * attackUpMultiplier
+            * contractAttackMultiplier;
     }
 
     // =====================================
@@ -229,7 +301,7 @@ public class PlayerStatus : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
-        if (damage <= 0 || CurrentHp <= 0) return;
+        if (damage <= 0 || CurrentHp <= 0 || isInvincible) return;
 
         CurrentHp -= damage;
 

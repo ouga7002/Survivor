@@ -39,7 +39,15 @@ public class GunAttack : MonoBehaviour
         if (aimCursor == null) return;
 
         attackTimer += Time.deltaTime;
-        if (attackTimer >= attackInterval)
+
+        float currentInterval = attackInterval;
+
+        if (playerStatus != null)
+        {
+            currentInterval /= Mathf.Max(0.01f, playerStatus.AttackSpeedMultiplier);
+        }
+
+        if (attackTimer >= currentInterval)
         {
             attackTimer = 0f;
             StartCoroutine(ShootRoutine());

@@ -12,6 +12,8 @@ public class PlayerController : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private Animator animator; // 追加
 
+    private bool canMove = true;
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -53,12 +55,21 @@ public class PlayerController : MonoBehaviour
         // 歩行アニメーションの切り替え
         if (animator != null)
         {
-            animator.SetBool("IsMoving", moveInput.sqrMagnitude > 0.01f);
+            animator.SetBool(
+    "IsMoving",
+    canMove && moveInput.sqrMagnitude > 0.01f
+);
         }
     }
 
     void FixedUpdate()
     {
+        if (!canMove)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         rb.linearVelocity = moveInput * playerStatus.MoveSpeed;
 
         if (spriteRenderer != null)
@@ -72,5 +83,27 @@ public class PlayerController : MonoBehaviour
                 spriteRenderer.flipX = true;
             }
         }
+    }
+
+    // =====================================
+    // 移動可能状態の変更
+    // =====================================
+
+    public void SetMovementEnabled(bool enabled)
+    {
+        canMove = enabled;
+
+        if (!canMove)
+        {
+            moveInput = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
+
+            if (animator != null)
+            {
+                animator.SetBool("IsMoving", false);
+            }
+        }
+
+        Debug.Log(enabled ? "移動可能になりました" : "移動不可になりました");
     }
 }

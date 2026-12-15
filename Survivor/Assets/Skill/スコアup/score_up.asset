@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd2286843524f6843a0c4d84dd9e4208, type: 3}
   m_Name: score_up
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillId: 
-  skillName: 
-  skillIcon: {fileID: 0}
+  skillId: score_up
+  skillName: "\u30B9\u30B3\u30A2\u30A2\u30C3\u30D7"
+  skillIcon: {fileID: 5684637617214775443, guid: 623973926fbed7e41824a25f1b8de1ab, type: 3}
   rarity: 0
   drawWeight: 1
