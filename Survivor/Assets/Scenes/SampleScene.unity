@@ -2057,6 +2057,37 @@ RectTransform:
   m_AnchoredPosition: {x: 400.4, y: 130}
   m_SizeDelta: {x: 273.21, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &922255701
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 922255702}
+  m_Layer: 0
+  m_Name: PlayerCenterPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &922255702
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 922255701}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0.004641062, w: 0.9999892}
+  m_LocalPosition: {x: -0.04, y: -1.38, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1418600290}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -0.532}
 --- !u!1 &933645210
 GameObject:
   m_ObjectHideFlags: 0
@@ -2223,6 +2254,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e5a267765f311114c8c0d116f2adb988, type: 2}
   - {fileID: 11400000, guid: 1d8f4b625198e504a98152c2ea003073, type: 2}
   - {fileID: 11400000, guid: c6e2038091dd8924ebde10c5d6940034, type: 2}
+  - {fileID: 11400000, guid: 2996d1956d743f34d8666ebfa4627814, type: 2}
 --- !u!1001 &972596000
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2915,6 +2947,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1672311756124341919, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1988886983}
+    - targetCorrespondingSourceObject: {fileID: 1672311756124341919, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 922255702}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
       insertIndex: -1
@@ -2955,6 +2990,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1418600398}
+    - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1418600407}
   m_SourcePrefab: {fileID: 100100000, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
 --- !u!1 &1328263939
 GameObject:
@@ -3553,6 +3591,29 @@ MonoBehaviour:
   projectileLifetime: 5
   rotationOffset: 0
   aimCursor: {fileID: 1718772360}
+--- !u!114 &1418600407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 219960696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec5818ceed1d2aa48bf0b42b4efeb978, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GuitarSkill
+  guitarPrefab: {fileID: 1963012066422108391, guid: ee6d5496d2aa8b641aaeb137b475f1ab, type: 3}
+  wavePrefab: {fileID: 406958355396524941, guid: b333c813a565f0e4b90e0f4776b2c1e6, type: 3}
+  guitarHoldPoint: {fileID: 922255702}
+  guitarLocalPosition: {x: 0, y: 0, z: 0}
+  guitarLocalRotation: {x: 0, y: 0, z: 0}
+  damage: 10
+  attackInterval: 2
+  activeDuration: 10
+  cooldown: 6
+  audioSource: {fileID: 0}
+  guitarSound: {fileID: 0}
 --- !u!1001 &1434636571
 PrefabInstance:
   m_ObjectHideFlags: 0

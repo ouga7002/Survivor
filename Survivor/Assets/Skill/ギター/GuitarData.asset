@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd2286843524f6843a0c4d84dd9e4208, type: 3}
   m_Name: GuitarData
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillId: 
-  skillName: 
-  skillIcon: {fileID: 0}
-  rarity: 0
+  skillId: guitar
+  skillName: "\u30AE\u30BF\u30FC"
+  skillIcon: {fileID: -4817684587957814393, guid: 4a812f97ecd92e84daf0ff486ec91c47, type: 3}
+  rarity: 1
   drawWeight: 1
