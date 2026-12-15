@@ -28,6 +28,9 @@ public class PlayerStatus : MonoBehaviour
     public float CurrentHp { get; private set; }
     public float MoveSpeed { get; private set; }
 
+    // スコア倍率
+    private float scoreMultiplier = 1f;
+
     // 攻撃力強化
     private float attackUpMultiplier = 1f;
     private float attackUpEndTime = 0f;
@@ -187,10 +190,37 @@ public class PlayerStatus : MonoBehaviour
     {
         if (amount <= 0) return;
 
-        CurrentScore += amount;
-        ScoreData.TotalScore += amount;
+        // スコア倍率を適用
+        int finalScore = Mathf.RoundToInt(amount * scoreMultiplier);
 
-        Debug.Log($"スコアを{amount}獲得！ 現在のスコア：{CurrentScore}");
+        CurrentScore += finalScore;
+        ScoreData.TotalScore += finalScore;
+
+        Debug.Log($"スコアを{finalScore}獲得！ 現在のスコア：{CurrentScore}");
+    }
+
+    // =====================================
+    // スコア倍率の変更
+    // =====================================
+
+    public void SetScoreMultiplier(float multiplier)
+    {
+        if (multiplier < 1f) return;
+
+        scoreMultiplier = multiplier;
+
+        Debug.Log($"スコア倍率を変更しました：{scoreMultiplier}倍");
+    }
+
+    // =====================================
+    // スコア倍率を初期値に戻す
+    // =====================================
+
+    public void ResetScoreMultiplier()
+    {
+        scoreMultiplier = 1f;
+
+        Debug.Log("スコア倍率を初期値に戻しました");
     }
 
     // =====================================
