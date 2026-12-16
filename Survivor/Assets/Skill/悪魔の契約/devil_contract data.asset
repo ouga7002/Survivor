@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd2286843524f6843a0c4d84dd9e4208, type: 3}
+  m_Name: devil_contract data
+  m_EditorClassIdentifier: Assembly-CSharp::SkillData
+  skillId: devil_contract
+  skillName: "\u60AA\u9B54\u306E\u5951\u7D04"
+  skillIcon: {fileID: 7754800511162863354, guid: 1a598c17d6c599741abf073d36ac0615, type: 3}
+  rarity: 2
+  drawWeight: 1

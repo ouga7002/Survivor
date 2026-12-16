@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -166,11 +165,35 @@ public class PlayerStatus : MonoBehaviour
         Debug.Log($"攻撃速度倍率：{AttackSpeedMultiplier}");
     }
 
-    // =====================================
-    // GPを獲得
-    // =====================================
+// =====================================
+// 悪魔の契約：現在HPを割合で減少
+// =====================================
 
-    public void AddGatyaPoint(int amount)
+public void ReduceCurrentHpByMaxHpPercent(float percent)
+{
+    if (percent <= 0 || CurrentHp <= 0) return;
+
+    // 最大HPを基準に減少量を計算
+    float damage = MaxHp * percent / 100f;
+
+        // 初期最大HPの60%を下回る場合は減少させない
+        if (CurrentHp > baseHp * 0.6f)
+        {
+            // 現在HPから減少
+            TakeDamage(damage);
+
+            Debug.Log($"魂の代償：HPを{damage}消費！ 現在HP：{CurrentHp}/{MaxHp}");
+        }
+        else Debug.Log($"HPを減少できませんでした。");
+
+
+}
+
+// =====================================
+// GPを獲得
+// =====================================
+
+public void AddGatyaPoint(int amount)
     {
         if (amount <= 0) return;
 

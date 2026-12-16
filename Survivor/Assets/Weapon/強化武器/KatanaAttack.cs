@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using System.Collections;
 
@@ -24,8 +23,13 @@ public class KatanaAttack : MonoBehaviour
     private SpriteRenderer katanaSpriteRenderer;
     private Collider2D katanaCollider;
 
+    private PlayerStatus playerStatus;
+
     void Start()
     {
+        // PlayerStatusを取得
+        playerStatus = GetComponent<PlayerStatus>();
+
         if (aimCursor == null)
         {
             GameObject cObj = GameObject.Find("AimCursor");
@@ -60,7 +64,17 @@ public class KatanaAttack : MonoBehaviour
         {
             attackTimer += Time.deltaTime;
 
-            if (attackTimer >= attackInterval)
+            float currentInterval = attackInterval;
+
+            if (playerStatus != null)
+            {
+                currentInterval /= Mathf.Max(
+                    0.01f,
+                    playerStatus.AttackSpeedMultiplier
+                );
+            }
+
+            if (attackTimer >= currentInterval)
             {
                 attackTimer = 0f;
                 StartCoroutine(SwingRoutine());

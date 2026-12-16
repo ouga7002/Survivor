@@ -1,4 +1,3 @@
-
 public interface ISkillUnlockable
 {
     // スキルを識別するID
