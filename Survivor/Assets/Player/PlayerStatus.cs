@@ -41,6 +41,9 @@ public class PlayerStatus : MonoBehaviour
 
     private bool isInvincible = false;
 
+    // 生冥叛転：HP増減の反転
+    private bool isLifeDeathInverted = false;
+
     // 攻撃速度倍率
     public float AttackSpeedMultiplier { get; private set; } = 1f;
 
@@ -185,15 +188,26 @@ public void ReduceCurrentHpByMaxHpPercent(float percent)
             Debug.Log($"魂の代償：HPを{damage}消費！ 現在HP：{CurrentHp}/{MaxHp}");
         }
         else Debug.Log($"HPを減少できませんでした。");
-
-
 }
 
-// =====================================
-// GPを獲得
-// =====================================
+    // =====================================
+    // 生冥叛転：効果の切り替え
+    // =====================================
 
-public void AddGatyaPoint(int amount)
+    public void SetLifeDeathInversion(bool enabled)
+    {
+        isLifeDeathInverted = enabled;
+
+        Debug.Log(enabled
+            ? "生冥叛転が発動しました"
+            : "生冥叛転が解除されました");
+    }
+
+    // =====================================
+    // GPを獲得
+    // =====================================
+
+    public void AddGatyaPoint(int amount)
     {
         if (amount <= 0) return;
 
@@ -232,6 +246,24 @@ public void AddGatyaPoint(int amount)
     // =====================================
 
     public void Heal(float amount)
+    {
+        if (amount <= 0 || CurrentHp <= 0) return;
+
+        if (isLifeDeathInverted)
+        {
+            ApplyDamage(amount);
+            Debug.Log("生冥叛転：回復がダメージに反転！");
+        }
+        else
+        {
+            ApplyHealing(amount);
+        }
+    }
+    // =====================================
+    // 実際にHPを回復
+    // =====================================
+
+    private void ApplyHealing(float amount)
     {
         if (amount <= 0 || CurrentHp <= 0) return;
 
@@ -324,6 +356,24 @@ public void AddGatyaPoint(int amount)
 
     public void TakeDamage(float damage)
     {
+        if (damage <= 0 || CurrentHp <= 0) return;
+
+        if (isLifeDeathInverted)
+        {
+            ApplyHealing(damage);
+            Debug.Log("生冥叛転：ダメージが回復に反転！");
+        }
+        else
+        {
+            ApplyDamage(damage);
+        }
+    }
+    // =====================================
+    // 実際にダメージを受ける
+    // =====================================
+
+    private void ApplyDamage(float damage)
+    {
         if (damage <= 0 || CurrentHp <= 0 || isInvincible) return;
 
         CurrentHp -= damage;
@@ -335,7 +385,6 @@ public void AddGatyaPoint(int amount)
 
         Debug.Log("プレイヤーHP：" + CurrentHp);
 
-        // ダメージを受けたらコントローラーを振動
         StartControllerVibration();
 
         if (CurrentHp <= 0)
