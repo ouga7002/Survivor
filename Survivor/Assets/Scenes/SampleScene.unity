@@ -2259,6 +2259,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c80e491c86f39d84aa16c03aecd08656, type: 2}
   - {fileID: 11400000, guid: 23db12aa9838b4b41bd358ec1f057dc2, type: 2}
   - {fileID: 11400000, guid: 59a01c9cd0b976a4eb0f590734da26db, type: 2}
+  - {fileID: 11400000, guid: 3c309072a5af6e24ab0c6e327d4b2f19, type: 2}
+  - {fileID: 11400000, guid: 25387503348b0cc44bfaef32cbc7521d, type: 2}
 --- !u!1001 &972596000
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3143,6 +3145,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1418600418}
+    - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1418600428}
+    - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1418600427}
   m_SourcePrefab: {fileID: 100100000, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
 --- !u!1 &1328263939
 GameObject:
@@ -3817,6 +3825,36 @@ MonoBehaviour:
   hpReductionPercent: 10
   effectText: {fileID: 1181963309}
   textDuration: 5
+--- !u!114 &1418600427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 219960696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11186956fe74be644bef73033c9affbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoomerangSkill
+  boomerangPrefab: {fileID: 4359937605619726136, guid: 151dc6fc75e3a8c4db6c420cda85aa65, type: 3}
+  damage: 10
+  attackInterval: 2
+  outboundDuration: 0.5
+  returnDuration: 0.5
+  arcHeight: 1.5
+--- !u!114 &1418600428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 219960696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50fec3fe13250ad4fa9007578bbf6ec3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LifeDeathInversionSkill
 --- !u!1001 &1434636571
 PrefabInstance:
   m_ObjectHideFlags: 0
