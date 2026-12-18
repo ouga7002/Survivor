@@ -41,6 +41,15 @@ public class PlayerStatus : MonoBehaviour
 
     private bool isInvincible = false;
 
+    // 不死鳥の祝福
+    private bool phoenixBlessingAvailable = false;
+    private bool phoenixBlessingUsed = false;
+    [Header("不死鳥の祝福")]
+    [SerializeField] private GameObject phoenixEffectPrefab;
+    [SerializeField] private Vector3 phoenixEffectOffset = Vector3.zero;
+
+    private GameObject phoenixEffectInstance;
+
     // 生冥叛転：HP増減の反転
     private bool isLifeDeathInverted = false;
 
@@ -204,6 +213,22 @@ public void ReduceCurrentHpByMaxHpPercent(float percent)
     }
 
     // =====================================
+    // 不死鳥の祝福：スキル取得
+    // =====================================
+
+    public void UnlockPhoenixBlessing()
+    {
+        if (phoenixBlessingAvailable || phoenixBlessingUsed)
+        {
+            return;
+        }
+
+        phoenixBlessingAvailable = true;
+
+        Debug.Log("不死鳥の祝福を取得しました！");
+    }
+
+    // =====================================
     // GPを獲得
     // =====================================
 
@@ -356,7 +381,7 @@ public void ReduceCurrentHpByMaxHpPercent(float percent)
 
     public void TakeDamage(float damage)
     {
-        if (damage <= 0 || CurrentHp <= 0) return;
+        if (damage <= 0 || CurrentHp <= 0 || isInvincible) return;
 
         if (isLifeDeathInverted)
         {
@@ -486,8 +511,55 @@ public void ReduceCurrentHpByMaxHpPercent(float percent)
 
     void Die()
     {
+        // 不死鳥の祝福が未使用なら復活
+        if (phoenixBlessingAvailable && !phoenixBlessingUsed)
+        {
+            phoenixBlessingAvailable = false;
+            phoenixBlessingUsed = true;
+
+            // HPを直接全快にする
+            CurrentHp = MaxHp;
+
+            // 5秒間無敵
+            SetInvincible(true);
+
+            // エフェクトを生成
+            if (phoenixEffectPrefab != null)
+            {
+                phoenixEffectInstance = Instantiate(
+                    phoenixEffectPrefab,
+                    transform.position + phoenixEffectOffset,
+                    Quaternion.identity,
+                    transform
+                );
+            }
+
+            StartCoroutine(PhoenixInvincibilityRoutine());
+
+            Debug.Log("不死鳥の祝福発動！復活しました！");
+
+            return;
+        }
+
         Debug.Log("プレイヤーが死亡しました");
 
         SceneManager.LoadScene("ResultScene");
+    }
+
+    // 不死鳥の祝福：無敵時間
+    IEnumerator PhoenixInvincibilityRoutine()
+    {
+        yield return new WaitForSeconds(5f);
+
+        SetInvincible(false);
+
+        // エフェクトを削除
+        if (phoenixEffectInstance != null)
+        {
+            Destroy(phoenixEffectInstance);
+            phoenixEffectInstance = null;
+        }
+
+        Debug.Log("不死鳥の祝福：無敵時間終了");
     }
 }
