@@ -1,10 +1,11 @@
-﻿using UnityEngine;
+﻿
+using UnityEngine;
 
 public class Enemy1Controller : MonoBehaviour
 {
     public float moveSpeed = 2;
 
-    private Transform player;
+    private Transform target;
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
 
@@ -12,20 +13,13 @@ public class Enemy1Controller : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
-
-        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
-
-        if (playerObject != null)
-        {
-            player = playerObject.transform;
-        }
     }
 
     void FixedUpdate()
     {
-        //ノックバック
+        // ノックバック
         KnockbackReceiver knockback =
-    GetComponent<KnockbackReceiver>();
+            GetComponent<KnockbackReceiver>();
 
         if (knockback != null && knockback.IsKnockedBack())
         {
@@ -33,13 +27,18 @@ public class Enemy1Controller : MonoBehaviour
         }
         //
 
-        if (player == null)
+        // 追跡対象を更新
+        FindClosestTarget();
+
+        if (target == null)
         {
             rb.linearVelocity = Vector2.zero;
             return;
         }
 
-        Vector2 direction = ((Vector2)player.position - rb.position).normalized;
+        Vector2 direction =
+            ((Vector2)target.position - rb.position).normalized;
+
         rb.linearVelocity = direction * moveSpeed;
 
         // 左右の移動方向に合わせてスプライトを反転
@@ -52,6 +51,44 @@ public class Enemy1Controller : MonoBehaviour
             else if (direction.x < -0.01f)
             {
                 spriteRenderer.flipX = false;
+            }
+        }
+    }
+
+    // 最も近いプレイヤー・ペットを検索
+    void FindClosestTarget()
+    {
+        GameObject player =
+            GameObject.FindGameObjectWithTag("Player");
+
+        GameObject Pet =
+            GameObject.FindGameObjectWithTag("Pet");
+
+        target = null;
+
+        float closestDistance = Mathf.Infinity;
+
+        if (player != null)
+        {
+            float distance =
+                Vector2.Distance(transform.position, player.transform.position);
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                target = player.transform;
+            }
+        }
+
+        if (Pet != null)
+        {
+            float distance =
+                Vector2.Distance(transform.position, Pet.transform.position);
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                target = Pet.transform;
             }
         }
     }

@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class EnemyContactAttack : MonoBehaviour
@@ -15,7 +14,8 @@ public class EnemyContactAttack : MonoBehaviour
 
     void OnCollisionStay2D(Collision2D collision)
     {
-        if (!collision.gameObject.CompareTag("Player"))
+        if (!collision.gameObject.CompareTag("Player") &&
+            !collision.gameObject.CompareTag("Pet"))
         {
             return;
         }
@@ -31,17 +31,36 @@ public class EnemyContactAttack : MonoBehaviour
             return;
         }
 
-        PlayerStatus playerStatus =
-            collision.gameObject.GetComponent<PlayerStatus>();
-
-        if (playerStatus == null)
+        // プレイヤーに接触した場合
+        if (collision.gameObject.CompareTag("Player"))
         {
-            Debug.LogError("PlayerStatus が見つかりません");
-            return;
+            PlayerStatus playerStatus =
+                collision.gameObject.GetComponent<PlayerStatus>();
+
+            if (playerStatus == null)
+            {
+                Debug.LogError("PlayerStatus が見つかりません");
+                return;
+            }
+
+            playerStatus.TakeDamage(enemyStatus.Attack);
         }
 
-        playerStatus.TakeDamage(enemyStatus.Attack);
+        // Petに接触した場合
+        else if (collision.gameObject.CompareTag("Pet"))
+        {
+            CrabController crab =
+                collision.gameObject.GetComponent<CrabController>();
+
+            if (crab == null)
+            {
+                return;
+            }
+
+            crab.TakeDamage(enemyStatus.Attack);
+        }
 
         nextAttackTime = Time.time + attackInterval;
     }
 }
+

@@ -1,12 +1,12 @@
+
 using UnityEngine;
 
 public class Enemy2Controller : MonoBehaviour
 {
     public float moveSpeed;
-
     public int Spd;
 
-    private Transform player;
+    private Transform target;
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
 
@@ -15,15 +15,7 @@ public class Enemy2Controller : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
 
-        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
-
-        if (playerObject != null)
-        {
-            player = playerObject.transform;
-        }
-
         int Spd = Random.Range(1, 4);
-
         moveSpeed = Spd;
     }
 
@@ -31,7 +23,7 @@ public class Enemy2Controller : MonoBehaviour
     {
         //ノックバック
         KnockbackReceiver knockback =
-    GetComponent<KnockbackReceiver>();
+            GetComponent<KnockbackReceiver>();
 
         if (knockback != null && knockback.IsKnockedBack())
         {
@@ -39,13 +31,40 @@ public class Enemy2Controller : MonoBehaviour
         }
         //
 
-        if (player == null)
+        // PlayerとPetのうち、近い方をターゲットにする
+        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
+        GameObject petObject = GameObject.FindGameObjectWithTag("Pet");
+
+        target = null;
+
+        if (playerObject != null && petObject != null)
+        {
+            float playerDistance =
+                Vector2.Distance(rb.position, playerObject.transform.position);
+
+            float petDistance =
+                Vector2.Distance(rb.position, petObject.transform.position);
+
+            target = playerDistance <= petDistance
+                ? playerObject.transform
+                : petObject.transform;
+        }
+        else if (playerObject != null)
+        {
+            target = playerObject.transform;
+        }
+        else if (petObject != null)
+        {
+            target = petObject.transform;
+        }
+
+        if (target == null)
         {
             rb.linearVelocity = Vector2.zero;
             return;
         }
 
-        Vector2 direction = ((Vector2)player.position - rb.position).normalized;
+        Vector2 direction = ((Vector2)target.position - rb.position).normalized;
         rb.linearVelocity = direction * moveSpeed;
 
         // 左右の移動方向に合わせてスプライトを反転
