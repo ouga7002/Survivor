@@ -1,13 +1,21 @@
 
 using UnityEngine;
 
-public class InitialWeaponUpgrade : MonoBehaviour, ISkillUnlockable
+public class InitialWeaponUpgrade : MonoBehaviour, ISkillUnlockable, ILevelableSkill
 {
     public string SkillId => "initial_weapon_upgrade";
 
+    [Header("スキルレベル設定")]
+    [SerializeField] private int maxLevel = 2;
+
+    private int currentLevel = 0;
+
+    public int CurrentLevel => currentLevel;
+    public int MaxLevel => maxLevel;
+
     private WeaponInitializer weaponInitializer;
 
-    void Awake()
+    private void Awake()
     {
         FindWeaponInitializer();
     }
@@ -35,15 +43,18 @@ public class InitialWeaponUpgrade : MonoBehaviour, ISkillUnlockable
         }
     }
 
+    // スキルの解放・リセット
     public void SetSkillUnlocked(bool unlocked)
     {
-        // 必要になったタイミングでも取得を試みる
         FindWeaponInitializer();
 
         if (weaponInitializer == null)
         {
-            // ロック状態への変更なら何もしない
-            if (!unlocked) return;
+            if (!unlocked)
+            {
+                currentLevel = 0;
+                return;
+            }
 
             Debug.LogError(
                 "WeaponInitializerが見つかりません！"
@@ -55,15 +66,50 @@ public class InitialWeaponUpgrade : MonoBehaviour, ISkillUnlockable
 
         if (unlocked)
         {
-            weaponInitializer.ApplyUpgrade();
+            // 初回取得はLv.1
+            currentLevel = 1;
 
-            Debug.Log("初期武器が強化されました！");
+            weaponInitializer.SetUpgradeLevel(currentLevel);
+
+            Debug.Log("初期武器強化スキルを取得！ Lv.1");
         }
         else
         {
+            // スキルリセット
+            currentLevel = 0;
+
             weaponInitializer.ResetUpgrade();
 
-            Debug.Log("初期武器の強化をリセットしました。");
+            Debug.Log("初期武器強化スキルをリセットしました。");
         }
+    }
+
+    // スキルレベルアップ
+    public bool LevelUp()
+    {
+        if (currentLevel >= maxLevel)
+        {
+            Debug.Log("初期武器強化スキルは最大レベルです。");
+            return false;
+        }
+
+        FindWeaponInitializer();
+
+        if (weaponInitializer == null)
+        {
+            Debug.LogError("WeaponInitializerが見つかりません！");
+            return false;
+        }
+
+        currentLevel++;
+
+        weaponInitializer.SetUpgradeLevel(currentLevel);
+
+        Debug.Log(
+            "初期武器強化スキルがLv."
+            + currentLevel + "になりました！"
+        );
+
+        return true;
     }
 }

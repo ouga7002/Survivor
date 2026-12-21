@@ -2232,8 +2232,8 @@ MonoBehaviour:
   gpText: {fileID: 0}
   gachaCost: 100
   normalRate: 60
-  rareRate: 73.4
-  superRareRate: 10.1
+  rareRate: 30
+  superRareRate: 9
   ultraRareRate: 1
   magicCircleObject: {fileID: 0}
   magicCircleAnimator: {fileID: 0}
@@ -3649,6 +3649,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9469e9d9bd0388a438fff912dcefe843, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InitialWeaponUpgrade
+  maxLevel: 2
 --- !u!114 &1418600353
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3667,6 +3668,7 @@ MonoBehaviour:
   swingDuration: 0.3
   distanceAheadOfCursor: 1
   swingAngleRange: 120
+  maxLevel: 2
 --- !u!114 &1418600362
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3687,7 +3689,9 @@ MonoBehaviour:
   aimDistance: 1.2
   showDuration: 0.2
   bulletCount: 3
+  level2BulletCount: 5
   spreadAngle: 30
+  level2CanPierce: 1
 --- !u!114 &1418600371
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3725,7 +3729,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ee46e87856d581478f132a42189d700, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpeedUpSkill
+  maxLevel: 3
   upgradedSpeed: 8
+  speedIncreasePerLevel: 1
 --- !u!114 &1418600389
 MonoBehaviour:
   m_ObjectHideFlags: 0

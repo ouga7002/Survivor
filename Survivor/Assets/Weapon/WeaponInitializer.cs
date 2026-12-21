@@ -14,9 +14,11 @@ public class WeaponInitializer : MonoBehaviour
     private KatanaAttack katanaAttack;
     private ShotgunAttack shotgunAttack;
 
-    private bool isUpgraded = false;
+    private int upgradeLevel = 0;
 
-    void Awake()
+    public int UpgradeLevel => upgradeLevel;
+
+    private void Awake()
     {
         knifeAttack = GetComponent<KnifeAttack>();
         gunAttack = GetComponent<GunAttack>();
@@ -24,25 +26,24 @@ public class WeaponInitializer : MonoBehaviour
         shotgunAttack = GetComponent<ShotgunAttack>();
     }
 
-    void Start()
+    private void Start()
     {
         ApplyWeapon();
     }
 
+    // 武器の状態を適用
     public void ApplyWeapon()
     {
         bool useGun = WeaponSelectManager.SelectedWeapon == "Gun";
 
-        if (isUpgraded)
+        if (upgradeLevel >= 1)
         {
             if (useGun)
             {
-                // 銃から散弾銃へ
                 SetWeapon(false, false, false, true);
             }
             else
             {
-                // ナイフから刀へ
                 SetWeapon(false, false, true, false);
             }
         }
@@ -50,37 +51,69 @@ public class WeaponInitializer : MonoBehaviour
         {
             if (useGun)
             {
-                // 初期銃
                 SetWeapon(false, true, false, false);
             }
             else
             {
-                // 初期ナイフ
                 SetWeapon(true, false, false, false);
             }
         }
     }
 
+    // 初回強化
     public void ApplyUpgrade()
     {
-        isUpgraded = true;
-        ApplyWeapon();
-
-        Debug.Log("武器強化を適用しました");
+        SetUpgradeLevel(1);
     }
 
+    // 強化レベル設定
+    public void SetUpgradeLevel(int level)
+    {
+        upgradeLevel = Mathf.Clamp(level, 0, 2);
+
+        ApplyWeapon();
+
+        Debug.Log(
+            "武器強化レベルをLv."
+            + upgradeLevel + "に設定しました。"
+        );
+    }
+
+    // 強化リセット
     public void ResetUpgrade()
     {
-        isUpgraded = false;
+        upgradeLevel = 0;
+
         ApplyWeapon();
+
+        Debug.Log("武器強化をリセットしました。");
     }
 
+    // 武器切り替え
     private void SetWeapon(
         bool knife,
         bool gun,
         bool katana,
         bool shotgun)
     {
+        // ここが今回の重要な修正箇所
+        // 武器を有効にする前に強化レベルを渡す
+
+        if (katanaAttack != null)
+        {
+            katanaAttack.SetUpgradeLevel(
+                Mathf.Max(1, upgradeLevel)
+            );
+        }
+
+        if (shotgunAttack != null)
+        {
+            shotgunAttack.SetUpgradeLevel(
+                Mathf.Max(1, upgradeLevel)
+            );
+        }
+
+        // オブジェクト切り替え
         if (knifeObject != null)
             knifeObject.SetActive(knife);
 
@@ -93,6 +126,7 @@ public class WeaponInitializer : MonoBehaviour
         if (shotgunObject != null)
             shotgunObject.SetActive(shotgun);
 
+        // スクリプト切り替え
         if (knifeAttack != null)
             knifeAttack.enabled = knife;
 
@@ -106,7 +140,9 @@ public class WeaponInitializer : MonoBehaviour
             shotgunAttack.enabled = shotgun;
 
         Debug.Log(
-            $"武器切り替え：Knife={knife}, Gun={gun}, Katana={katana}, Shotgun={shotgun}"
+            $"武器切り替え：Knife={knife}, Gun={gun}, " +
+            $"Katana={katana}, Shotgun={shotgun}, " +
+            $"Level={upgradeLevel}"
         );
     }
 }

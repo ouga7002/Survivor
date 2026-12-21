@@ -17,34 +17,76 @@ public class ShotgunAttack : MonoBehaviour
 
     [Header("散弾設定")]
     [SerializeField] private int bulletCount = 3;
+    [SerializeField] private int level2BulletCount = 5;
     [SerializeField] private float spreadAngle = 30f;
 
+    [Header("強化レベル")]
+    [SerializeField] private bool level2CanPierce = true;
+
+    private int level1BulletCount;
+    private bool bulletCountInitialized = false;
+
+    private int upgradeLevel = 1;
+
     private float attackTimer = 0f;
+
     private PlayerStatus playerStatus;
 
-    void Start()
+    private void Awake()
+    {
+        InitializeBulletCount();
+    }
+
+    private void Start()
     {
         playerStatus = GetComponent<PlayerStatus>();
 
-        // AimCursorを取得
         if (aimCursor == null)
         {
             GameObject cObj = GameObject.Find("AimCursor");
 
             if (cObj != null)
-            {
                 aimCursor = cObj.transform;
-            }
         }
 
-        // 最初はショットガンを非表示
         if (shotgunVisualObject != null)
         {
             shotgunVisualObject.SetActive(false);
         }
     }
 
-    void Update()
+    // 初期の弾数を保存
+    private void InitializeBulletCount()
+    {
+        if (bulletCountInitialized) return;
+
+        level1BulletCount = bulletCount;
+        bulletCountInitialized = true;
+    }
+
+    // 強化レベル設定
+    public void SetUpgradeLevel(int level)
+    {
+        InitializeBulletCount();
+
+        upgradeLevel = Mathf.Clamp(level, 1, 2);
+
+        if (upgradeLevel >= 2)
+        {
+            bulletCount = level2BulletCount;
+        }
+        else
+        {
+            bulletCount = level1BulletCount;
+        }
+
+        Debug.Log(
+            "散弾銃の強化レベル：Lv." + upgradeLevel +
+            " / 発射数：" + bulletCount
+        );
+    }
+
+    private void Update()
     {
         if (aimCursor == null) return;
 
@@ -54,7 +96,10 @@ public class ShotgunAttack : MonoBehaviour
 
         if (playerStatus != null)
         {
-            currentInterval /= Mathf.Max(0.01f, playerStatus.AttackSpeedMultiplier);
+            currentInterval /= Mathf.Max(
+                0.01f,
+                playerStatus.AttackSpeedMultiplier
+            );
         }
 
         if (attackTimer >= currentInterval)
@@ -64,19 +109,16 @@ public class ShotgunAttack : MonoBehaviour
         }
     }
 
-    IEnumerator ShootRoutine()
+    private IEnumerator ShootRoutine()
     {
         if (aimCursor == null) yield break;
 
-        // カーソル方向を取得
         Vector3 direction =
             (aimCursor.position - transform.position).normalized;
 
-        // カーソル方向の角度を計算
         float angle =
             Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
-        // ショットガンを表示して向きを合わせる
         if (shotgunVisualObject != null)
         {
             shotgunVisualObject.transform.position =
@@ -88,10 +130,8 @@ public class ShotgunAttack : MonoBehaviour
             shotgunVisualObject.SetActive(true);
         }
 
-        // 銃を表示してから少し待つ（通常銃と同じ）
         yield return new WaitForSeconds(0.05f);
 
-        // プレイヤーの攻撃力を加算
         float totalAtk = baseWeaponAtk;
 
         if (playerStatus != null)
@@ -99,7 +139,6 @@ public class ShotgunAttack : MonoBehaviour
             totalAtk += playerStatus.CurrentAtk;
         }
 
-        // 3発同時発射
         if (bulletPrefab != null)
         {
             for (int i = 0; i < bulletCount; i++)
@@ -145,15 +184,17 @@ public class ShotgunAttack : MonoBehaviour
 
                 if (bulletScript != null)
                 {
+                    bool pierce = upgradeLevel >= 2 && level2CanPierce;
+
                     bulletScript.Initialize(
                         bulletDirection,
-                        totalAtk
+                        totalAtk,
+                        pierce
                     );
                 }
             }
         }
 
-        // 銃の表示時間（通常銃と同じ）
         yield return new WaitForSeconds(showDuration);
 
         if (shotgunVisualObject != null)
