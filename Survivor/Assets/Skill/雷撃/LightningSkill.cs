@@ -1,118 +1,206 @@
 
 using UnityEngine;
+using System.Collections;
 using System.Collections.Generic;
 
-public class LightningSkill : MonoBehaviour, ISkillUnlockable
+public class LightningSkill : MonoBehaviour, ISkillUnlockable, ILevelableSkill
 {
+    // ==============================
+    // 共通スキル管理
+    // ==============================
+
+    public string SkillId => "lightning";
+
+    [Header("スキルレベル設定")]
+    [SerializeField] private int maxLevel = 3;
+
+    private int currentLevel = 0;
+
+    public int CurrentLevel => currentLevel;
+    public int MaxLevel => maxLevel;
+
+    // ==============================
+    // 雷撃設定
+    // ==============================
+
     [Header("雷撃設定")]
+
     [SerializeField] private GameObject lightningPrefab;
+
     [SerializeField] private float baseLightningAtk = 20f;
+
     [SerializeField] private float attackInterval = 4.0f;
+
     [SerializeField] private float displayDuration = 0.5f;
+
     [SerializeField] private float attackRadius = 2.5f;
+
+    // ==============================
+    // 連続発射設定
+    // ==============================
+
+    [Header("連続発射設定")]
+
+    [Tooltip("追加の雷撃を発射する間隔")]
+    [SerializeField] private float additionalShotInterval = 0.5f;
+
+    // ==============================
+    // 内部変数
+    // ==============================
 
     public bool isUnlocked = false;
 
     private float timer = 0f;
+
     private PlayerStatus playerStatus;
 
-    // =====================================
-    // 共通スキル管理
-    // =====================================
+    private Coroutine lightningCoroutine;
 
-    public string SkillId => "lightning";
-
-    public void SetSkillUnlocked(bool unlocked)
-    {
-        isUnlocked = unlocked;
-    }
-
-    // =====================================
+    // ==============================
     // 初期設定
-    // =====================================
+    // ==============================
 
     void Start()
     {
         playerStatus = GetComponent<PlayerStatus>();
+
         timer = 0f;
+
+        maxLevel = Mathf.Max(1, maxLevel);
     }
 
-    // =====================================
+    // ==============================
     // 更新処理
-    // =====================================
+    // ==============================
 
     void Update()
     {
         if (!isUnlocked) return;
+
+        if (lightningPrefab == null) return;
+
+        // 連続発射中は次の攻撃を開始しない
+        if (lightningCoroutine != null) return;
 
         timer += Time.deltaTime;
 
         if (timer >= attackInterval)
         {
             timer = 0f;
-            StrikeLightning();
+
+            lightningCoroutine =
+                StartCoroutine(StrikeLightningSequence());
         }
     }
 
-    // =====================================
-    // 雷撃攻撃
-    // =====================================
+    // ==============================
+    // 雷撃連続発射
+    // ==============================
 
-    void StrikeLightning()
+    IEnumerator StrikeLightningSequence()
     {
-        if (lightningPrefab == null) return;
+        // レベルに応じた発射数
+        int shotCount = currentLevel;
 
-        List<GameObject> targets = new List<GameObject>();
+        shotCount = Mathf.Clamp(
+            shotCount,
+            1,
+            maxLevel
+        );
 
-        // 通常の敵
-        GameObject[] enemies =
-            GameObject.FindGameObjectsWithTag("Enemy");
+        // 今回の攻撃で使用済みの敵
+        HashSet<EnemyHealth> attackedEnemies =
+            new HashSet<EnemyHealth>();
 
-        if (enemies != null)
+        for (int i = 0; i < shotCount; i++)
         {
-            targets.AddRange(enemies);
-        }
+            if (!isUnlocked) break;
 
-        // ボス
-        GameObject[] bosses =
-            GameObject.FindGameObjectsWithTag("Boss");
+            // 使用済みの敵を除外して別の敵を検知
+            EnemyHealth target =
+                FindRandomEnemy(attackedEnemies);
 
-        if (bosses != null)
-        {
-            targets.AddRange(bosses);
-        }
-
-        // 名前による検索
-        foreach (GameObject obj in
-            GameObject.FindObjectsByType<GameObject>(
-                FindObjectsSortMode.None))
-        {
-            string objName = obj.name.ToLower();
-
-            if ((objName.Contains("enemy") ||
-                 objName.Contains("boss") ||
-                 objName.Contains("中ボス")) &&
-                !targets.Contains(obj))
+            // 攻撃対象がいない場合は終了
+            if (target == null)
             {
-                if (obj != gameObject &&
-                    !obj.name.Contains("Player"))
-                {
-                    targets.Add(obj);
-                }
+                break;
+            }
+
+            // 今回の敵を使用済みにする
+            attackedEnemies.Add(target);
+
+            // 雷撃攻撃
+            StrikeLightning(target);
+
+            // 最後の1発でなければ0.5秒待機
+            if (i < shotCount - 1)
+            {
+                yield return new WaitForSeconds(
+                    additionalShotInterval
+                );
             }
         }
 
-        if (targets.Count == 0) return;
+        lightningCoroutine = null;
+    }
 
-        // ランダムにターゲットを選択
-        GameObject targetEnemy =
-            targets[Random.Range(0, targets.Count)];
+    // ==============================
+    // ランダムに敵を検知
+    // ==============================
+
+    EnemyHealth FindRandomEnemy(
+        HashSet<EnemyHealth> excludedEnemies)
+    {
+        // シーン内の敵を取得
+        EnemyHealth[] enemies =
+            FindObjectsByType<EnemyHealth>(
+                FindObjectsSortMode.None
+            );
+
+        List<EnemyHealth> availableTargets =
+            new List<EnemyHealth>();
+
+        foreach (EnemyHealth enemy in enemies)
+        {
+            if (enemy == null) continue;
+
+            if (!enemy.gameObject.activeInHierarchy)
+                continue;
+
+            // すでに攻撃した敵は除外
+            if (excludedEnemies.Contains(enemy))
+                continue;
+
+            availableTargets.Add(enemy);
+        }
+
+        // 攻撃できる敵がいない
+        if (availableTargets.Count == 0)
+        {
+            return null;
+        }
+
+        // ランダムに選択
+        int randomIndex =
+            Random.Range(0, availableTargets.Count);
+
+        return availableTargets[randomIndex];
+    }
+
+    // ==============================
+    // 雷撃攻撃
+    // ==============================
+
+    void StrikeLightning(EnemyHealth targetEnemy)
+    {
+        if (lightningPrefab == null) return;
 
         if (targetEnemy == null) return;
 
-        Vector3 spawnPos = targetEnemy.transform.position;
+        // 敵の位置に雷撃を生成
+        Vector3 spawnPos =
+            targetEnemy.transform.position;
 
-        // 雷エフェクト生成
         GameObject lightning = Instantiate(
             lightningPrefab,
             spawnPos,
@@ -134,26 +222,90 @@ public class LightningSkill : MonoBehaviour, ISkillUnlockable
                 attackRadius
             );
 
-        foreach (var hit in hitColliders)
+        // 複数Colliderによる重複ダメージを防止
+        HashSet<EnemyHealth> damagedEnemies =
+            new HashSet<EnemyHealth>();
+
+        foreach (Collider2D hit in hitColliders)
         {
-            string hitName = hit.name.ToLower();
+            if (hit == null) continue;
 
-            if (hit.CompareTag("Enemy") ||
-                hit.CompareTag("Boss") ||
-                hitName.Contains("enemy") ||
-                hitName.Contains("boss") ||
-                hitName.Contains("中ボス"))
+            // Colliderの親にEnemyHealthがある場合も取得
+            EnemyHealth enemyHealth =
+                hit.GetComponentInParent<EnemyHealth>();
+
+            if (enemyHealth == null) continue;
+
+            if (damagedEnemies.Contains(enemyHealth))
+                continue;
+
+            damagedEnemies.Add(enemyHealth);
+
+            enemyHealth.TakeDamage(totalAtk);
+        }
+
+        // 雷エフェクト削除
+        Destroy(lightning, displayDuration);
+    }
+
+    // ==============================
+    // スキル解放
+    // ==============================
+
+    public void SetSkillUnlocked(bool unlocked)
+    {
+        isUnlocked = unlocked;
+
+        if (unlocked)
+        {
+            // 初回取得時はレベル1
+            if (currentLevel == 0)
             {
-                EnemyHealth enemyHealth =
-                    hit.GetComponent<EnemyHealth>();
+                currentLevel = 1;
+            }
 
-                if (enemyHealth != null)
-                {
-                    enemyHealth.TakeDamage(totalAtk);
-                }
+            timer = 0f;
+        }
+        else
+        {
+            currentLevel = 0;
+
+            timer = 0f;
+
+            // 連続発射を停止
+            if (lightningCoroutine != null)
+            {
+                StopCoroutine(lightningCoroutine);
+
+                lightningCoroutine = null;
             }
         }
 
-        Destroy(lightning, displayDuration);
+        Debug.Log(
+            unlocked
+                ? $"雷撃スキルを獲得！ Lv.{currentLevel}"
+                : "雷撃スキルを未獲得状態にしました"
+        );
+    }
+
+    // ==============================
+    // レベルアップ
+    // ==============================
+
+    public bool LevelUp()
+    {
+        if (!isUnlocked) return false;
+
+        if (currentLevel >= maxLevel)
+            return false;
+
+        currentLevel++;
+
+        Debug.Log(
+            $"雷撃スキルがレベルアップ！ " +
+            $"現在 Lv.{currentLevel} / 雷撃数：{currentLevel}発"
+        );
+
+        return true;
     }
 }
