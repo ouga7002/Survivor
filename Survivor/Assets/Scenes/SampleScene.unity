@@ -2232,7 +2232,7 @@ MonoBehaviour:
   gpText: {fileID: 0}
   gachaCost: 100
   normalRate: 60
-  rareRate: 30
+  rareRate: 73.4
   superRareRate: 10.1
   ultraRareRate: 1
   magicCircleObject: {fileID: 0}
@@ -3617,13 +3617,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9caa455858b24544b0c35ab104a876c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hakkei
+  maxLevel: 3
   player: {fileID: 1418600290}
   aimCursor: {fileID: 1718772359}
   shockwavePrefab: {fileID: 2372679115246314249, guid: 8470473052b43e74f943b7567c8a355e, type: 3}
   spawnDistance: 1.5
   projectileSpeed: 12
   projectileLifetime: 2
-  projectileScale: 4
+  projectileScaleX: 4
+  projectileScaleY: 4
   damage: 1
   knockbackForce: 15
   knockbackDuration: 0.23
@@ -3691,6 +3693,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fbcb8abd5401a214e88d294d23773f79, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FireballSkill
+  maxLevel: 3
   fireballPrefab: {fileID: 3355392086655846287, guid: 87b2b67e178673e42999ede2e795dbae, type: 3}
   firePoint: {fileID: 0}
   damage: 15
@@ -3699,6 +3702,7 @@ MonoBehaviour:
   projectileSpeed: 8
   projectileLifetime: 5
   explosionRadius: 2
+  additionalShotInterval: 0.5
   rotationOffset: 180
   explosionPrefab: {fileID: 0}
   explosionEffectLifetime: 1
