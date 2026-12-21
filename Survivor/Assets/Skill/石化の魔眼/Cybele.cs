@@ -2,25 +2,68 @@
 using UnityEngine;
 using System.Collections;
 
-public class Cybele : MonoBehaviour, ISkillUnlockable
+public class Cybele : MonoBehaviour, ISkillUnlockable, ILevelableSkill
 {
+    public string SkillId => "cybele";
+
+    // ==============================
+    // レベル設定
+    // ==============================
+
+    [Header("スキルレベル設定")]
+
+    [SerializeField] private int maxLevel = 3;
+
+    private int currentLevel = 0;
+
+    public int CurrentLevel => currentLevel;
+    public int MaxLevel => maxLevel;
+
+    [Header("レベル別効果範囲")]
+    [SerializeField] private float level1SearchRadius = 10f;
+    [SerializeField] private float level2SearchRadius = 15f;
+    [SerializeField] private float level3SearchRadius = 20f;
+
+    [Header("レベル別石化時間")]
+    [SerializeField] private float level1PetrifyDuration = 3f;
+    [SerializeField] private float level2PetrifyDuration = 3f;
+    [SerializeField] private float level3PetrifyDuration = 5f;
+
+    // ==============================
+    // 参照設定
+    // ==============================
+
     [Header("参照設定")]
     [SerializeField] private Transform player;
     [SerializeField] private Transform aimCursor;
 
+    // ==============================
+    // スキル設定
+    // ==============================
+
     [Header("スキル設定")]
+
     [SerializeField] private float searchRadius = 10f;
+
     [SerializeField] private float petrifyDuration = 3f;
+
     [SerializeField] private float coolDownDuration = 8f;
 
+    // ==============================
+    // 魔眼エフェクト設定
+    // ==============================
+
     [Header("魔眼エフェクト設定")]
+
     [SerializeField] private Sprite[] effectFrames;
 
     [Tooltip("エフェクトのアニメーション速度")]
     [SerializeField] private float effectFramesPerSecond = 12f;
 
     [Tooltip("Playerを基準にしたエフェクトの生成位置")]
-    [SerializeField] private Vector2 effectLocalOffset = new Vector2(0f, 1.2f);
+    [SerializeField]
+    private Vector2 effectLocalOffset =
+        new Vector2(0f, 1.2f);
 
     [Tooltip("エフェクトの大きさ")]
     [SerializeField] private float effectScale = 2f;
@@ -28,15 +71,22 @@ public class Cybele : MonoBehaviour, ISkillUnlockable
     [Tooltip("エフェクトの描画順")]
     [SerializeField] private int effectSortingOrder = 10;
 
-    // スキルガチャ用
-    private bool isUnlocked = false;
+    // ==============================
+    // 内部変数
+    // ==============================
 
-    public string SkillId => "cybele";
+    private bool isUnlocked = false;
 
     private float coolDownTimer = 0f;
 
+    // ==============================
+    // 初期設定
+    // ==============================
+
     private void Start()
     {
+        maxLevel = Mathf.Max(1, maxLevel);
+
         // Playerを自動取得
         if (player == null)
         {
@@ -59,7 +109,14 @@ public class Cybele : MonoBehaviour, ISkillUnlockable
                 aimCursor = cursorObject.transform;
             }
         }
+
+        // 現在のレベルに合わせて設定
+        UpdateSkillStats();
     }
+
+    // ==============================
+    // 更新処理
+    // ==============================
 
     private void Update()
     {
@@ -87,6 +144,45 @@ public class Cybele : MonoBehaviour, ISkillUnlockable
         coolDownTimer = coolDownDuration;
     }
 
+    // ==============================
+    // レベルに応じた性能設定
+    // ==============================
+
+    private void UpdateSkillStats()
+    {
+        switch (currentLevel)
+        {
+            case 1:
+                searchRadius = level1SearchRadius;
+                petrifyDuration = level1PetrifyDuration;
+                break;
+
+            case 2:
+                searchRadius = level2SearchRadius;
+                petrifyDuration = level2PetrifyDuration;
+                break;
+
+            case 3:
+                searchRadius = level3SearchRadius;
+                petrifyDuration = level3PetrifyDuration;
+                break;
+
+            default:
+                searchRadius = level1SearchRadius;
+                petrifyDuration = level1PetrifyDuration;
+                break;
+        }
+
+        Debug.Log(
+            $"石化スキル性能更新 Lv.{currentLevel} " +
+            $"範囲:{searchRadius} 石化時間:{petrifyDuration}秒"
+        );
+    }
+
+    // ==============================
+    // 石化スキル発動
+    // ==============================
+
     private void ActivateCybele()
     {
         Vector2 playerPosition = player.position;
@@ -94,6 +190,11 @@ public class Cybele : MonoBehaviour, ISkillUnlockable
         // カーソル方向を取得
         Vector2 aimDirection =
             ((Vector2)aimCursor.position - playerPosition).normalized;
+
+        if (aimDirection.sqrMagnitude <= 0.001f)
+        {
+            return;
+        }
 
         // 魔眼エフェクトを再生
         PlayEffect();
@@ -138,7 +239,10 @@ public class Cybele : MonoBehaviour, ISkillUnlockable
         }
     }
 
+    // ==============================
     // 魔眼エフェクトを生成
+    // ==============================
+
     private void PlayEffect()
     {
         if (effectFrames == null || effectFrames.Length == 0)
@@ -182,7 +286,10 @@ public class Cybele : MonoBehaviour, ISkillUnlockable
         );
     }
 
-    // スプライトシートのアニメーション再生
+    // ==============================
+    // スプライトシートのアニメーション
+    // ==============================
+
     private IEnumerator PlayEffectAnimation(
         GameObject effectObject,
         SpriteRenderer sr)
@@ -209,16 +316,71 @@ public class Cybele : MonoBehaviour, ISkillUnlockable
         }
     }
 
-    // スキルガチャから呼び出される
+    // ==============================
+    // スキル解放
+    // ==============================
+
     public void SetSkillUnlocked(bool unlocked)
     {
         isUnlocked = unlocked;
 
         if (unlocked)
         {
+            // 初回取得時はレベル1
+            if (currentLevel == 0)
+            {
+                currentLevel = 1;
+            }
+
             coolDownTimer = 0f;
+
+            UpdateSkillStats();
         }
+        else
+        {
+            currentLevel = 0;
+
+            UpdateSkillStats();
+        }
+
+        Debug.Log(
+            unlocked
+                ? $"石化スキルを獲得！ Lv.{currentLevel}"
+                : "石化スキルを未獲得状態にしました"
+        );
     }
+
+    // ==============================
+    // レベルアップ
+    // ==============================
+
+    public bool LevelUp()
+    {
+        if (!isUnlocked)
+        {
+            return false;
+        }
+
+        if (currentLevel >= maxLevel)
+        {
+            return false;
+        }
+
+        currentLevel++;
+
+        // レベルに応じた性能を更新
+        UpdateSkillStats();
+
+        Debug.Log(
+            $"石化スキルがレベルアップ！ Lv.{currentLevel}"
+        );
+
+        return true;
+    }
+
+    // ==============================
+    // 解放状態確認
+    // ==============================
 
     public bool IsUnlocked()
     {
