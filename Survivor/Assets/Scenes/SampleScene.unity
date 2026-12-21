@@ -2233,7 +2233,7 @@ MonoBehaviour:
   gachaCost: 100
   normalRate: 60
   rareRate: 30
-  superRareRate: 100
+  superRareRate: 10.1
   ultraRareRate: 1
   magicCircleObject: {fileID: 0}
   magicCircleAnimator: {fileID: 0}
@@ -3006,6 +3006,14 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 725562251882949114, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
+      propertyPath: effectScale.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 725562251882949114, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
+      propertyPath: effectScale.y
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 1672311756124341919, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.038269296
@@ -3729,6 +3737,7 @@ MonoBehaviour:
   explosionRadius: 3
   explosionEffectPrefab: {fileID: 8376900680851738558, guid: 27030952bc536624db3f5037cb169b43, type: 3}
   explosionEffectDuration: 0.8
+  maxLevel: 3
   isUnlocked: 0
 --- !u!114 &1418600398
 MonoBehaviour:
