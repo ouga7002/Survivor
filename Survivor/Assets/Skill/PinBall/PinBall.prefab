@@ -227,9 +227,10 @@ MonoBehaviour:
   - Enemy
   - Player
   - Boss
+  - EventEnemy
   screenMargin: 0.05
   reflectOffset: 0.05
-  projectileMoveSpeed: 20
+  projectileMoveSpeed: 30
   projectileDamage: 15
   projectileDuration: 8
   projectileDamageInterval: 0.25

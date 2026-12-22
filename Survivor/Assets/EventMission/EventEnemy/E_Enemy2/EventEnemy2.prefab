@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 3396841055812220476}
   m_Layer: 6
   m_Name: EventEnemy2
-  m_TagString: Boss
+  m_TagString: EventEnemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

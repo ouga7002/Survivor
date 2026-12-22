@@ -132,7 +132,7 @@ MonoBehaviour:
   isUnlocked: 0
   tornadoPrefab: {fileID: 2219863589579256820}
   attackInterval: 5
-  baseDamage: 10
+  baseDamage: 5
   spawnCount: 1
 --- !u!114 &2478237045965197883
 MonoBehaviour:
@@ -149,11 +149,12 @@ MonoBehaviour:
   moveSpeed: 8
   duration: 10
   changeDirInterval: 1.2
+  pullForce: 6
+  pullRadius: 2
   pullTags:
   - Enemy
+  damageInterval: 0.25
   damageTags:
   - Enemy
   - Boss
-  damageInterval: 0.25
-  pullForce: 6
-  pullRadius: 2
+  - EventEnemy
