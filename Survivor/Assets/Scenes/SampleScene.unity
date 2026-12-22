@@ -2314,10 +2314,10 @@ MonoBehaviour:
   continuePulseAmount: 0.08
   gpText: {fileID: 0}
   gachaCost: 100
-  normalRate: 100
-  rareRate: 0
-  superRareRate: 0
-  ultraRareRate: 0
+  normalRate: 45
+  rareRate: 35
+  superRareRate: 15
+  ultraRareRate: 5
   magicCircleObject: {fileID: 0}
   magicCircleAnimator: {fileID: 0}
   gachaEffectDuration: 1.5
@@ -4049,14 +4049,10 @@ MonoBehaviour:
   - 0.22
   - 0.2
   - 0.15
-  spawnIntervals:
+  cooldowns:
   - 8
   - 7
   - 6
-  - 5
-  - 5
-  - 5
-  - 5
   - 5
   projectilePrefab: {fileID: 2847322661349167070, guid: 1a8f19547e381d840b03f917f8f5ac18, type: 3}
   spawnPoint: {fileID: 0}
@@ -4107,14 +4103,13 @@ MonoBehaviour:
   spawnCount: 1
   moveSpeed: 14
   duration: 5
+  enemyTag: Enemy
   knockbackSpeed: 35
   offScreenMargin: 0.15
-  enemyTag: Enemy
   animator: {fileID: 0}
   hitCollider: {fileID: 0}
   hitStateName: Snowball_Hit
   fallbackDestroyDelay: 0.25
-  stopMoveOnHit: 1
 --- !u!1001 &1434636571
 PrefabInstance:
   m_ObjectHideFlags: 0
