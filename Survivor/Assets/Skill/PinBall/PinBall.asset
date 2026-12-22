@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd2286843524f6843a0c4d84dd9e4208, type: 3}
   m_Name: PinBall
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillId: 
-  skillName: 
-  skillIcon: {fileID: 0}
-  rarity: 0
+  skillId: pinball
+  skillName: "\u30D4\u30F3\u30DC\u30FC\u30EB"
+  skillIcon: {fileID: 4811699264399540944, guid: b5e3db0da5697974ab5e8fc78f019a57, type: 3}
+  rarity: 2
   drawWeight: 1

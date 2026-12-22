@@ -1653,6 +1653,81 @@ MonoBehaviour:
   miniBossSprite: {fileID: -2068749302328236308, guid: 5eaa88bfd8576f44d84f0958b1fe6e37, type: 3}
   finalBossSprite: {fileID: 0}
   bossTag: Boss
+--- !u!1 &760897212
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 760897213}
+  - component: {fileID: 760897214}
+  - component: {fileID: 760897215}
+  m_Layer: 5
+  m_Name: Image
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &760897213
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 760897212}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1485849977}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 68}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &760897214
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 760897212}
+  m_CullTransparentMesh: 1
+--- !u!114 &760897215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 760897212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 9149559017736770315, guid: 26b4f2e0cdfbf5e4c8842acc0961bd49, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &817179103
 GameObject:
   m_ObjectHideFlags: 0
@@ -2229,20 +2304,20 @@ MonoBehaviour:
     skillNameText: {fileID: 0}
     rarityText: {fileID: 0}
     originalScale: {x: 0, y: 0, z: 0}
-  gachaContinueUI: {fileID: 0}
-  drawAgainImage: {fileID: 0}
-  stopImage: {fileID: 0}
-  selectedImageColor: {r: 1, g: 0.85, b: 0.3, a: 1}
+  gachaContinueUI: {fileID: 1485849976}
+  drawAgainImage: {fileID: 760897215}
+  stopImage: {fileID: 2094328368}
+  selectedImageColor: {r: 1, g: 1, b: 1, a: 1}
   normalImageColor: {r: 0.45, g: 0.45, b: 0.45, a: 1}
   selectedScale: 1.2
   continuePulseSpeed: 5
   continuePulseAmount: 0.08
   gpText: {fileID: 0}
   gachaCost: 100
-  normalRate: 60
-  rareRate: 30
-  superRareRate: 9
-  ultraRareRate: 1
+  normalRate: 100
+  rareRate: 0
+  superRareRate: 0
+  ultraRareRate: 0
   magicCircleObject: {fileID: 0}
   magicCircleAnimator: {fileID: 0}
   gachaEffectDuration: 1.5
@@ -2271,6 +2346,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 25387503348b0cc44bfaef32cbc7521d, type: 2}
   - {fileID: 11400000, guid: de4dc23a033f4ad4f8eef9d2c36999a8, type: 2}
   - {fileID: 11400000, guid: dd3caf5c4f16a0f4387688604ff93c7d, type: 2}
+  - {fileID: 11400000, guid: ee4040aa24a56714d8a65f4d34bc4a69, type: 2}
+  - {fileID: 11400000, guid: 94c357a0ae9eec345bc6eaf6c634f22d, type: 2}
+  - {fileID: 11400000, guid: 1756cc285a77ae44a8488449f2d83e0c, type: 2}
 --- !u!1001 &972596000
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3179,6 +3257,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1418600437}
+    - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1418600447}
+    - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1418600448}
+    - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1418600449}
   m_SourcePrefab: {fileID: 100100000, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
 --- !u!1 &1328263939
 GameObject:
@@ -3927,6 +4014,107 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CrabSummonSkill
   crabPrefab: {fileID: 6804132155225646479, guid: ea2a8b28a6d16fb44a807b0e135677e0, type: 3}
   spawnOffset: {x: 0, y: -0.5}
+--- !u!114 &1418600447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 219960696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19a6c28787420c34fbd250478a80cdca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PinballProjectile
+  skillId: pinball
+  isUnlocked: 0
+  maxLevel: 4
+  moveSpeeds:
+  - 12
+  - 13
+  - 14
+  - 15
+  damages:
+  - 50
+  - 65
+  - 80
+  - 100
+  durations:
+  - 8
+  - 9
+  - 10
+  - 12
+  damageIntervals:
+  - 0.25
+  - 0.22
+  - 0.2
+  - 0.15
+  spawnIntervals:
+  - 8
+  - 7
+  - 6
+  - 5
+  - 5
+  - 5
+  - 5
+  - 5
+  projectilePrefab: {fileID: 2847322661349167070, guid: 1a8f19547e381d840b03f917f8f5ac18, type: 3}
+  spawnPoint: {fileID: 0}
+  reflectTags:
+  - Enemy
+  - Player
+  - Boss
+  screenMargin: 0.05
+  reflectOffset: 0.05
+  projectileMoveSpeed: 12
+  projectileDamage: 50
+  projectileDuration: 8
+  projectileDamageInterval: 0.25
+--- !u!114 &1418600448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 219960696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6690433ee4bb1c4a8caf24b658c43e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TornadoSkill
+  skillId: tornado
+  isUnlocked: 0
+  tornadoPrefab: {fileID: 2219863589579256820, guid: 596a9502e86e5244ca5b1d028d7f6a0f, type: 3}
+  attackInterval: 5
+  baseDamage: 5
+  spawnCount: 1
+--- !u!114 &1418600449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 219960696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4deb2fa328f776469538901f9d1cef5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SnowballProjectile
+  skillId: snowball
+  isUnlocked: 0
+  snowballPrefab: {fileID: 1822581161093080901, guid: 74d0684bd0d78a34a828d4b35114c170, type: 3}
+  attackInterval: 5
+  spawnCount: 1
+  moveSpeed: 14
+  duration: 5
+  knockbackSpeed: 35
+  offScreenMargin: 0.15
+  enemyTag: Enemy
+  animator: {fileID: 0}
+  hitCollider: {fileID: 0}
+  hitStateName: Snowball_Hit
+  fallbackDestroyDelay: 0.25
+  stopMoveOnHit: 1
 --- !u!1001 &1434636571
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4051,12 +4239,12 @@ GameObject:
   - component: {fileID: 1485849979}
   - component: {fileID: 1485849978}
   m_Layer: 5
-  m_Name: GachaMainUI
+  m_Name: GachaContinueUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1485849977
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4068,7 +4256,9 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 5.95, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 760897213}
+  - {fileID: 2094328370}
   m_Father: {fileID: 933645214}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -5224,6 +5414,81 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &2094328367
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2094328370}
+  - component: {fileID: 2094328369}
+  - component: {fileID: 2094328368}
+  m_Layer: 5
+  m_Name: Image
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2094328368
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2094328367}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -2873850271802575256, guid: 73d944548d3a91b4688a52e250495c96, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &2094328369
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2094328367}
+  m_CullTransparentMesh: 1
+--- !u!224 &2094328370
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2094328367}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1485849977}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -67}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &3652812407404478737
 PrefabInstance:
   m_ObjectHideFlags: 0

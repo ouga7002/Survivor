@@ -128,11 +128,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6690433ee4bb1c4a8caf24b658c43e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TornadoSkill
+  skillId: tornado
+  isUnlocked: 0
   tornadoPrefab: {fileID: 2219863589579256820}
   attackInterval: 5
-  baseDamage: 15
+  baseDamage: 10
   spawnCount: 1
-  isUnlocked: 0
 --- !u!114 &2478237045965197883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -145,12 +146,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d368228cfe52756439205e1c2df8ae55, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TornadoProjectile
-  moveSpeed: 4.5
-  duration: 20
+  moveSpeed: 8
+  duration: 10
   changeDirInterval: 1.2
+  pullTags:
+  - Enemy
+  damageTags:
+  - Enemy
+  - Boss
   damageInterval: 0.25
   pullForce: 6
   pullRadius: 2
-  enemyLayer:
-    serializedVersion: 2
-    m_Bits: 64
