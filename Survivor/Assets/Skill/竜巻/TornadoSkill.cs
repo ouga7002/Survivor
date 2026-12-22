@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class TornadoSkill : MonoBehaviour, ISkillUnlockable
@@ -14,34 +13,39 @@ public class TornadoSkill : MonoBehaviour, ISkillUnlockable
     [SerializeField] private int spawnCount = 1;
 
     private float timer = 0f;
-    private PlayerStatus playerStatus;
+    private int activeTornadoCount = 0;
 
     public string SkillId => skillId;
-
-    private void Start()
-    {
-        playerStatus = GetComponentInParent<PlayerStatus>();
-    }
 
     private void Update()
     {
         if (!isUnlocked)
             return;
 
+        // 竜巻が残っている間はクールダウンを進めない
+        if (activeTornadoCount > 0)
+            return;
+
         timer += Time.deltaTime;
 
         if (timer >= attackInterval)
         {
-            timer = 0f;
             SpawnTornadoes();
         }
     }
 
+    // ガチャから呼び出される
     public void SetSkillUnlocked(bool unlocked)
     {
         isUnlocked = unlocked;
 
-        if (!unlocked)
+        if (unlocked)
+        {
+            // 解放直後に一度目の竜巻を召喚できるようにする
+            if (activeTornadoCount == 0)
+                timer = attackInterval;
+        }
+        else
         {
             timer = 0f;
         }
@@ -51,21 +55,17 @@ public class TornadoSkill : MonoBehaviour, ISkillUnlockable
     {
         if (tornadoPrefab == null)
         {
-            Debug.LogWarning(
-                "TornadoSkill：TornadoPrefabが設定されていません。"
-            );
+            Debug.LogWarning("TornadoSkill：TornadoPrefabが設定されていません。");
+            timer = 0f;
             return;
         }
 
-        float finalDamage = baseDamage;
+        timer = 0f;
 
         for (int i = 0; i < spawnCount; i++)
         {
-            Vector2 offset =
-                Random.insideUnitCircle.normalized * 1.2f;
-
-            Vector3 spawnPos =
-                transform.position + (Vector3)offset;
+            Vector2 offset = Random.insideUnitCircle.normalized * 1.2f;
+            Vector3 spawnPos = transform.position + (Vector3)offset;
 
             GameObject obj = Instantiate(
                 tornadoPrefab,
@@ -73,11 +73,33 @@ public class TornadoSkill : MonoBehaviour, ISkillUnlockable
                 Quaternion.identity
             );
 
-            if (obj.TryGetComponent<TornadoProjectile>(
-                out var tornado))
+            if (obj.TryGetComponent<TornadoProjectile>(out var tornado))
             {
-                tornado.Initialize(finalDamage);
+                activeTornadoCount++;
+                tornado.Initialize(baseDamage, this);
             }
+            else
+            {
+                Debug.LogWarning(
+                    "TornadoSkill：生成したPrefabにTornadoProjectileがありません。"
+                );
+                Destroy(obj);
+            }
+        }
+    }
+
+    // TornadoProjectileが消滅したときに呼び出される
+    public void OnTornadoDestroyed()
+    {
+        activeTornadoCount--;
+
+        if (activeTornadoCount < 0)
+            activeTornadoCount = 0;
+
+        // すべての竜巻が消えた時点からクールダウン開始
+        if (activeTornadoCount == 0)
+        {
+            timer = 0f;
         }
     }
 }

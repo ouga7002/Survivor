@@ -132,7 +132,7 @@ MonoBehaviour:
   isUnlocked: 0
   tornadoPrefab: {fileID: 2219863589579256820}
   attackInterval: 5
-  baseDamage: 10
+  baseDamage: 5
   spawnCount: 1
 --- !u!114 &2478237045965197883
 MonoBehaviour:

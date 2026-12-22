@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,26 +8,26 @@ public class TornadoProjectile : MonoBehaviour
     [SerializeField] private float duration = 5.0f;
     [SerializeField] private float changeDirInterval = 1.2f;
 
-    [Header("巻き込み対象タグ")]
-    [SerializeField]
-    private string[] pullTags =
-    {
-        "Enemy",
-        "Boss"
-    };
-
-    [Header("ダメージ対象タグ")]
-    [SerializeField]
-    private string[] damageTags =
-    {
-        "Enemy",
-        "Boss"
-    };
-
-    [Header("ダメージ・巻き込み設定")]
-    [SerializeField] private float damageInterval = 0.25f;
+    [Header("巻き込み設定")]
     [SerializeField] private float pullForce = 6.0f;
     [SerializeField] private float pullRadius = 2.0f;
+
+    [Tooltip("このタグの敵を竜巻に引き寄せます")]
+    [SerializeField]
+    private List<string> pullTags = new List<string>
+    {
+        "Enemy"
+    };
+
+    [Header("ダメージ設定")]
+    [SerializeField] private float damageInterval = 0.25f;
+
+    [Tooltip("このタグの敵に継続ダメージを与えます")]
+    [SerializeField]
+    private List<string> damageTags = new List<string>
+    {
+        "Enemy"
+    };
 
     private float damage;
     private Vector2 moveDirection;
@@ -36,23 +35,20 @@ public class TornadoProjectile : MonoBehaviour
     private float dirTimer;
     private float lifeTimer;
 
-    // 対象ごとの次回ダメージ時刻
-    private readonly Dictionary<Collider2D, float> hitTimers
-        = new Dictionary<Collider2D, float>();
+    // 敵ごとの次回ダメージまでの時間
+    private readonly Dictionary<Transform, float> hitTimers =
+        new Dictionary<Transform, float>();
 
-    // -------------------------
-    // 初期化
-    // -------------------------
+    private TornadoSkill owner;
+    private bool notifiedOwner = false;
 
-    public void Initialize(float skillDamage)
+    public void Initialize(float skillDamage, TornadoSkill skillOwner)
     {
         damage = skillDamage;
+        owner = skillOwner;
+
         PickRandomDirection();
     }
-
-    // -------------------------
-    // 更新処理
-    // -------------------------
 
     private void Update()
     {
@@ -66,6 +62,7 @@ public class TornadoProjectile : MonoBehaviour
             return;
         }
 
+        // 一定時間ごとに移動方向を変更
         dirTimer += dt;
 
         if (dirTimer >= changeDirInterval)
@@ -74,33 +71,27 @@ public class TornadoProjectile : MonoBehaviour
             dirTimer = 0f;
         }
 
+        // 移動
         transform.Translate(
-            moveDirection * moveSpeed * dt
+            moveDirection * moveSpeed * dt,
+            Space.World
         );
 
         KeepInsideCamera();
 
-        ProcessPullAndDamage();
+        // 敵の巻き込みと継続ダメージ
+        ProcessPullAndDamage(dt);
     }
-
-    // -------------------------
-    // ランダム移動方向
-    // -------------------------
 
     private void PickRandomDirection()
     {
-        float angle =
-            Random.Range(0f, 360f) * Mathf.Deg2Rad;
+        float angle = Random.Range(0f, 360f) * Mathf.Deg2Rad;
 
         moveDirection = new Vector2(
             Mathf.Cos(angle),
             Mathf.Sin(angle)
         ).normalized;
     }
-
-    // -------------------------
-    // 画面内反射
-    // -------------------------
 
     private void KeepInsideCamera()
     {
@@ -109,8 +100,7 @@ public class TornadoProjectile : MonoBehaviour
         if (cam == null)
             return;
 
-        Vector3 viewPos =
-            cam.WorldToViewportPoint(transform.position);
+        Vector3 viewPos = cam.WorldToViewportPoint(transform.position);
 
         if (viewPos.x < 0.05f && moveDirection.x < 0)
             moveDirection.x *= -1f;
@@ -123,157 +113,152 @@ public class TornadoProjectile : MonoBehaviour
 
         if (viewPos.y > 0.95f && moveDirection.y > 0)
             moveDirection.y *= -1f;
-
-        moveDirection.Normalize();
     }
 
-    // -------------------------
-    // 巻き込み・継続ダメージ
-    // -------------------------
-
-    private void ProcessPullAndDamage()
+    private void ProcessPullAndDamage(float dt)
     {
         Collider2D[] hits = Physics2D.OverlapCircleAll(
             transform.position,
             pullRadius
         );
 
-        // 現在範囲内にいる対象を記録
-        HashSet<Collider2D> currentTargets =
-            new HashSet<Collider2D>();
+        // 同じ敵に複数のColliderが付いていても一度だけ処理する
+        HashSet<Transform> processedTargets = new HashSet<Transform>();
+
+        // 今回ダメージ範囲内にいる敵
+        HashSet<Transform> currentDamageTargets = new HashSet<Transform>();
 
         foreach (Collider2D hit in hits)
         {
             if (hit == null)
                 continue;
 
-            bool canPull = HasMatchingTag(
-                hit,
-                pullTags
-            );
+            Transform target = GetTargetTransform(hit);
 
-            bool canDamage = HasMatchingTag(
-                hit,
-                damageTags
-            );
-
-            if (!canPull && !canDamage)
+            if (target == null)
                 continue;
 
-            currentTargets.Add(hit);
+            if (!processedTargets.Add(target))
+                continue;
 
-            // 巻き込み
+            bool canPull = HasMatchingTag(hit, target, pullTags);
+            bool canDamage = HasMatchingTag(hit, target, damageTags);
+
+            // 巻き込み対象なら引き寄せる
             if (canPull)
             {
-                PullTarget(hit);
+                PullTarget(target, dt);
             }
 
-            // 継続ダメージ
+            // ダメージ対象なら継続ダメージを処理
             if (canDamage)
             {
-                DamageTarget(hit);
+                currentDamageTargets.Add(target);
+                DamageTarget(target, dt);
             }
         }
 
-        // 範囲外に出た対象のダメージタイマーを削除
-        List<Collider2D> removeTargets =
-            new List<Collider2D>();
+        // ダメージ範囲から出た敵のタイマーを削除
+        List<Transform> removeTargets = new List<Transform>();
 
         foreach (var pair in hitTimers)
         {
-            if (pair.Key == null ||
-                !currentTargets.Contains(pair.Key))
+            if (pair.Key == null || !currentDamageTargets.Contains(pair.Key))
             {
                 removeTargets.Add(pair.Key);
             }
         }
 
-        foreach (Collider2D target in removeTargets)
+        foreach (Transform target in removeTargets)
         {
             hitTimers.Remove(target);
         }
     }
 
-    // -------------------------
-    // タグ判定
-    // -------------------------
+    private Transform GetTargetTransform(Collider2D hit)
+    {
+        if (hit.attachedRigidbody != null)
+            return hit.attachedRigidbody.transform;
+
+        return hit.transform;
+    }
 
     private bool HasMatchingTag(
-        Collider2D target,
-        string[] targetTags)
+        Collider2D hit,
+        Transform target,
+        List<string> tags
+    )
     {
-        if (targetTags == null || targetTags.Length == 0)
+        if (tags == null || tags.Count == 0)
             return false;
 
-        foreach (string targetTag in targetTags)
+        foreach (string tagName in tags)
         {
-            if (string.IsNullOrEmpty(targetTag))
+            if (string.IsNullOrEmpty(tagName))
                 continue;
 
-            if (target.CompareTag(targetTag))
+            if (hit.CompareTag(tagName))
+                return true;
+
+            if (target.CompareTag(tagName))
                 return true;
         }
 
         return false;
     }
 
-    // -------------------------
-    // 引き寄せ処理
-    // -------------------------
-
-    private void PullTarget(Collider2D target)
+    private void PullTarget(Transform target, float dt)
     {
         Vector2 toCenter =
-            (Vector2)transform.position -
-            (Vector2)target.transform.position;
+            (Vector2)transform.position - (Vector2)target.position;
 
-        if (toCenter.sqrMagnitude < 0.0001f)
+        if (toCenter.sqrMagnitude <= 0.0001f)
             return;
 
-        target.transform.position +=
-            (Vector3)(
-                toCenter.normalized *
-                pullForce *
-                Time.deltaTime
-            );
+        target.position += (Vector3)(
+            toCenter.normalized * pullForce * dt
+        );
     }
 
-    // -------------------------
-    // 継続ダメージ処理
-    // -------------------------
-
-    private void DamageTarget(Collider2D target)
+    private void DamageTarget(Transform target, float dt)
     {
         if (!hitTimers.ContainsKey(target))
         {
             hitTimers[target] = 0f;
         }
 
-        hitTimers[target] -= Time.deltaTime;
+        hitTimers[target] -= dt;
 
         if (hitTimers[target] <= 0f)
         {
-            target.SendMessageUpwards(
+            hitTimers[target] = damageInterval;
+
+            // 親オブジェクト側にTakeDamageがある場合にも対応
+            target.gameObject.SendMessageUpwards(
                 "TakeDamage",
                 damage,
                 SendMessageOptions.DontRequireReceiver
             );
-
-            hitTimers[target] = damageInterval;
         }
     }
 
-    // -------------------------
-    // デバッグ表示
-    // -------------------------
+    private void OnDestroy()
+    {
+        // 破棄通知は一度だけ行う
+        if (notifiedOwner)
+            return;
+
+        notifiedOwner = true;
+
+        if (owner != null)
+        {
+            owner.OnTornadoDestroyed();
+        }
+    }
 
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.cyan;
-
-        Gizmos.DrawWireSphere(
-            transform.position,
-            pullRadius
-        );
+        Gizmos.DrawWireSphere(transform.position, pullRadius);
     }
 }
