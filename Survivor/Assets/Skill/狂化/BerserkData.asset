@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd2286843524f6843a0c4d84dd9e4208, type: 3}
   m_Name: BerserkData
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillId: 
-  skillName: 
-  skillIcon: {fileID: 0}
-  rarity: 0
+  skillId: berserk
+  skillName: ba--
+  skillIcon: {fileID: -4341351660519833124, guid: e167192a02b3ca949b58bd8dd6b7e47a, type: 3}
+  rarity: 2
   drawWeight: 1

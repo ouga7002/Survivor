@@ -2316,7 +2316,7 @@ MonoBehaviour:
   gachaCost: 100
   normalRate: 45
   rareRate: 35
-  superRareRate: 15
+  superRareRate: 100
   ultraRareRate: 5
   magicCircleObject: {fileID: 0}
   magicCircleAnimator: {fileID: 0}
@@ -2349,6 +2349,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ee4040aa24a56714d8a65f4d34bc4a69, type: 2}
   - {fileID: 11400000, guid: 94c357a0ae9eec345bc6eaf6c634f22d, type: 2}
   - {fileID: 11400000, guid: 1756cc285a77ae44a8488449f2d83e0c, type: 2}
+  - {fileID: 11400000, guid: 9b527917132886c44a516105694bda0e, type: 2}
+  - {fileID: 11400000, guid: 180aef9c4b3c5c64faecdd0dbf60a54c, type: 2}
 --- !u!1001 &972596000
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3266,6 +3268,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1418600449}
+    - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1418600451}
+    - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1418600450}
   m_SourcePrefab: {fileID: 100100000, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
 --- !u!1 &1328263939
 GameObject:
@@ -4110,6 +4118,39 @@ MonoBehaviour:
   hitCollider: {fileID: 0}
   hitStateName: Snowball_Hit
   fallbackDestroyDelay: 0.25
+--- !u!114 &1418600450
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 219960696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fc06adcc6cac8e429bd9f134584ef86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpiritSummonSkill
+  spiritPrefab: {fileID: 6426472334782255858, guid: ea6a23fc7e5db6b4c94d384685999830, type: 3}
+  spawnOffset: {x: 0, y: -0.5}
+--- !u!114 &1418600451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 219960696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5eaf72e48f2c34c4cb78d0142e083502, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BerserkSkill
+  berserkDuration: 10
+  cooldownDuration: 10
+  attackSpeedMultiplier: 2
+  hpCost: 3
+  hpCostInterval: 1
+  berserkEffectPrefab: {fileID: 4681045639472328610, guid: 76d585d937fe0c946824d28d5c1440e0, type: 3}
+  effectPosition: {x: 0, y: 0, z: 0}
 --- !u!1001 &1434636571
 PrefabInstance:
   m_ObjectHideFlags: 0
