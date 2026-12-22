@@ -6,6 +6,8 @@ TagManager:
   tags:
   - Enemy
   - Boss
+  - Crab
+  - Pet
   layers:
   - Default
   - TransparentFX

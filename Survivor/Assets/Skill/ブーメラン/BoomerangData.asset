@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd2286843524f6843a0c4d84dd9e4208, type: 3}
   m_Name: BoomerangData
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillId: 
-  skillName: 
-  skillIcon: {fileID: 0}
-  rarity: 0
+  skillId: boomerang
+  skillName: "\u30D6\u30FC\u30E1\u30E9\u30F3"
+  skillIcon: {fileID: 5267540780951530221, guid: e2bba687bff19704caa1e6245367c509, type: 3}
+  rarity: 1
   drawWeight: 1

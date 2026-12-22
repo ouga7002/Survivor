@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd2286843524f6843a0c4d84dd9e4208, type: 3}
   m_Name: LifeRevase
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillId: 
-  skillName: 
-  skillIcon: {fileID: 0}
-  rarity: 0
+  skillId: life_death_inversion
+  skillName: "\u751F\u51A5\u53DB\u8EE2"
+  skillIcon: {fileID: 7949801567183033620, guid: 1a583ec8471bdbe42a1abb94b2a2c16d, type: 3}
+  rarity: 3
   drawWeight: 1

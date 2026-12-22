@@ -1,34 +1,83 @@
 
 using UnityEngine;
 
-public class Hakkei : MonoBehaviour, ISkillUnlockable
+public class Hakkei : MonoBehaviour, ISkillUnlockable, ILevelableSkill
 {
+    public string SkillId => "hakkei";
+
+    // ==============================
+    // レベル設定
+    // ==============================
+
+    [Header("スキルレベル設定")]
+    [SerializeField] private int maxLevel = 3;
+
+    private int currentLevel = 0;
+
+    public int CurrentLevel => currentLevel;
+    public int MaxLevel => maxLevel;
+
+    // ==============================
+    // 参照設定
+    // ==============================
+
     [Header("参照設定")]
     [SerializeField] private Transform player;
     [SerializeField] private Transform aimCursor;
 
+    // ==============================
+    // 衝撃波設定
+    // ==============================
+
     [Header("衝撃波設定")]
     [SerializeField] private GameObject shockwavePrefab;
+
     [SerializeField] private float spawnDistance = 1.5f;
+
     [SerializeField] private float projectileSpeed = 12f;
+
     [SerializeField] private float projectileLifetime = 2f;
-    [SerializeField] private float projectileScale = 2f;
+
+    [Tooltip("衝撃波の基本サイズ X")]
+    [SerializeField] private float projectileScaleX = 2f;
+
+    [Tooltip("衝撃波のレベル1のサイズ Y")]
+    [SerializeField] private float projectileScaleY = 4f;
+
+    // ==============================
+    // 攻撃設定
+    // ==============================
 
     [Header("攻撃設定")]
     [SerializeField] private int damage = 1;
+
     [SerializeField] private float knockbackForce = 15f;
+
     [SerializeField] private float knockbackDuration = 0.25f;
+
+    // ==============================
+    // クールタイム
+    // ==============================
 
     [Header("クールタイム")]
     [SerializeField] private float cooldown = 5f;
 
+    // ==============================
+    // 内部変数
+    // ==============================
+
     private bool isUnlocked = false;
+
     private float nextUseTime = 0f;
 
-    public string SkillId => "hakkei";
+    // ==============================
+    // 初期設定
+    // ==============================
 
     private void Start()
     {
+        maxLevel = Mathf.Max(1, maxLevel);
+
         // プレイヤーを取得
         if (player == null)
         {
@@ -50,6 +99,10 @@ public class Hakkei : MonoBehaviour, ISkillUnlockable
         }
     }
 
+    // ==============================
+    // 更新処理
+    // ==============================
+
     private void Update()
     {
         if (!isUnlocked)
@@ -65,21 +118,43 @@ public class Hakkei : MonoBehaviour, ISkillUnlockable
             return;
 
         UseHakkei();
+
         nextUseTime = Time.time + cooldown;
     }
 
+    // ==============================
     // ガチャによる解放
+    // ==============================
+
     public void SetSkillUnlocked(bool unlocked)
     {
         isUnlocked = unlocked;
 
         if (unlocked)
         {
+            if (currentLevel == 0)
+            {
+                currentLevel = 1;
+            }
+
             nextUseTime = Time.time;
         }
+        else
+        {
+            currentLevel = 0;
+        }
+
+        Debug.Log(
+            unlocked
+                ? $"発勁スキルを獲得！ Lv.{currentLevel}"
+                : "発勁スキルを未獲得状態にしました"
+        );
     }
 
+    // ==============================
     // 発勁を発射
+    // ==============================
+
     private void UseHakkei()
     {
         Vector2 direction =
@@ -108,8 +183,16 @@ public class Hakkei : MonoBehaviour, ISkillUnlockable
             rotation
         );
 
+        // レベルに応じてサイズを変更
+        float scaleY =
+            projectileScaleY * Mathf.Pow(2f, currentLevel - 1);
+
         projectile.transform.localScale =
-            Vector3.one * projectileScale;
+            new Vector3(
+                projectileScaleX,
+                scaleY,
+                1f
+            );
 
         // 衝撃波の初期設定
         HakkeiProjectile projectileScript =
@@ -134,5 +217,28 @@ public class Hakkei : MonoBehaviour, ISkillUnlockable
 
             Destroy(projectile);
         }
+    }
+
+    // ==============================
+    // レベルアップ
+    // ==============================
+
+    public bool LevelUp()
+    {
+        if (!isUnlocked)
+            return false;
+
+        if (currentLevel >= maxLevel)
+            return false;
+
+        currentLevel++;
+
+        Debug.Log(
+            $"発勁スキルがレベルアップ！ " +
+            $"Lv.{currentLevel} / サイズ X:{projectileScaleX} " +
+            $"Y:{projectileScaleY * Mathf.Pow(2f, currentLevel - 1)}"
+        );
+
+        return true;
     }
 }

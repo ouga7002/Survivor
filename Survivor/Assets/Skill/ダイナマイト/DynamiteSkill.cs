@@ -2,7 +2,7 @@
 using UnityEngine;
 using System.Collections;
 
-public class DynamiteSkill : MonoBehaviour, ISkillUnlockable
+public class DynamiteSkill : MonoBehaviour, ISkillUnlockable, ILevelableSkill
 {
     [Header("Prefab設定")]
     [SerializeField] private GameObject dynamitePrefab;
@@ -22,12 +22,24 @@ public class DynamiteSkill : MonoBehaviour, ISkillUnlockable
     [SerializeField] private GameObject explosionEffectPrefab;
     [SerializeField] private float explosionEffectDuration = 0.8f;
 
+    [Header("レベル設定")]
+    [SerializeField] private int maxLevel = 3;
+
     [Header("スキル状態")]
     public bool isUnlocked = false;
 
+    // スキルID
+    public string SkillId => "dynamite";
+
+    // レベル情報
+    public int CurrentLevel { get; private set; } = 0;
+    public int MaxLevel => maxLevel;
+
     private Coroutine throwCoroutine;
 
-    public string SkillId => "dynamite";
+    // =========================
+    // スキル解放・ロック
+    // =========================
 
     public void SetSkillUnlocked(bool unlocked)
     {
@@ -35,13 +47,18 @@ public class DynamiteSkill : MonoBehaviour, ISkillUnlockable
 
         if (isUnlocked)
         {
-            if (throwCoroutine == null && isActiveAndEnabled)
+            // 初回解放時はLv.1
+            if (CurrentLevel <= 0)
             {
-                throwCoroutine = StartCoroutine(ThrowRoutine());
+                CurrentLevel = 1;
             }
+
+            StartThrowCoroutine();
         }
         else
         {
+            CurrentLevel = 0;
+
             if (throwCoroutine != null)
             {
                 StopCoroutine(throwCoroutine);
@@ -49,6 +66,34 @@ public class DynamiteSkill : MonoBehaviour, ISkillUnlockable
             }
         }
     }
+
+    // =========================
+    // レベルアップ
+    // =========================
+
+    public bool LevelUp()
+    {
+        if (!isUnlocked)
+        {
+            return false;
+        }
+
+        if (CurrentLevel >= MaxLevel)
+        {
+            Debug.Log("ダイナマイトは最大レベルです！");
+            return false;
+        }
+
+        CurrentLevel++;
+
+        Debug.Log("ダイナマイト Lv." + CurrentLevel);
+
+        return true;
+    }
+
+    // =========================
+    // 初期設定
+    // =========================
 
     private void Start()
     {
@@ -62,7 +107,41 @@ public class DynamiteSkill : MonoBehaviour, ISkillUnlockable
             Debug.LogError("【DynamiteSkill】AimCursorが見つかりません！");
         }
 
-        if (isUnlocked && throwCoroutine == null)
+        if (isUnlocked)
+        {
+            if (CurrentLevel <= 0)
+            {
+                CurrentLevel = 1;
+            }
+
+            StartThrowCoroutine();
+        }
+    }
+
+    private void OnEnable()
+    {
+        if (isUnlocked)
+        {
+            StartThrowCoroutine();
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (throwCoroutine != null)
+        {
+            StopCoroutine(throwCoroutine);
+            throwCoroutine = null;
+        }
+    }
+
+    // =========================
+    // 投擲コルーチン
+    // =========================
+
+    private void StartThrowCoroutine()
+    {
+        if (throwCoroutine == null && isActiveAndEnabled)
         {
             throwCoroutine = StartCoroutine(ThrowRoutine());
         }
@@ -72,17 +151,23 @@ public class DynamiteSkill : MonoBehaviour, ISkillUnlockable
     {
         while (isUnlocked)
         {
-            // 5秒待ってから投げる
+            // 投擲間隔
             yield return new WaitForSeconds(throwInterval);
 
             if (!isUnlocked)
+            {
                 break;
+            }
 
             ThrowDynamite();
         }
 
         throwCoroutine = null;
     }
+
+    // =========================
+    // ダイナマイト投擲
+    // =========================
 
     private void ThrowDynamite()
     {
@@ -98,13 +183,52 @@ public class DynamiteSkill : MonoBehaviour, ISkillUnlockable
             return;
         }
 
-        // AimCursorが管理している方向を直接取得
-        Vector2 direction = aimCursor.AimDirection.normalized;
+        // カーソル方向を取得
+        Vector2 baseDirection = aimCursor.AimDirection.normalized;
 
-        if (direction.sqrMagnitude < 0.001f)
+        if (baseDirection.sqrMagnitude < 0.001f)
         {
-            direction = Vector2.right;
+            baseDirection = Vector2.right;
         }
+
+        // Lv.1：正面
+        ThrowOneDynamite(baseDirection);
+
+        // Lv.2：右40度
+        if (CurrentLevel >= 2)
+        {
+            Vector2 rightDirection =
+                RotateDirection(baseDirection, -40f);
+
+            ThrowOneDynamite(rightDirection);
+        }
+
+        // Lv.3：左40度
+        if (CurrentLevel >= 3)
+        {
+            Vector2 leftDirection =
+                RotateDirection(baseDirection, 40f);
+
+            ThrowOneDynamite(leftDirection);
+        }
+    }
+
+    // =========================
+    // 方向を回転させる
+    // =========================
+
+    private Vector2 RotateDirection(Vector2 direction, float angle)
+    {
+        return Quaternion.Euler(0f, 0f, angle) * direction;
+    }
+
+    // =========================
+    // 1個のダイナマイトを生成
+    // =========================
+
+    private void ThrowOneDynamite(Vector2 direction)
+    {
+        direction.Normalize();
 
         // プレイヤーの少し前から生成
         Vector3 spawnPosition =
@@ -133,19 +257,11 @@ public class DynamiteSkill : MonoBehaviour, ISkillUnlockable
         }
         else
         {
-            Debug.LogError("DynamiteProjectileがPrefabにありません！");
+            Debug.LogError(
+                "DynamiteProjectileがPrefabにありません！"
+            );
+
             Destroy(dynamite);
-        }
-
-        Debug.Log("ダイナマイト投擲方向：" + direction);
-    }
-
-    private void OnDisable()
-    {
-        if (throwCoroutine != null)
-        {
-            StopCoroutine(throwCoroutine);
-            throwCoroutine = null;
         }
     }
 }
