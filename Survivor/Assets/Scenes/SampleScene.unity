@@ -3171,6 +3171,10 @@ PrefabInstance:
       propertyPath: baseSpeed
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 8929181863863241836, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
+      propertyPath: phoenixEffectPrefab
+      value: 
+      objectReference: {fileID: 1287762843791330015, guid: 68dca15b5ed43b44bbbeaa6dece9190a, type: 3}
     m_RemovedComponents:
     - {fileID: 7524703554139864783, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
     - {fileID: -5708305572475645063, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
