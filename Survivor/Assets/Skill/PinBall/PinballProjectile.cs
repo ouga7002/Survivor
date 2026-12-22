@@ -14,7 +14,9 @@ public class PinballProjectile : MonoBehaviour, ISkillUnlockable, ILevelableSkil
     [SerializeField] private float[] damages = { 50f, 65f, 80f, 100f };
     [SerializeField] private float[] durations = { 8f, 9f, 10f, 12f };
     [SerializeField] private float[] damageIntervals = { 0.25f, 0.22f, 0.2f, 0.15f };
-    [SerializeField] private float[] spawnIntervals = { 8f, 7f, 6f, 5f };
+
+    [Header("クールタイム設定")]
+    [SerializeField] private float[] cooldowns = { 8f, 7f, 6f, 5f };
 
     [Header("弾の生成設定")]
     [SerializeField] private GameObject projectilePrefab;
@@ -35,6 +37,7 @@ public class PinballProjectile : MonoBehaviour, ISkillUnlockable, ILevelableSkil
 
     private int currentLevel = 0;
     private float spawnTimer;
+    private bool isProjectileActive;
 
     private readonly Dictionary<Transform, float> hitTimers
         = new Dictionary<Transform, float>();
@@ -47,6 +50,11 @@ public class PinballProjectile : MonoBehaviour, ISkillUnlockable, ILevelableSkil
     private Camera mainCamera;
     private bool isProjectile;
 
+    // 弾から発射元へ通知するための参照
+    private PinballProjectile owner;
+
+    private bool hasNotifiedOwner;
+
     public string SkillId => skillId;
     public int CurrentLevel => currentLevel;
     public int MaxLevel => maxLevel;
@@ -54,18 +62,29 @@ public class PinballProjectile : MonoBehaviour, ISkillUnlockable, ILevelableSkil
     private float MoveSpeed => GetLevelValue(moveSpeeds, 12f);
     private float Damage => GetLevelValue(damages, 50f);
     private float Duration => GetLevelValue(durations, 8f);
-    private float DamageInterval => GetLevelValue(damageIntervals, 0.25f);
-    private float SpawnInterval => GetLevelValue(spawnIntervals, 8f);
+    private float DamageInterval =>
+        GetLevelValue(damageIntervals, 0.25f);
+
+    private float Cooldown =>
+        GetLevelValue(cooldowns, 8f);
+
+    [Header("弾専用設定（生成時に自動上書き）")]
+    [SerializeField] private float projectileMoveSpeed = 12f;
+    [SerializeField] private float projectileDamage = 50f;
+    [SerializeField] private float projectileDuration = 8f;
+    [SerializeField] private float projectileDamageInterval = 0.25f;
+
+    // -------------------------
+    // 初期化
+    // -------------------------
 
     private void Awake()
     {
         mainCamera = Camera.main;
 
-        // プレイヤー側のスキル管理用オブジェクトとして動作
-        if (!isProjectile)
+        if (!isProjectile && !isUnlocked)
         {
-            if (!isUnlocked)
-                currentLevel = 0;
+            currentLevel = 0;
         }
     }
 
@@ -82,6 +101,7 @@ public class PinballProjectile : MonoBehaviour, ISkillUnlockable, ILevelableSkil
 
     private void Update()
     {
+        // 弾本体の処理
         if (isProjectile)
         {
             UpdateProjectile();
@@ -91,11 +111,15 @@ public class PinballProjectile : MonoBehaviour, ISkillUnlockable, ILevelableSkil
         if (!isUnlocked || currentLevel <= 0)
             return;
 
+        // まだ弾が存在している間は次を発射しない
+        if (isProjectileActive)
+            return;
+
+        // 弾が消滅した後にクールタイムを計測
         spawnTimer += Time.deltaTime;
 
-        if (spawnTimer >= SpawnInterval)
+        if (spawnTimer >= Cooldown)
         {
-            spawnTimer = 0f;
             SpawnProjectile();
         }
     }
@@ -122,6 +146,10 @@ public class PinballProjectile : MonoBehaviour, ISkillUnlockable, ILevelableSkil
         UpdateSkillState();
     }
 
+    // -------------------------
+    // レベルアップ
+    // -------------------------
+
     public bool LevelUp()
     {
         if (!isUnlocked || currentLevel >= maxLevel)
@@ -136,7 +164,12 @@ public class PinballProjectile : MonoBehaviour, ISkillUnlockable, ILevelableSkil
 
     private void UpdateSkillState()
     {
-        spawnTimer = 0f;
+        // 初回発射・レベルアップ後はすぐ発射可能
+        // ただし、すでに弾が存在している場合は消滅を待つ
+        if (!isProjectileActive)
+        {
+            spawnTimer = Cooldown;
+        }
     }
 
     private float GetLevelValue(float[] values, float fallback)
@@ -144,7 +177,12 @@ public class PinballProjectile : MonoBehaviour, ISkillUnlockable, ILevelableSkil
         if (values == null || values.Length == 0)
             return fallback;
 
-        int index = Mathf.Clamp(currentLevel - 1, 0, values.Length - 1);
+        int index = Mathf.Clamp(
+            currentLevel - 1,
+            0,
+            values.Length - 1
+        );
+
         return values[index];
     }
 
@@ -156,7 +194,9 @@ public class PinballProjectile : MonoBehaviour, ISkillUnlockable, ILevelableSkil
     {
         if (projectilePrefab == null)
         {
-            Debug.LogWarning("PinballProjectile：弾のPrefabが設定されていません。");
+            Debug.LogWarning(
+                "PinballProjectile：弾のPrefabが設定されていません。"
+            );
             return;
         }
 
@@ -175,6 +215,10 @@ public class PinballProjectile : MonoBehaviour, ISkillUnlockable, ILevelableSkil
 
         if (projectileScript != null)
         {
+            // 発射中フラグを有効化
+            isProjectileActive = true;
+            spawnTimer = 0f;
+
             projectileScript.InitializeProjectile(
                 MoveSpeed,
                 Damage,
@@ -182,9 +226,32 @@ public class PinballProjectile : MonoBehaviour, ISkillUnlockable, ILevelableSkil
                 DamageInterval,
                 screenMargin,
                 reflectOffset,
-                reflectTags
+                reflectTags,
+                this
             );
         }
+        else
+        {
+            Debug.LogWarning(
+                "PinballProjectile：弾PrefabにPinballProjectileがありません。"
+            );
+
+            Destroy(projectile);
+        }
+    }
+
+    // -------------------------
+    // 弾の消滅通知
+    // -------------------------
+
+    private void OnProjectileDestroyed()
+    {
+        if (!isProjectileActive)
+            return;
+
+        // 弾が消えたので次のクールタイムを開始
+        isProjectileActive = false;
+        spawnTimer = 0f;
     }
 
     // -------------------------
@@ -198,18 +265,22 @@ public class PinballProjectile : MonoBehaviour, ISkillUnlockable, ILevelableSkil
         float hitInterval,
         float margin,
         float offset,
-        string[] tags)
+        string[] tags,
+        PinballProjectile projectileOwner)
     {
         isProjectile = true;
 
-        // 弾Prefab側の設定値を上書き
         projectileMoveSpeed = speed;
         projectileDamage = attackDamage;
         projectileDuration = lifeDuration;
         projectileDamageInterval = hitInterval;
+
         screenMargin = margin;
         reflectOffset = offset;
         reflectTags = tags;
+
+        owner = projectileOwner;
+        hasNotifiedOwner = false;
 
         mainCamera = Camera.main;
         lifeTimer = 0f;
@@ -220,11 +291,9 @@ public class PinballProjectile : MonoBehaviour, ISkillUnlockable, ILevelableSkil
         PickRandomDirection();
     }
 
-    [Header("弾専用設定（生成時に自動上書き）")]
-    [SerializeField] private float projectileMoveSpeed = 12f;
-    [SerializeField] private float projectileDamage = 50f;
-    [SerializeField] private float projectileDuration = 8f;
-    [SerializeField] private float projectileDamageInterval = 0.25f;
+    // -------------------------
+    // 弾の移動
+    // -------------------------
 
     private void UpdateProjectile()
     {
@@ -238,20 +307,27 @@ public class PinballProjectile : MonoBehaviour, ISkillUnlockable, ILevelableSkil
             return;
         }
 
-        transform.Translate(moveDirection * projectileMoveSpeed * dt);
+        transform.Translate(
+            moveDirection * projectileMoveSpeed * dt
+        );
 
         KeepInsideCamera();
     }
 
     private void PickRandomDirection()
     {
-        float angle = Random.Range(0f, 360f) * Mathf.Deg2Rad;
+        float angle =
+            Random.Range(0f, 360f) * Mathf.Deg2Rad;
 
         moveDirection = new Vector2(
             Mathf.Cos(angle),
             Mathf.Sin(angle)
         ).normalized;
     }
+
+    // -------------------------
+    // 画面内反射
+    // -------------------------
 
     private void KeepInsideCamera()
     {
@@ -307,8 +383,10 @@ public class PinballProjectile : MonoBehaviour, ISkillUnlockable, ILevelableSkil
         {
             Transform target = other.transform;
 
-            if (!hitTimers.TryGetValue(target, out float nextHitTime)
-                || Time.time >= nextHitTime)
+            if (!hitTimers.TryGetValue(
+                target,
+                out float nextHitTime
+            ) || Time.time >= nextHitTime)
             {
                 other.SendMessageUpwards(
                     "TakeDamage",
@@ -316,7 +394,8 @@ public class PinballProjectile : MonoBehaviour, ISkillUnlockable, ILevelableSkil
                     SendMessageOptions.DontRequireReceiver
                 );
 
-                hitTimers[target] = Time.time + projectileDamageInterval;
+                hitTimers[target] =
+                    Time.time + projectileDamageInterval;
             }
         }
 
@@ -356,6 +435,24 @@ public class PinballProjectile : MonoBehaviour, ISkillUnlockable, ILevelableSkil
         transform.position +=
             (Vector3)(normal * reflectOffset);
     }
+
+    // -------------------------
+    // オブジェクト消滅時
+    // -------------------------
+
+    private void OnDestroy()
+    {
+        // 弾が消えたことを発射元へ通知
+        if (isProjectile && owner != null && !hasNotifiedOwner)
+        {
+            hasNotifiedOwner = true;
+            owner.OnProjectileDestroyed();
+        }
+    }
+
+    // -------------------------
+    // デバッグ表示
+    // -------------------------
 
     private void OnDrawGizmosSelected()
     {

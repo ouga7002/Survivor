@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillId: snowball
   skillName: yuki
-  skillIcon: {fileID: -2151659062831131225, guid: 0fd6265b489469749b74a026f8abc25d, type: 3}
+  skillIcon: {fileID: 8720491314346204579, guid: 0ff0854335178de4896ed2ced6781ba5, type: 3}
   rarity: 0
   drawWeight: 1

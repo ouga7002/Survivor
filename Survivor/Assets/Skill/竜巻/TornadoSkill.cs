@@ -37,7 +37,6 @@ public class TornadoSkill : MonoBehaviour, ISkillUnlockable
         }
     }
 
-    // ガチャから呼び出される
     public void SetSkillUnlocked(bool unlocked)
     {
         isUnlocked = unlocked;
@@ -52,20 +51,21 @@ public class TornadoSkill : MonoBehaviour, ISkillUnlockable
     {
         if (tornadoPrefab == null)
         {
-            Debug.LogWarning("TornadoSkill：TornadoPrefabが設定されていません。");
+            Debug.LogWarning(
+                "TornadoSkill：TornadoPrefabが設定されていません。"
+            );
             return;
         }
 
         float finalDamage = baseDamage;
 
-        // プレイヤーの攻撃力を反映したい場合はここで倍率を掛ける
-        // PlayerStatus側に対応する倍率がある場合に設定してください。
-
         for (int i = 0; i < spawnCount; i++)
         {
-            // プレイヤーの周囲からランダムに出現
-            Vector2 offset = Random.insideUnitCircle.normalized * 1.2f;
-            Vector3 spawnPos = transform.position + (Vector3)offset;
+            Vector2 offset =
+                Random.insideUnitCircle.normalized * 1.2f;
+
+            Vector3 spawnPos =
+                transform.position + (Vector3)offset;
 
             GameObject obj = Instantiate(
                 tornadoPrefab,
@@ -73,7 +73,8 @@ public class TornadoSkill : MonoBehaviour, ISkillUnlockable
                 Quaternion.identity
             );
 
-            if (obj.TryGetComponent<TornadoProjectile>(out var tornado))
+            if (obj.TryGetComponent<TornadoProjectile>(
+                out var tornado))
             {
                 tornado.Initialize(finalDamage);
             }

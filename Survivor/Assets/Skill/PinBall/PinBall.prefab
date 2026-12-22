@@ -192,13 +192,44 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 19a6c28787420c34fbd250478a80cdca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PinballBall
-  moveSpeed: 20
-  duration: 10000
-  screenMargin: 0.05
-  damage: 5
-  damageInterval: 0.25
+  skillId: pinball
+  isUnlocked: 0
+  maxLevel: 4
+  moveSpeeds:
+  - 12
+  - 13
+  - 14
+  - 15
+  damages:
+  - 50
+  - 65
+  - 80
+  - 100
+  durations:
+  - 8
+  - 9
+  - 10
+  - 12
+  damageIntervals:
+  - 0.25
+  - 0.22
+  - 0.2
+  - 0.15
+  cooldowns:
+  - 8
+  - 7
+  - 6
+  - 5
+  - 5
+  projectilePrefab: {fileID: 2847322661349167070}
+  spawnPoint: {fileID: 0}
   reflectTags:
   - Enemy
   - Player
   - Boss
+  screenMargin: 0.05
   reflectOffset: 0.05
+  projectileMoveSpeed: 20
+  projectileDamage: 15
+  projectileDuration: 8
+  projectileDamageInterval: 0.25

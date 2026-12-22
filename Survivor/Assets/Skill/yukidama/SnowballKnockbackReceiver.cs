@@ -1,9 +1,10 @@
+
 using UnityEngine;
 
 public class SnowballKnockbackReceiver : MonoBehaviour
 {
     [SerializeField] private bool destroyEnemyWhenOffScreen = false;
-    [SerializeField] private float maxKnockbackTime = 2.0f;
+    [SerializeField] private float maxKnockbackTime = 5.0f;
 
     private Vector2 knockbackDir;
     private float speed;
@@ -12,12 +13,18 @@ public class SnowballKnockbackReceiver : MonoBehaviour
     private float timer;
     private bool isLaunched;
 
-    public void Launch(Vector2 direction, float knockbackSpeed, float offScreenMargin, Camera cam)
+    public void Launch(
+        Vector2 direction,
+        float knockbackSpeed,
+        float offScreenMargin,
+        Camera cam)
     {
         knockbackDir = direction.normalized;
         speed = knockbackSpeed;
         margin = offScreenMargin;
+
         targetCamera = cam != null ? cam : Camera.main;
+
         timer = 0f;
         isLaunched = true;
     }
@@ -30,8 +37,9 @@ public class SnowballKnockbackReceiver : MonoBehaviour
         float dt = Time.deltaTime;
         timer += dt;
 
-        // 敵自身の移動AIに負けないよう LateUpdate で画面外へ押し出す
-        transform.position += (Vector3)(knockbackDir * speed * dt);
+        // Enemyの移動AIより後に移動させる
+        transform.position +=
+            (Vector3)(knockbackDir * speed * dt);
 
         if (IsOutsideCamera() || timer >= maxKnockbackTime)
         {
@@ -53,8 +61,12 @@ public class SnowballKnockbackReceiver : MonoBehaviour
         if (targetCamera == null)
             return true;
 
-        Vector3 viewPos = targetCamera.WorldToViewportPoint(transform.position);
-        return viewPos.x < -margin || viewPos.x > 1f + margin ||
-               viewPos.y < -margin || viewPos.y > 1f + margin;
+        Vector3 viewPos =
+            targetCamera.WorldToViewportPoint(transform.position);
+
+        return viewPos.x < -margin ||
+               viewPos.x > 1f + margin ||
+               viewPos.y < -margin ||
+               viewPos.y > 1f + margin;
     }
 }

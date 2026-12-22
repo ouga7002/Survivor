@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillId: tornado
   skillName: tatumaki
-  skillIcon: {fileID: -1688107676429395068, guid: 25c343319a31c324eabf8a4ec1339a48, type: 3}
+  skillIcon: {fileID: -8996048727559667869, guid: e1e888a2cea7ada4c9f5f3b830ed1a68, type: 3}
   rarity: 1
   drawWeight: 1

@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillId: pinball
   skillName: "\u30D4\u30F3\u30DC\u30FC\u30EB"
-  skillIcon: {fileID: -3216451652998986588, guid: 965fcca6e9fa83a44834320fb59dbd64, type: 3}
+  skillIcon: {fileID: 4811699264399540944, guid: b5e3db0da5697974ab5e8fc78f019a57, type: 3}
   rarity: 2
   drawWeight: 1

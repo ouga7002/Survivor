@@ -9,32 +9,33 @@ public class SnowballProjectile : MonoBehaviour, ISkillUnlockable
 
     [Header("スキル発動設定")]
     [SerializeField] private GameObject snowballPrefab;
-    [SerializeField] private float attackInterval = 5.0f;
+    [SerializeField] private float attackInterval = 5f;
     [SerializeField] private int spawnCount = 1;
 
-    [Header("移動・持続設定")]
-    [SerializeField] private float moveSpeed = 14.0f;
-    [SerializeField] private float duration = 5.0f;
+    [Header("雪玉移動設定")]
+    [SerializeField] private float moveSpeed = 14f;
+    [SerializeField] private float duration = 5f;
+    [SerializeField] private string enemyTag = "Enemy";
 
     [Header("吹き飛ばし設定")]
-    [SerializeField] private float knockbackSpeed = 35.0f;
+    [SerializeField] private float knockbackSpeed = 35f;
     [SerializeField] private float offScreenMargin = 0.15f;
-    [SerializeField] private string enemyTag = "Enemy";
 
     [Header("着弾アニメーション設定")]
     [SerializeField] private Animator animator;
     [SerializeField] private Collider2D hitCollider;
     [SerializeField] private string hitStateName = "Snowball_Hit";
-    [SerializeField] private float fallbackDestroyDelay = 0.25f;
-    [SerializeField] private bool stopMoveOnHit = true;
+    [SerializeField] private float fallbackDestroyDelay = 0.5f;
 
     private float spawnTimer;
-    private Vector2 moveDirection;
     private float lifeTimer;
-    private bool hasHit;
-    private Camera mainCamera;
+
+    private Vector2 moveDirection;
 
     private bool isProjectile;
+    private bool hasHit;
+
+    private Camera mainCamera;
 
     public string SkillId => skillId;
 
@@ -42,14 +43,13 @@ public class SnowballProjectile : MonoBehaviour, ISkillUnlockable
     {
         mainCamera = Camera.main;
 
-        // 生成された雪玉の場合
         if (isProjectile)
         {
+            animator = GetComponent<Animator>();
+            hitCollider = GetComponent<Collider2D>();
+
             if (animator != null)
                 animator.enabled = false;
-
-            if (moveDirection.sqrMagnitude < 0.001f)
-                PickRandomDirection();
 
             return;
         }
@@ -59,14 +59,12 @@ public class SnowballProjectile : MonoBehaviour, ISkillUnlockable
 
     private void Update()
     {
-        // 雪玉本体の移動処理
         if (isProjectile)
         {
             UpdateProjectile();
             return;
         }
 
-        // ガチャ未取得なら発動しない
         if (!isUnlocked)
             return;
 
@@ -79,29 +77,21 @@ public class SnowballProjectile : MonoBehaviour, ISkillUnlockable
         }
     }
 
-    // -------------------------
-    // ガチャ対応
-    // -------------------------
-
+    // ガチャ解放
     public void SetSkillUnlocked(bool unlocked)
     {
         isUnlocked = unlocked;
 
         if (!unlocked)
-        {
             spawnTimer = 0f;
-        }
     }
 
-    // -------------------------
     // 雪玉生成
-    // -------------------------
-
     private void SpawnSnowballs()
     {
         if (snowballPrefab == null)
         {
-            Debug.LogWarning("SnowballProjectile：SnowballPrefabが設定されていません。");
+            Debug.LogWarning("SnowballPrefabが設定されていません。");
             return;
         }
 
@@ -124,31 +114,22 @@ public class SnowballProjectile : MonoBehaviour, ISkillUnlockable
                     knockbackSpeed,
                     offScreenMargin,
                     enemyTag,
-                    animator,
-                    hitCollider,
                     hitStateName,
-                    fallbackDestroyDelay,
-                    stopMoveOnHit
+                    fallbackDestroyDelay
                 );
             }
         }
     }
 
-    // -------------------------
-    // 弾の初期化
-    // -------------------------
-
+    // 雪玉初期化
     public void InitializeProjectile(
         float speed,
         float lifeDuration,
         float knockback,
         float margin,
         string targetTag,
-        Animator hitAnimator,
-        Collider2D projectileCollider,
         string animationState,
-        float destroyDelay,
-        bool stopOnHit)
+        float destroyDelay)
     {
         isProjectile = true;
 
@@ -160,75 +141,84 @@ public class SnowballProjectile : MonoBehaviour, ISkillUnlockable
 
         hitStateName = animationState;
         fallbackDestroyDelay = destroyDelay;
-        stopMoveOnHit = stopOnHit;
 
-        // AnimatorとColliderはPrefab自身のものを使用
-        if (animator == null)
-            animator = GetComponent<Animator>();
-
-        if (hitCollider == null)
-            hitCollider = GetComponent<Collider2D>();
+        animator = GetComponent<Animator>();
+        hitCollider = GetComponent<Collider2D>();
 
         mainCamera = Camera.main;
 
-        PickRandomDirection();
-    }
+        // 発射時点で最も近いEnemyの方向を取得
+        GameObject target = FindNearestEnemy();
 
-    private void UpdateProjectile()
-    {
-        if (hasHit && stopMoveOnHit)
-            return;
-
-        float dt = Time.deltaTime;
-        lifeTimer += dt;
-
-        if (!hasHit && lifeTimer >= duration)
+        if (target == null)
         {
             Destroy(gameObject);
             return;
         }
 
-        transform.Translate(
-            moveDirection * moveSpeed * dt,
-            Space.World
-        );
-    }
-
-    public void SetDirection(Vector2 direction)
-    {
-        if (direction.sqrMagnitude > 0.001f)
-        {
-            moveDirection = direction.normalized;
-            UpdateRotation();
-        }
-    }
-
-    private void PickRandomDirection()
-    {
-        float angle = Random.Range(0f, 360f) * Mathf.Deg2Rad;
-
-        moveDirection = new Vector2(
-            Mathf.Cos(angle),
-            Mathf.Sin(angle)
+        moveDirection = (
+            (Vector2)target.transform.position -
+            (Vector2)transform.position
         ).normalized;
 
-        UpdateRotation();
-    }
-
-    private void UpdateRotation()
-    {
-        float angleDeg = Mathf.Atan2(
+        // 発射方向に雪玉を向ける
+        float angle = Mathf.Atan2(
             moveDirection.y,
             moveDirection.x
         ) * Mathf.Rad2Deg;
 
-        transform.rotation = Quaternion.Euler(0f, 0f, angleDeg);
+        transform.rotation = Quaternion.Euler(0f, 0f, angle);
     }
 
-    // -------------------------
-    // 敵との接触
-    // -------------------------
+    // 最も近いEnemyを探す
+    private GameObject FindNearestEnemy()
+    {
+        GameObject[] enemies =
+            GameObject.FindGameObjectsWithTag(enemyTag);
 
+        GameObject nearestEnemy = null;
+        float nearestDistance = Mathf.Infinity;
+
+        foreach (GameObject enemy in enemies)
+        {
+            if (enemy == null)
+                continue;
+
+            float distance = Vector2.Distance(
+                transform.position,
+                enemy.transform.position
+            );
+
+            if (distance < nearestDistance)
+            {
+                nearestDistance = distance;
+                nearestEnemy = enemy;
+            }
+        }
+
+        return nearestEnemy;
+    }
+
+    // 雪玉の移動
+    private void UpdateProjectile()
+    {
+        if (hasHit)
+            return;
+
+        lifeTimer += Time.deltaTime;
+
+        if (lifeTimer >= duration)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        // 発射時に決めた方向へ一直線に移動
+        transform.position +=
+            (Vector3)(moveDirection * moveSpeed * Time.deltaTime);
+    }
+
+    // Enemyに命中
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!isProjectile || hasHit)
@@ -237,19 +227,21 @@ public class SnowballProjectile : MonoBehaviour, ISkillUnlockable
         if (!other.CompareTag(enemyTag))
             return;
 
+        // 二重ヒット防止
         hasHit = true;
 
+        // 雪玉の移動と当たり判定を停止
         if (hitCollider != null)
             hitCollider.enabled = false;
 
+        // Enemyを吹き飛ばす
         KnockbackOffScreen(other.transform);
+
+        // 命中した瞬間にアニメーション再生
         PlayHitAnimationAndDestroy();
     }
 
-    // -------------------------
     // 着弾アニメーション
-    // -------------------------
-
     private void PlayHitAnimationAndDestroy()
     {
         if (animator == null)
@@ -259,17 +251,16 @@ public class SnowballProjectile : MonoBehaviour, ISkillUnlockable
         }
 
         animator.enabled = true;
+
         animator.Play(hitStateName, 0, 0f);
         animator.Update(0f);
 
-        float clipLength = GetCurrentClipLength(
-            fallbackDestroyDelay
-        );
+        float clipLength = GetCurrentClipLength();
 
         Destroy(gameObject, clipLength);
     }
 
-    private float GetCurrentClipLength(float fallback)
+    private float GetCurrentClipLength()
     {
         AnimatorStateInfo stateInfo =
             animator.GetCurrentAnimatorStateInfo(0);
@@ -277,25 +268,12 @@ public class SnowballProjectile : MonoBehaviour, ISkillUnlockable
         if (stateInfo.length > 0f)
             return stateInfo.length;
 
-        return fallback;
+        return fallbackDestroyDelay;
     }
 
-    // -------------------------
-    // 吹き飛ばし
-    // -------------------------
-
+    // Enemyを画面外まで吹き飛ばす
     private void KnockbackOffScreen(Transform enemyTransform)
     {
-        Vector2 blowDirection = moveDirection;
-
-        if (blowDirection.sqrMagnitude < 0.001f)
-        {
-            blowDirection = (
-                (Vector2)enemyTransform.position -
-                (Vector2)transform.position
-            ).normalized;
-        }
-
         SnowballKnockbackReceiver receiver =
             enemyTransform.GetComponent<SnowballKnockbackReceiver>();
 
@@ -306,7 +284,7 @@ public class SnowballProjectile : MonoBehaviour, ISkillUnlockable
         }
 
         receiver.Launch(
-            blowDirection,
+            moveDirection,
             knockbackSpeed,
             offScreenMargin,
             mainCamera
