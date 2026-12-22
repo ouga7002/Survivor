@@ -2314,8 +2314,8 @@ MonoBehaviour:
   continuePulseAmount: 0.08
   gpText: {fileID: 0}
   gachaCost: 100
-  normalRate: 0
-  rareRate: 100
+  normalRate: 100
+  rareRate: 0
   superRareRate: 0
   ultraRareRate: 0
   magicCircleObject: {fileID: 0}
@@ -2348,6 +2348,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: dd3caf5c4f16a0f4387688604ff93c7d, type: 2}
   - {fileID: 11400000, guid: ee4040aa24a56714d8a65f4d34bc4a69, type: 2}
   - {fileID: 11400000, guid: 94c357a0ae9eec345bc6eaf6c634f22d, type: 2}
+  - {fileID: 11400000, guid: 1756cc285a77ae44a8488449f2d83e0c, type: 2}
 --- !u!1001 &972596000
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3262,6 +3263,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1418600448}
+    - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1418600449}
   m_SourcePrefab: {fileID: 100100000, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
 --- !u!1 &1328263939
 GameObject:
@@ -4082,8 +4086,35 @@ MonoBehaviour:
   isUnlocked: 0
   tornadoPrefab: {fileID: 2219863589579256820, guid: 596a9502e86e5244ca5b1d028d7f6a0f, type: 3}
   attackInterval: 5
-  baseDamage: 15
+  baseDamage: 5
   spawnCount: 1
+--- !u!114 &1418600449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 219960696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4deb2fa328f776469538901f9d1cef5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SnowballProjectile
+  skillId: snowball
+  isUnlocked: 0
+  snowballPrefab: {fileID: 1822581161093080901, guid: 74d0684bd0d78a34a828d4b35114c170, type: 3}
+  attackInterval: 5
+  spawnCount: 1
+  moveSpeed: 14
+  duration: 5
+  knockbackSpeed: 35
+  offScreenMargin: 0.15
+  enemyTag: Enemy
+  animator: {fileID: 0}
+  hitCollider: {fileID: 0}
+  hitStateName: Snowball_Hit
+  fallbackDestroyDelay: 0.25
+  stopMoveOnHit: 1
 --- !u!1001 &1434636571
 PrefabInstance:
   m_ObjectHideFlags: 0

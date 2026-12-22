@@ -10,7 +10,7 @@ public class TornadoSkill : MonoBehaviour, ISkillUnlockable
     [Header("スキル基本設定")]
     [SerializeField] private GameObject tornadoPrefab;
     [SerializeField] private float attackInterval = 5.0f;
-    [SerializeField] private float baseDamage = 15f;
+    [SerializeField] private float baseDamage = 5f;
     [SerializeField] private int spawnCount = 1;
 
     private float timer = 0f;
