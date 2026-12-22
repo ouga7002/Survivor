@@ -2314,10 +2314,10 @@ MonoBehaviour:
   continuePulseAmount: 0.08
   gpText: {fileID: 0}
   gachaCost: 100
-  normalRate: 60
-  rareRate: 30
-  superRareRate: 9
-  ultraRareRate: 1
+  normalRate: 0
+  rareRate: 100
+  superRareRate: 0
+  ultraRareRate: 0
   magicCircleObject: {fileID: 0}
   magicCircleAnimator: {fileID: 0}
   gachaEffectDuration: 1.5
@@ -2346,6 +2346,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 25387503348b0cc44bfaef32cbc7521d, type: 2}
   - {fileID: 11400000, guid: de4dc23a033f4ad4f8eef9d2c36999a8, type: 2}
   - {fileID: 11400000, guid: dd3caf5c4f16a0f4387688604ff93c7d, type: 2}
+  - {fileID: 11400000, guid: ee4040aa24a56714d8a65f4d34bc4a69, type: 2}
+  - {fileID: 11400000, guid: 94c357a0ae9eec345bc6eaf6c634f22d, type: 2}
 --- !u!1001 &972596000
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3254,6 +3256,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1418600437}
+    - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1418600447}
+    - targetCorrespondingSourceObject: {fileID: 2705623107557623577, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1418600448}
   m_SourcePrefab: {fileID: 100100000, guid: 42a837d8f2d0b464a97939b49cd16d9d, type: 3}
 --- !u!1 &1328263939
 GameObject:
@@ -4002,6 +4010,80 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CrabSummonSkill
   crabPrefab: {fileID: 6804132155225646479, guid: ea2a8b28a6d16fb44a807b0e135677e0, type: 3}
   spawnOffset: {x: 0, y: -0.5}
+--- !u!114 &1418600447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 219960696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19a6c28787420c34fbd250478a80cdca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PinballProjectile
+  skillId: pinball
+  isUnlocked: 0
+  maxLevel: 4
+  moveSpeeds:
+  - 12
+  - 13
+  - 14
+  - 15
+  damages:
+  - 50
+  - 65
+  - 80
+  - 100
+  durations:
+  - 8
+  - 9
+  - 10
+  - 12
+  damageIntervals:
+  - 0.25
+  - 0.22
+  - 0.2
+  - 0.15
+  spawnIntervals:
+  - 8
+  - 7
+  - 6
+  - 5
+  - 5
+  - 5
+  - 5
+  - 5
+  projectilePrefab: {fileID: 2847322661349167070, guid: 1a8f19547e381d840b03f917f8f5ac18, type: 3}
+  spawnPoint: {fileID: 0}
+  reflectTags:
+  - Enemy
+  - Player
+  - Boss
+  screenMargin: 0.05
+  reflectOffset: 0.05
+  projectileMoveSpeed: 12
+  projectileDamage: 50
+  projectileDuration: 8
+  projectileDamageInterval: 0.25
+--- !u!114 &1418600448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 219960696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6690433ee4bb1c4a8caf24b658c43e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TornadoSkill
+  skillId: tornado
+  isUnlocked: 0
+  tornadoPrefab: {fileID: 2219863589579256820, guid: 596a9502e86e5244ca5b1d028d7f6a0f, type: 3}
+  attackInterval: 5
+  baseDamage: 15
+  spawnCount: 1
 --- !u!1001 &1434636571
 PrefabInstance:
   m_ObjectHideFlags: 0
