@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd2286843524f6843a0c4d84dd9e4208, type: 3}
   m_Name: CrabData
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillId: 
-  skillName: 
-  skillIcon: {fileID: 0}
-  rarity: 0
+  skillId: crab
+  skillName: "\u30AB\u30CB"
+  skillIcon: {fileID: 5833569714712435747, guid: 4344cd358b270b04690cf953c691676c, type: 3}
+  rarity: 1
   drawWeight: 1

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd2286843524f6843a0c4d84dd9e4208, type: 3}
   m_Name: PhoenixData
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillId: 
-  skillName: 
-  skillIcon: {fileID: 0}
-  rarity: 0
+  skillId: phoenix_blessing
+  skillName: "\u4E0D\u6B7B\u9CE5"
+  skillIcon: {fileID: 3295686683876229436, guid: 763e4ab7ba22c084cb6c0768d6994aa4, type: 3}
+  rarity: 3
   drawWeight: 1
