@@ -8,6 +8,7 @@ TagManager:
   - Boss
   - Crab
   - Pet
+  - EventEnemy
   layers:
   - Default
   - TransparentFX

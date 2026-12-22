@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -6378333829791719908}
   m_Layer: 0
   m_Name: "\u7CBE\u970A"
-  m_TagString: Untagged
+  m_TagString: Pet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

@@ -149,11 +149,12 @@ MonoBehaviour:
   moveSpeed: 8
   duration: 10
   changeDirInterval: 1.2
+  pullForce: 6
+  pullRadius: 2
   pullTags:
   - Enemy
+  damageInterval: 0.25
   damageTags:
   - Enemy
   - Boss
-  damageInterval: 0.25
-  pullForce: 6
-  pullRadius: 2
+  - EventEnemy
