@@ -2316,8 +2316,8 @@ MonoBehaviour:
   gachaCost: 100
   normalRate: 45
   rareRate: 35
-  superRareRate: 100
-  ultraRareRate: 5
+  superRareRate: 12
+  ultraRareRate: 3
   magicCircleObject: {fileID: 0}
   magicCircleAnimator: {fileID: 0}
   gachaEffectDuration: 1.5
