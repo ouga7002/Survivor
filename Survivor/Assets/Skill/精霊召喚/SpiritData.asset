@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd2286843524f6843a0c4d84dd9e4208, type: 3}
   m_Name: SpiritData
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillId: 
-  skillName: 
-  skillIcon: {fileID: 0}
-  rarity: 0
+  skillId: spirit
+  skillName: se-rei
+  skillIcon: {fileID: 7692187381085646152, guid: d9bc2511b1e32ae43b1a9c75e8cf9627, type: 3}
+  rarity: 2
   drawWeight: 1
