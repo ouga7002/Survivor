@@ -278,8 +278,8 @@ MonoBehaviour:
   attackInterval: 2
   projectileSpeed: 5
   projectileLifetime: 5
-  attackRange: 5
+  attackRange: 10
   projectileSpawnPoint: {fileID: 0}
   moveSpeed: 3
   maxPlayerDistance: 2
-  searchRange: 7
+  searchRange: 10
